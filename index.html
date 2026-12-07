@@ -1,0 +1,1528 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Dog Adoption">
+<meta name="theme-color" content="#0f6b60">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>Dog Adoption</title>
+<style>
+/* VOICE everyday, personal phone app
+   IDEA a pocket adoption deck: one dog at a time, swipe to decide, like sorting cards on a table
+   PICTURE the dog's photo, full width, as the card itself
+   COLOUR warm white ground, deep teal leading, coral for No, gold for Star
+   TYPE iPhone system font (SF Pro) throughout
+   LAYOUT phone first: top bar, card deck, three big buttons, bottom tab bar */
+:root{color-scheme:light dark;--bg:light-dark(#f6f4ef,#0f1413);--card:light-dark(#ffffff,#1a2120);--ink:light-dark(#18201e,#eef2f0);--muted:light-dark(#5f6b67,#9aa8a3);--line:light-dark(#e2e0d8,#2a3431);--lead:light-dark(#0f6b60,#5cc9b8);--leadsoft:light-dark(#dcefeb,#17332e);--no:light-dark(#d2453a,#ff7b6e);--nosoft:light-dark(#fbe3e0,#3a1d1a);--star:light-dark(#c98a00,#ffc444);--starsoft:light-dark(#fff1cc,#3a2e10);--park:light-dark(#5b6bd6,#9aa6ff);--parksoft:light-dark(#e6e9ff,#22264a);--warn:light-dark(#8f4a00,#f2b066);--warnsoft:light-dark(#fdebd7,#3a2a17)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit}
+a{color:var(--lead)}
+.app{position:fixed;inset:0;display:grid;grid-template-rows:auto 1fr auto}
+.top{flex-wrap:wrap;padding:calc(env(safe-area-inset-top,0px) + 10px) max(16px,env(safe-area-inset-right,0px)) 8px max(16px,env(safe-area-inset-left,0px));display:flex;align-items:center;gap:10px;background:var(--bg)}
+.top h1{font-size:28px;font-weight:800;letter-spacing:-.02em;margin:0;flex:1;line-height:1.1}
+.top h1 small{display:block;font-size:14px;font-weight:500;color:var(--muted);letter-spacing:0}
+.pill-btn{border:0;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:600;font-size:15px;min-height:40px;cursor:pointer;white-space:nowrap}
+.pill-btn b{background:var(--lead);color:#fff;border-radius:999px;padding:0 7px;margin-left:4px;font-size:13px}
+main{overflow:hidden;position:relative}
+.view{position:absolute;inset:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:0 max(16px,env(safe-area-inset-right,0px)) 24px max(16px,env(safe-area-inset-left,0px))}
+.view[hidden]{display:none}
+#v-deck[hidden],#seg-dogs[hidden],#seg-check[hidden]{display:none}
+#seg-dogs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}#seg-dogs button{white-space:normal;line-height:1.15;min-height:38px}
+#v-deck{overflow:hidden;display:grid;grid-template-rows:auto 1fr auto;padding-bottom:10px}
+.kindbar{display:flex;gap:6px;margin-top:4px}.kindbar button{flex:1;min-height:34px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:13.5px;font-weight:700;cursor:pointer}.kindbar button[aria-pressed=true]{background:var(--lead);border-color:var(--lead);color:#fff}
+.deck{position:relative;margin-top:4px}
+.dcard{position:absolute;inset:0;border-radius:22px;overflow:hidden;background:var(--card);box-shadow:0 8px 24px rgb(0 0 0 / .14);touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;will-change:transform}
+.dcard.back{transform:scale(.95) translateY(10px);opacity:.75;pointer-events:none}
+.dcard img,.dcard .nophoto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.nophoto{display:grid;place-items:center;background:var(--leadsoft);color:var(--muted);font-weight:600}
+.dcard .info{position:absolute;left:0;right:0;bottom:0;padding:70px 16px 16px;background:linear-gradient(transparent,rgb(0 0 0 / .78));color:#fff}
+.dcard .nm{font-size:26px;font-weight:800;letter-spacing:-.01em;line-height:1.1;margin:0 0 2px;overflow-wrap:anywhere}
+.dcard .sub{font-size:15px;opacity:.92;margin:0 0 8px;overflow-wrap:anywhere}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:13px;font-weight:700;border-radius:999px;padding:3px 10px;background:rgb(255 255 255 / .2);color:#fff;backdrop-filter:blur(6px)}
+.chip.kind{background:rgb(0 0 0 / .45)}.chip.ok{background:#1f8a55}.chip.mid{background:#b06a00}.chip.new{background:#0f6b60}.chip.pair{background:#8a5a00}
+.stamp{position:absolute;top:22px;font-size:30px;font-weight:900;padding:4px 14px;border:4px solid;border-radius:12px;opacity:0;transform:rotate(-12deg);background:rgb(255 255 255 / .85)}
+.stamp.s-star{left:18px;color:var(--star);border-color:var(--star)}
+.stamp.s-no{right:18px;color:var(--no);border-color:var(--no);transform:rotate(12deg)}
+.stamp.s-next{left:50%;top:22%;translate:-50% 0;color:var(--lead);border-color:var(--lead);transform:none}
+.stamp.s-park{left:50%;top:auto;bottom:45%;translate:-50% 0;color:var(--park);border-color:var(--park);transform:none}
+.tapinfo{position:absolute;top:12px;right:12px;font-size:13px;font-weight:700;color:#fff;background:rgb(0 0 0 / .45);border-radius:999px;padding:4px 10px;pointer-events:none}
+.actions{display:flex;justify-content:center;align-items:center;gap:10px;padding-top:12px}
+.act{width:58px;height:58px;border-radius:50%;border:0;background:var(--card);box-shadow:0 4px 14px rgb(0 0 0 / .12);font-size:28px;font-weight:800;cursor:pointer;display:grid;place-items:center}
+.act.no{color:var(--no)}.act.star{color:var(--star);width:66px;height:66px;font-size:30px}.act.park{color:var(--park);width:50px;height:50px;font-size:20px}.act.next{color:var(--lead);width:50px;height:50px;font-size:13px;font-weight:800}
+.act.small{width:42px;height:42px;font-size:13px;font-weight:700;color:var(--muted)}
+.act:disabled{opacity:.35}
+.empty{text-align:center;padding:48px 20px;color:var(--muted)}
+.empty b{display:block;color:var(--ink);font-size:20px;margin-bottom:6px}
+nav.tabs{display:grid;grid-template-columns:repeat(3,1fr);background:var(--card);border-top:1px solid var(--line);padding:6px max(8px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px))}
+nav.tabs button{border:0;background:none;display:grid;justify-items:center;gap:2px;padding:4px 0;font-size:11px;font-weight:600;color:var(--muted);cursor:pointer;position:relative}
+nav.tabs button .ic{font-size:22px;line-height:1}
+nav.tabs button[aria-selected=true]{color:var(--lead)}
+nav.tabs .badge{position:absolute;top:0;left:calc(50% + 8px);background:var(--no);color:#fff;border-radius:999px;font-size:11px;padding:0 6px;min-width:18px}
+.row{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--card);border-radius:16px;padding:8px;margin:8px 0;cursor:pointer;border:1px solid var(--line)}
+.row img,.row .nophoto{width:76px;height:76px;border-radius:12px;object-fit:cover}
+.row .t{font-weight:700;font-size:16px;overflow-wrap:anywhere}
+.row .s{font-size:13px;color:var(--muted);overflow-wrap:anywhere}
+.row .mv{display:grid;gap:4px}
+.row .mv button{width:44px;height:44px;border-radius:8px;border:1px solid var(--line);background:var(--bg);cursor:pointer}
+.sec-note{color:var(--muted);font-size:14px;margin:4px 0 8px}
+.sheet{position:fixed;inset:0;z-index:20;background:var(--bg);display:grid;grid-template-rows:auto 1fr;transform:translateY(100%);transition:transform .28s ease;visibility:hidden}
+.sheet.open{transform:none;visibility:visible}
+.sheet-head{display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top,0px) + 10px) max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px));border-bottom:1px solid var(--line);background:var(--bg)}
+.sheet-head h2{flex:1;margin:0;font-size:18px;font-weight:700;overflow-wrap:anywhere}
+.sheet-body{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:0 max(16px,env(safe-area-inset-right,0px)) calc(28px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.hero{margin:12px -16px 0;aspect-ratio:1/1;max-height:60vh;background:var(--leadsoft);overflow:hidden}
+.hero img{width:100%;height:100%;object-fit:cover}
+.d-nm{font-size:28px;font-weight:800;margin:14px 0 2px;letter-spacing:-.01em;overflow-wrap:anywhere}
+.d-sub{color:var(--muted);margin:0 0 10px;overflow-wrap:anywhere}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.tag{font-size:13px;font-weight:600;border-radius:999px;padding:3px 10px;background:var(--leadsoft);color:var(--lead)}
+.tag.warn{background:var(--warnsoft);color:var(--warn)}.tag.no{background:var(--nosoft);color:var(--no)}
+.dact{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:6px 0 14px}
+.dact button{min-height:48px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);font-weight:700;cursor:pointer}
+.dact button[data-s=star][aria-pressed=true]{background:var(--starsoft);border-color:var(--star);color:var(--star)}
+.dact button[data-s=park][aria-pressed=true]{background:var(--parksoft);border-color:var(--park);color:var(--park)}
+.dact button[data-s=next][aria-pressed=true]{background:var(--leadsoft);border-color:var(--lead);color:var(--lead)}
+.dact button[data-s=no][aria-pressed=true]{background:var(--nosoft);border-color:var(--no);color:var(--no)}
+.btn{display:block;width:100%;text-align:center;min-height:48px;border-radius:14px;border:0;background:var(--lead);color:#fff;font-weight:700;padding:13px;text-decoration:none;margin:8px 0;cursor:pointer}
+.btn.soft{background:var(--leadsoft);color:var(--lead)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:12px 0}
+.box h3{margin:0 0 8px;font-size:16px}
+.alert{background:var(--warnsoft);color:var(--warn);border-radius:12px;padding:10px 12px;font-weight:600;font-size:14px;margin:8px 0}
+textarea,input[type=search],input[type=text],select{width:100%;font:16px -apple-system,system-ui,sans-serif;border:1.5px solid var(--line);border-radius:12px;padding:11px 12px;background:var(--card);color:var(--ink)}
+textarea{min-height:96px}
+.st{font-size:13px;color:var(--muted)}
+details.ans summary{font-weight:700;cursor:pointer;padding:6px 0;list-style:none}
+details.ans dl{margin:0}details.ans dt{font-weight:700;font-size:14px;margin-top:10px}details.ans dd{margin:2px 0 0;font-size:14px;overflow-wrap:anywhere}details.ans ul{margin:2px 0;padding-left:18px}
+.ns{color:var(--muted);font-style:italic}
+.fgroup{margin:16px 0}
+.fgroup h3{font-size:15px;margin:0 0 8px}
+.tog{display:flex;flex-wrap:wrap;gap:8px}
+.tog button{min-height:40px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);padding:6px 14px;font-weight:600;font-size:14px;cursor:pointer}
+.tog button[aria-pressed=true]{background:var(--lead);border-color:var(--lead);color:#fff}
+.facet{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:8px 0}
+.facet summary{padding:12px 14px;font-weight:700;cursor:pointer;display:flex;justify-content:space-between;gap:8px}
+.facet summary span{color:var(--muted);font-weight:500}
+.facet .fp{padding:0 14px 12px;max-height:50vh;overflow-y:auto}
+.facet label{display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:15px}
+.facet label input{width:22px;height:22px;flex:none}
+.facet label .n{margin-left:auto;color:var(--muted);font-size:13px}
+.facet .fa{display:flex;gap:8px;margin:4px 0 8px}
+.kgrp{margin-top:12px}.kgrp h4{margin:0 0 6px;font-size:14px}
+.facet .fa button{flex:1;min-height:36px;border-radius:10px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-size:14px}
+.menu a,.menu button.mi{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:8px 0;font-weight:600;text-decoration:none;color:var(--ink);cursor:pointer;min-height:52px}
+.menu .mi span{color:var(--muted);font-weight:500;font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stats div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px}
+.stats b{display:block;font-size:20px}.stats span{font-size:12px;color:var(--muted)}
+.reqs{list-style:none;padding:0;margin:8px 0}
+.reqs li{border-top:1px solid var(--line);padding:8px 0;font-size:14px;overflow-wrap:anywhere}
+.reqs .rm{border:0;background:none;color:var(--no);text-decoration:underline;cursor:pointer}
+.gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,10em),1fr));gap:8px}
+.gl button{text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;cursor:pointer;font-size:14px}
+.gl button b{display:block}.gl button span{color:var(--muted);font-size:12px}
+.bbtn{display:block;width:100%;text-align:left;border:0;background:var(--leadsoft);color:var(--lead);border-radius:14px;padding:12px 14px;font-weight:700;margin:8px 0;cursor:pointer}
+.bp{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}.bp:first-child{border-top:0;margin-top:4px}
+.bp h3{font-size:20px;margin:0 0 4px}.bp .kind{font-size:13px;color:var(--muted);margin:0 0 10px}
+.bp .life{display:flex;gap:18px;flex-wrap:wrap;background:var(--leadsoft);border-radius:12px;padding:10px 14px;margin-bottom:12px}
+.bp .life b{display:block;font-size:20px}.bp .life span{font-size:13px;color:var(--muted)}
+.rt{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:4px 12px;align-items:center;font-size:14px;margin-bottom:12px}
+.rt .bar{display:flex;gap:3px}.rt .bar i{flex:1;height:9px;border-radius:3px;background:var(--line)}.rt .bar i.on{background:var(--lead)}
+.rt small{grid-column:2;color:var(--muted);font-size:12px;margin-top:-2px}
+.bq dt{font-weight:700;font-size:14px;margin-top:8px}.bq dd{margin:2px 0 0;font-size:14px}
+.bsrc{font-size:13px;color:var(--muted);margin-top:10px}
+.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));translate:-50% 0;background:var(--ink);color:var(--bg);border-radius:999px;padding:10px 16px;font-size:14px;font-weight:600;z-index:40;opacity:0;transition:opacity .2s;pointer-events:none;max-width:calc(100vw - 32px);text-align:center}
+.toast.on{opacity:1}
+
+/* ---- check-in and my info ---- */
+.ci{--acc:var(--star);--accsoft:var(--starsoft)}
+.ci h2{font-size:20px;font-weight:800;margin:22px 0 8px}
+.ci .q{border:1px solid var(--line);border-radius:16px;padding:14px;margin:10px 0;background:var(--card)}
+.ci .q p{margin:0 0 10px;font-weight:700}
+.ci .q small{display:block;color:var(--muted);margin:-6px 0 10px;font-weight:400}
+.ci .opts{display:flex;flex-wrap:wrap;gap:8px}
+.ci .opts button{font-size:15px;min-height:44px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.ci .opts button[aria-pressed=true]{background:var(--lead);border-color:var(--lead);color:#fff}
+.ci .scale button{min-width:50px}
+.ci .ends{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;margin-top:6px}
+.ci .save{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:10px 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.ci .save .btn{width:auto;flex:1;margin:0}.ci .save .btn.soft{flex:0 0 auto;padding:13px 18px}
+.ci .save .st{flex-basis:100%}
+#mq .save{position:static}
+.ci .opts.scale{flex-wrap:nowrap}.ci .opts.scale button{flex:1 1 0;min-width:0;padding:8px 0}
+.ci-empty{background:var(--leadsoft);border-radius:16px;padding:18px;margin-top:12px}
+.ci-lead{background:var(--leadsoft);border-radius:16px;padding:16px;margin:12px 0}
+.ci-lead b{font-size:19px}
+.ci-row{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;padding:14px 0;border-bottom:1px solid var(--line)}
+.ci-row .qt{font-weight:700}
+.ci .verdict{font-weight:800;font-size:17px}
+.ci-tag{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:2px}
+.t-set{background:var(--accsoft);color:var(--acc)}.t-lean{background:var(--leadsoft);color:var(--lead)}.t-mix{background:var(--line);color:var(--muted)}
+.ci .dots{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.ci .dot{width:14px;height:14px;border-radius:50%}
+.ci .bars div{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 3em;gap:8px;align-items:center;font-size:14px;margin:3px 0}
+.ci .bars i{display:block;height:10px;border-radius:5px;background:var(--lead)}
+.ci .bars span:last-child{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
+.ci .legend{font-size:13px;color:var(--muted);margin-top:4px}
+.ci .hist{border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:10px 0;background:var(--card)}
+.ci .hist h3{font-size:17px;margin:0 0 6px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.ci .hist ul{margin:0;padding-left:18px;font-size:14px}
+.ci .hist button{font-size:14px;background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer}
+.ci .pw{border:1px solid var(--line);border-radius:16px;padding:14px;margin:12px 0;background:var(--card)}
+.ci .pw h3{font-size:19px;font-weight:800;margin:0 0 4px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.ci .pw .why{color:var(--muted);margin:0 0 10px;font-size:14px}
+.ci .pw label{display:block;font-weight:700;font-size:14px;margin:10px 0 4px}
+.ci .pw input[type=text],.ci .pw input[type=tel],.ci .pw input[type=email]{width:100%;font:16px -apple-system,system-ui,sans-serif;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+.ci .pw textarea{background:var(--bg)}
+.ci .pw .ref{border-top:1px dashed var(--line);margin-top:14px;padding-top:6px}
+.ci-badge{font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px}
+.b-done{background:var(--accsoft);color:var(--acc)}.b-part{background:var(--leadsoft);color:var(--lead)}.b-none{background:var(--line);color:var(--muted)}
+.ci .linkbtn{font-size:14px;background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;padding:4px 0}
+.ci .review{background:var(--leadsoft);border-radius:12px;padding:12px 14px;margin-top:12px;white-space:pre-wrap;font-size:14px}
+.seg{flex-basis:100%;display:flex;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:3px;margin-top:2px}
+.seg[hidden]{display:none}
+#seg-check{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}#seg-check button{white-space:normal;line-height:1.15;font-size:13px;padding:6px 2px;min-height:40px}
+.ci .qz{display:grid;grid-template-columns:minmax(0,7.5em) minmax(0,1fr);gap:4px 10px;margin:6px 0 10px;font-size:14px}.ci .qz dt{font-weight:700;color:var(--muted)}.ci .qz dd{margin:0}
+.ci .qz-card .btn{margin-top:8px}
+.pl-save{position:sticky;top:0;z-index:2;background:var(--bg);display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.pl-save .btn{width:auto;margin:0;padding:10px 16px;min-height:44px}
+.pl-sum{font-weight:800;font-size:17px;cursor:pointer;padding:4px 0}
+.ci .pl-line{border-top:1px solid var(--line);padding:10px 0}
+.ci .pl-line.off{opacity:.55}
+.ci .pl-name input{font-weight:700}
+.ci .pl-name small{display:block;color:var(--muted);font-size:12px;margin-top:3px}
+.ci .pl-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,8.5em),1fr));gap:6px 10px;margin-top:6px}
+.ci .pl-cols label,.ci .pw label,.ci details>label,.ci .pl-line>label{display:block;font-size:13px;font-weight:700;color:var(--muted);margin:6px 0 2px}
+.ci .pl-cols label.pl-chk,.ci label.pl-chk{display:flex;gap:8px;align-items:center;font-weight:600;color:var(--ink)}
+.ci .pl-chk input{width:22px;height:22px}
+.ci input[type=text],.ci input[type=number],.ci input[type=date],.ci select{width:100%;font:16px -apple-system,system-ui,sans-serif;padding:9px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px;margin-top:2px}
+.ci .pl-res{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;font-size:14px;margin-top:6px}
+.ci .pl-gap{color:var(--warn);font-weight:700}
+.ci .pl-btns{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.ci .pl-btns .btn{width:auto;margin:0;padding:10px 14px}
+.ci .pl-tot{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,10em),1fr));gap:8px;margin:10px 0}
+.ci .pl-tot div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+.ci .pl-tot span{display:block;font-size:12px;color:var(--muted)}.ci .pl-tot b{font-size:18px}
+.ci h4{margin:14px 0 4px;font-size:15px}
+.ci .ss-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0 0 10px;font-size:13px}.ci .ss-grid div{background:var(--leadsoft);border-radius:10px;padding:6px 8px}.ci .ss-grid b{display:block;font-size:13px}
+.ci .pl-pair{border:2px solid var(--lead);border-radius:14px;padding:10px 12px;margin:10px 0;background:var(--card)}
+.ci .pl-est{background:var(--leadsoft);border-radius:12px;padding:10px 12px;margin:10px 0}.ci .pl-est label{color:var(--ink)}
+.seg .badge{background:var(--no);color:#fff;border-radius:999px;font-size:11px;padding:0 6px;margin-left:4px}
+.seg button{flex:1;border:0;background:none;border-radius:9px;padding:7px 2px;font-size:13px;font-weight:600;color:var(--muted);cursor:pointer;min-height:36px;white-space:nowrap}
+.seg button[aria-selected=true]{background:var(--lead);color:#fff}
+@media (min-width:700px){.app{max-width:520px;margin:0 auto;border-left:1px solid var(--line);border-right:1px solid var(--line)}.sheet{max-width:520px;margin:0 auto}}
+@media (prefers-reduced-motion:reduce){.sheet{transition:none}}
+
+</style>
+</head>
+<body>
+
+<div class="app">
+  <header class="top">
+    <h1 id="title">Go through<small id="subtitle">Loading dogs…</small></h1>
+    <button class="pill-btn" id="open-filters" type="button">Filters</button>
+    <div class="seg" id="seg-dogs" role="tablist" aria-label="Dogs">
+      <button role="tab" data-tab="deck" aria-selected="true">Go through<span class="badge" id="b-deck" hidden></span></button>
+      <button role="tab" data-tab="next" aria-selected="false">Next</button>
+      <button role="tab" data-tab="star" aria-selected="false">★ Starred</button>
+      <button role="tab" data-tab="park" aria-selected="false">Parked</button>
+      <button role="tab" data-tab="sib" aria-selected="false">Siblings</button>
+      <button role="tab" data-tab="more" aria-selected="false">More</button>
+    </div>
+    <div class="seg" id="seg-check" role="tablist" aria-label="Check-in" hidden>
+      <button role="tab" data-ci="check" aria-selected="true">Check in</button>
+      <button role="tab" data-ci="land" aria-selected="false">Where I land</button>
+      <button role="tab" data-ci="hist" aria-selected="false">Past</button>
+      <button role="tab" data-ci="size" aria-selected="false">Size trade-offs</button>
+      <button role="tab" data-ci="quiz" aria-selected="false">Find my match</button>
+    </div>
+  </header>
+  <main>
+    <section class="view" id="v-deck">
+      <div class="kindbar" id="kindbar" role="group" aria-label="Show shelters, rescues or both"></div>
+      <div class="deck" id="deck"></div>
+      <div class="actions">
+        <button class="act small" id="a-undo" type="button" aria-label="Undo last choice" disabled>Undo</button>
+        <button class="act no" id="a-no" type="button" aria-label="No">✕</button>
+        <button class="act star" id="a-star" type="button" aria-label="Star">★</button>
+        <button class="act park" id="a-park" type="button" aria-label="Park for later">?</button>
+        <button class="act next" id="a-next" type="button" aria-label="Look at next">Next</button>
+        <button class="act small" id="a-info" type="button" aria-label="Details">Info</button>
+      </div>
+    </section>
+    <section class="view" id="v-star" hidden></section>
+    <section class="view" id="v-park" hidden></section>
+    <section class="view" id="v-next" hidden></section>
+    <section class="view" id="v-sib" hidden></section>
+    <section class="view" id="v-more" hidden>
+      <input type="search" id="q" placeholder="Search every dog: name, breed, rescue…" aria-label="Search every dog" style="margin-top:4px">
+      <div id="search-results"></div>
+      <div id="more-main">
+        <div class="menu">
+          <button class="mi" type="button" data-list="gone">Not available <span id="m-gone"></span></button>
+          <button class="mi" type="button" data-list="no">Said no <span id="m-no"></span></button>
+          <button class="mi" type="button" id="m-filters">Filters and sort <span id="m-fcount"></span></button>
+        </div>
+        <details class="box" id="addbox">
+          <summary style="font-weight:700;cursor:pointer">Add a dog <span class="st" id="inbox-ct"></span></summary>
+          <p class="st">Paste links to listings you want added on the next refresh. Requests save on this device.</p>
+          <form id="req-form">
+            <textarea id="req-url" placeholder="Paste one link or many"></textarea>
+            <span class="st" id="req-found"></span>
+            <input type="text" id="req-note" placeholder="Anything to add? (optional)" style="margin-top:8px">
+            <button class="btn" id="req-send" type="submit">Save requests</button>
+            <span class="st" id="req-st"></span>
+          </form>
+          <ul class="reqs" id="reqs"></ul>
+        </details>
+        <details class="box" id="bguide-box">
+          <summary style="font-weight:700;cursor:pointer">Breed guide <span class="st">(tap to open)</span></summary>
+          <p class="st">Lifespan, size and typical traits from the American Kennel Club and vet-reviewed PetMD. Background only: each dog is an individual.</p>
+          <div class="gl" id="bguide-list"><p class="st">Loading…</p></div>
+        </details>
+        <div class="box"><h3>At a glance</h3><div class="stats" id="stats"></div><p class="st" id="checked"></p></div>
+        <div class="menu"><a href="classic.html">Classic view (the old layout) <span>›</span></a></div>
+        <p class="st" id="foot"></p>
+      </div>
+    </section>
+    <section class="view ci" id="v-check" hidden>
+      <button class="btn soft" type="button" data-goci="size" style="margin-top:8px">📏 Small, medium or large? Weigh the size trade-offs</button>
+      <p class="sec-note">Answer whatever you feel like today and skip the rest. Each check-in is saved with its date. <a href="guide.html">Full question guide</a></p>
+      <div id="ci-form"></div>
+      <div class="save"><button class="btn" id="ci-save" type="button">Save today's check-in</button><button class="btn soft" id="ci-clear" type="button">Clear</button><span class="st" id="ci-st"></span></div>
+    </section>
+    <section class="view ci" id="v-land" hidden></section>
+    <section class="view ci" id="v-hist" hidden></section>
+    <section class="view ci" id="v-size" hidden></section>
+    <section class="view ci" id="v-quiz" hidden>
+<div id="mq"></div>
+<details class="box"><summary class="pl-sum">Compare with outside quizzes and forms (links)</summary>
+<p class="sec-note">Outside questionnaires about choosing a dog. These open their own websites in a new tab; nothing from this app is sent to them, and nothing here changes your filters or answers.</p>
+<h2>Find dogs that could fit</h2>
+<div class="pw qz-card"><h3>Hooman Finder: Dog Adoption Matching Quiz</h3>
+      <dl class="qz"><dt>What it asks</dt><dd>Starts with size, age, children, other pets and house-training.</dd><dt>What you get</dt><dd>Profiles of individual rescue dogs, based on listing information.</dd><dt>Size</dt><dd>Choose &quot;Any size / flexible&quot; to keep sizes open.</dd></dl>
+      <p class="alert">Before you tap: Confirm with the rescue that a dog is still available.</p><a class="btn" href="https://hoomanfinder.com/quiz" target="_blank" rel="noopener noreferrer">Take quiz ↗</a></div>
+<h2>Explore size and breed</h2>
+<div class="pw qz-card"><h3>Trupanion: What Size Dog Should I Get?</h3>
+      <dl class="qz"><dt>What it asks</dt><dd>Housing, exercise and time at home.</dd><dt>What you get</dt><dd>A suggestion of small, medium or large, or an unsure result.</dd><dt>Size</dt><dd>Suggests a size.</dd></dl>
+      <p class="alert">Before you tap: Time at home counts toward the size result. Our research found no published evidence that the score predicts which size someone will enjoy.</p><a class="btn" href="https://www.trupanion.com/pet-blog/article/quiz-what-size-dog-should-i-get" target="_blank" rel="noopener noreferrer">Take quiz ↗</a></div>
+<div class="pw qz-card"><h3>Dogster: Dog Breed Selector</h3>
+      <dl class="qz"><dt>What it asks</dt><dd>Activity, household, shedding and grooming.</dd><dt>What you get</dt><dd>A ranked list of breeds.</dd><dt>Size</dt><dd>Choose &quot;No preference&quot; to keep sizes open.</dd></dl>
+      <p class="alert">Before you tap: It ranks breeds, not individual dogs.</p><a class="btn" href="https://www.dogster.com/dog-breed-selector/" target="_blank" rel="noopener noreferrer">Take quiz ↗</a></div>
+<div class="pw qz-card"><h3>Dog Breed Wiki: Find Your Match</h3>
+      <dl class="qz"><dt>What it asks</dt><dd>Lifestyle and preferences, including shedding and time alone.</dd><dt>What you get</dt><dd>Breed matches with reasons for each.</dd><dt>Size</dt><dd>Choose &quot;No limit&quot; to keep sizes open.</dd></dl>
+      <p class="alert">Before you tap: It matches breeds, not individual dogs. The housing question favors smaller breeds for apartments. Leave it blank to keep sizes open.</p><a class="btn" href="https://dogbreedwiki.com/en/find-your-match/" target="_blank" rel="noopener noreferrer">Take quiz ↗</a></div>
+<h2>Check readiness</h2>
+<div class="pw qz-card"><h3>Helpless Hounds: Are You Ready for a Dog?</h3>
+      <dl class="qz"><dt>What it asks</dt><dd>Eight questions, including schedule, emergency costs, travel and backup care.</dd><dt>What you get</dt><dd>A readiness score.</dd><dt>Size</dt><dd>No size choice needed.</dd></dl>
+      <a class="btn" href="https://www.helplesshounds.com/ready" target="_blank" rel="noopener noreferrer">Take quiz ↗</a></div>
+<h2>Shelter forms</h2>
+<div class="pw qz-card"><h3>Montgomery County (Derwood shelter): Adoption Questionnaire</h3>
+      <dl class="qz"><dt>What it asks</dt><dd>Preferred sizes, age, energy, personality and deal breakers. Naming a dog is optional.</dd><dt>What you get</dt><dd>Shelter staff receive your preferences.</dd><dt>Size</dt><dd>You can select more than one size.</dd></dl>
+      <p class="alert">Before you tap: This is a real application step. Submitting it starts the adoption process.</p><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSchU9JQfUQnd8497HbFlo-0GXZJGr5VCv3Fr2ajexHHY7t6OQ/viewform" target="_blank" rel="noopener noreferrer">View form ↗</a></div>
+<div class="pw qz-card"><h3>BC SPCA: Dog Pre-Adoption Questionnaire</h3>
+      <dl class="qz"><dt>What it asks</dt><dd>Coat, energy, personality and leash pulling.</dd><dt>What you get</dt><dd>Staff may follow up about the dog you named.</dd><dt>Size</dt><dd>Size boxes are optional.</dd></dl>
+      <p class="alert">Before you tap: This is a British Columbia, Canada shelter. The form is a real application step and needs a specific dog&#x27;s ID. Reading it can still give ideas for questions to ask.</p><a class="btn" href="https://spca.bc.ca/adoption/dog-pre-adoption-questionnaire/" target="_blank" rel="noopener noreferrer">View form ↗</a></div>
+<p class="legend" style="margin:16px 0 24px">Questionnaire details checked December 4, 2026. Websites and forms can change.</p>
+</details>
+    </section>
+    <section class="view ci" id="v-q" hidden></section>
+  </main>
+  <nav class="tabs" role="tablist">
+    <button role="tab" data-sec="dogs" aria-selected="true"><span class="ic">🐾</span>Dogs</button>
+    <button role="tab" data-sec="check" aria-selected="false"><span class="ic">✓</span>Check-in</button>
+    <button role="tab" data-sec="q" aria-selected="false"><span class="ic">?</span>Questions</button>
+  </nav>
+</div>
+
+<section class="sheet" id="detail" aria-label="Dog details"><div class="sheet-head"><button class="pill-btn" type="button" data-close="detail">‹ Back</button><h2 id="d-title"></h2></div><div class="sheet-body" id="d-body"></div></section>
+<section class="sheet" id="filters" aria-label="Filters"><div class="sheet-head"><h2>Filters</h2><button class="pill-btn" type="button" id="f-reset">Reset</button><button class="pill-btn" type="button" data-close="filters">Done</button></div><div class="sheet-body" id="f-body"></div></section>
+<section class="sheet" id="listsheet" aria-label="List"><div class="sheet-head"><button class="pill-btn" type="button" data-close="listsheet">‹ Back</button><h2 id="l-title"></h2></div><div class="sheet-body" id="l-body"></div></section>
+<section class="sheet" id="breedsheet" aria-label="Breed info" style="z-index:30"><div class="sheet-head"><button class="pill-btn" type="button" data-close="breedsheet">‹ Back</button><h2 id="bdlg-t">Breed info</h2></div><div class="sheet-body" id="bdlg-b"></div></section>
+<div class="toast" id="toast" role="status"></div>
+<div class="toast on" id="sibask" role="status" hidden style="pointer-events:auto;border-radius:14px;bottom:calc(130px + env(safe-area-inset-bottom,0px))"></div>
+
+<script src="local-store.js"></script>
+<script>
+{
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $ = id => document.getElementById(id);
+const ALL_W = ["ok", "mid", "over", "unknown"];
+const INC = { singles: true, pairs: true, htYes: true, htNo: true };
+const state = { w: new Set(ALL_W), inc: { ...INC }, video: false, notes: false, sort: "newest", picks: {} };
+let DATA = null, NOTES = {}, STATUS = {}, REQS = [], db = null, BREEDS = null, PAIRS = {};
+let tab = "deck", searchQ = "", history = [];
+const NEW_DAYS = 7;
+
+// ---- facts about a dog (same rules as before) ----
+function band(c) { if (c.weight_top == null || c.weight_group === "unknown") return "unknown"; return c.weight_top <= 20 ? "ok" : (c.weight_top <= 25 ? "mid" : "over"); }
+function answerText(c, p) { const a = (c.answers || []).find(([k]) => k.startsWith(p)); if (!a) return ""; return Array.isArray(a[1]) ? a[1].join("; ") : String(a[1]); }
+function breedOf(c) { const v = answerText(c, "3."); return v === "not stated" ? "" : v; }
+function ageOf(c) { const v = answerText(c, "4."); return v === "not stated" ? "" : v; }
+function breedsOf(c) {
+  const raw = answerText(c, "3.");
+  if (!raw || raw === "not stated") return ["Not stated"];
+  const parts = raw.split(/\s*[\/;]\s*|\s+&\s+|\s+and\s+/i).map(x => x.replace(/^[^:]*:\s*/, "").replace(/\((?:small|medium|large)\)/i, "").replace(/\s+/g, " ").trim())
+    .filter(x => x && !/^(mix|mixed|none|unknown)$/i.test(x)).map(x => /mixed breed/i.test(x) ? "Mixed breed" : x);
+  return parts.length ? [...new Set(parts)] : ["Not stated"];
+}
+function ageGroupOf(c) {
+  const t = answerText(c, "4.").toLowerCase();
+  if (!t || t === "not stated") return "Not stated";
+  if (/\bpupp(y|ies)\b/.test(t)) return "Puppy (under 1 year)";
+  if (/senior/.test(t)) return "Senior (8+ years)";
+  if (/young adult|\badult\b/.test(t)) return "Adult (3–7 years)";
+  if (/\byoung\b/.test(t)) return "Young (1–2 years)";
+  if (/weeks?|months?/.test(t) && !/\byears?\b/.test(t)) return "Puppy (under 1 year)";
+  const m = t.match(/(\d+(?:\.\d+)?)\s*(?:\+\s*)?(?:years?|yrs?)/);
+  if (m) { const y = parseFloat(m[1]); return y < 1 ? "Puppy (under 1 year)" : y < 3 ? "Young (1–2 years)" : y < 8 ? "Adult (3–7 years)" : "Senior (8+ years)"; }
+  return "Not stated";
+}
+function ageYears(c) {
+  const t = answerText(c, "4.").toLowerCase();
+  const y = t.match(/(\d+(?:\.\d+)?)\s*(?:years?|yrs?)/), mo = t.match(/(\d+)\s*months?/), w = t.match(/(\d+)\s*weeks?/);
+  if (y) return parseFloat(y[1]); if (mo) return parseInt(mo[1]) / 12; if (w) return parseInt(w[1]) / 52;
+  return { "Puppy (under 1 year)": 0.5, "Young (1–2 years)": 2, "Adult (3–7 years)": 5, "Senior (8+ years)": 10 }[ageGroupOf(c)] ?? 99;
+}
+function feeBand(c) {
+  const t = answerText(c, "15."), m = t.match(/\$\s*([\d,]+(?:\.\d+)?)/);
+  if (!m) return /\bfree\b|\bno fee\b/i.test(t) ? "$0–200" : "Not stated";
+  const n = parseFloat(m[1].replace(/,/g, ""));
+  return n <= 200 ? "$0–200" : n <= 400 ? "$201–400" : n <= 600 ? "$401–600" : n <= 800 ? "$601–800" : "Over $800";
+}
+function sexOf(c) { const t = answerText(c, "6.").toLowerCase(); const f = /\bfemale\b/.test(t), m = /\bmale\b/.test(t.replace(/female/g, "")); return f && m ? "Male and female (pair)" : f ? "Female" : m ? "Male" : "Not stated"; }
+// Shedding, by breed: AKC's 1-5 shedding rating. A mix uses its heavier-shedding
+// parent; a crossbreed (Maltipoo...) uses its two parent breeds.
+function shedScore(c) {
+  if (!BREEDS) return null;
+  const keys = breedKeys(c).flatMap(k => BREEDS[k].kind === "cross" ? Object.entries(PAIRS).filter(([, x]) => x === k).flatMap(([ab]) => ab.split("+")) : [k]);
+  const scores = keys.map(k => BREEDS[k] && BREEDS[k].kind === "breed" && BREEDS[k].ratings && BREEDS[k].ratings.shedding_level ? BREEDS[k].ratings.shedding_level.score : null).filter(v => v != null);
+  return scores.length ? Math.max(...scores) : null;
+}
+function shedBand(c) { const s = shedScore(c); return s == null ? "Breed unclear" : s <= 2 ? "Low shedding" : s === 3 ? "Some shedding" : "Heavy shedding"; }
+// Shelter (county/city shelters, humane societies, SPCAs), rescue (foster-based groups) or private owner.
+const SHELTER_RX = /animal services|animal control|animal care|animal management|humane society|humane rescue alliance|spca|animal welfare league|\bbarcs\b|baltimore animal rescue & care|\bcity of\b|county animal|county shelter|\bshelter\b/i;
+function kindOf(r) { r = r || ""; return /private owner/i.test(r) ? "Private owner" : SHELTER_RX.test(r) ? "Shelter" : "Rescue"; }
+const KINDS = ["Shelter", "Rescue", "Private owner"];
+// Trial / foster-to-adopt, read from listing answer 14. A rescue's policy page counts for all its dogs.
+const TRIAL_YES = /trial period|two[- ]week trial|2[- ]week trial|foster[- ]to[- ]adopt (program|trial|option)|eligible for (a )?foster[- ]to[- ]adopt|adopt or foster to adopt/i;
+const TRIAL_NO = /do not offer (a )?foster|no foster[- ]to[- ]adopt/i;
+let TRIAL_RESCUE = null;
+function trialOf(c) {
+  if (!TRIAL_RESCUE) { TRIAL_RESCUE = {}; DATA.dogs.forEach(d => { const a = answerText(d, "14."); if (/policy/i.test(a)) { if (TRIAL_NO.test(a)) TRIAL_RESCUE[d.rescue] = "No foster-to-adopt"; else if (TRIAL_YES.test(a)) TRIAL_RESCUE[d.rescue] = /trial/i.test(a.match(TRIAL_YES)[0]) ? "Trial period" : "Foster-to-adopt"; } }); }
+  const a = answerText(c, "14.");
+  if (TRIAL_NO.test(a)) return "No foster-to-adopt";
+  if (TRIAL_YES.test(a)) return /trial/i.test(a.match(TRIAL_YES)[0]) ? "Trial period" : "Foster-to-adopt";
+  return TRIAL_RESCUE[c.rescue] || "";
+}
+const FACETS = [
+  { id: "kind", label: "Shelter or rescue", get: c => [kindOf(c.rescue)], order: KINDS },
+  { id: "trial", label: "Trial or foster-to-adopt", get: c => [trialOf(c) || "Not stated"], order: ["Trial period", "Foster-to-adopt", "No foster-to-adopt", "Not stated"] },
+  { id: "shed", label: "Shedding (by breed)", get: c => [shedBand(c)], order: ["Low shedding", "Some shedding", "Heavy shedding", "Breed unclear"] },
+  { id: "breed", label: "Breed", get: breedsOf, search: true },
+  { id: "rescue", label: "Rescue", get: c => [c.rescue] },
+  { id: "age", label: "Age", get: c => [ageGroupOf(c)], order: ["Puppy (under 1 year)", "Young (1–2 years)", "Adult (3–7 years)", "Senior (8+ years)", "Not stated"] },
+  { id: "sex", label: "Sex", get: c => [sexOf(c)] },
+  { id: "fee", label: "Cost", get: c => [feeBand(c)], order: ["$0–200", "$201–400", "$401–600", "$601–800", "Over $800", "Not stated"] },
+];
+const isNew = c => !!c.first_seen && (Date.now() - new Date(c.first_seen + "T12:00:00").getTime()) / 864e5 <= NEW_DAYS;
+const statusOf = c => (STATUS[c.key] || {}).status || "";
+// A dog read from a new link (a shelter feed instead of your file) keeps the
+// Star/Park/No/Next and notes you saved under any of its earlier links.
+const keyOf = u => String(u || "").replace(/^https?:\/\/(www\.)?/, "").replace(/[^A-Za-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 180);
+function aliasOld(map) {
+  if (!DATA) return map;
+  DATA.dogs.forEach(c => {
+    if (map[c.key]) return;
+    const k = (c.urls || []).map(keyOf).find(k => k !== c.key && map[k]);
+    if (k) map[c.key] = map[k];
+  });
+  return map;
+}
+const unavailable = c => !!(c.gone || c.pending);
+const when = iso => { try { return new Date(iso).toLocaleString([], { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }); } catch (e) { return ""; } };
+const byName = (a, b) => a.name.localeCompare(b.name);
+function byChoice(a, b) {
+  switch (state.sort) {
+    case "weight": return (a.weight_top ?? 999) - (b.weight_top ?? 999) || byName(a, b);
+    case "age": return ageYears(a) - ageYears(b) || byName(a, b);
+    case "rescue": return a.rescue.localeCompare(b.rescue) || byName(a, b);
+    case "name": return byName(a, b);
+    default: return String(b.first_seen || "").localeCompare(String(a.first_seen || "")) || byName(a, b);
+  }
+}
+const byOrder = (a, b) => ((STATUS[a.key] || {}).order ?? 1e12) - ((STATUS[b.key] || {}).order ?? 1e12) || byName(a, b);
+function matchesFacets(c, skip) { return FACETS.every(f => { if (f.id === skip) return true; const off = state.picks[f.id]; return !off || !off.size || f.get(c).some(v => !off.has(v)); }); }
+function matches(c, skip) {
+  if (!state.w.has(band(c))) return false;
+  if (!matchesFacets(c, skip)) return false;
+  if (state.video && !(c.videos || []).length) return false;
+  if (!state.inc[c.pair ? "pairs" : "singles"]) return false;
+  if (!state.inc[c.housetrained === "not stated" ? "htNo" : "htYes"]) return false;
+  if (state.notes && !NOTES[c.key]) return false;
+  return true;
+}
+// Dogs marked Next come back into the deck: one after every 10 undecided dogs,
+// in the order you marked them, until you Star, Park or say No.
+const NEXT_EVERY = 10;
+const deckList = () => {
+  const fresh = DATA.dogs.filter(c => !statusOf(c) && !unavailable(c) && matches(c)).sort((a, b) => (isNew(b) - isNew(a)) || byChoice(a, b));
+  const again = DATA.dogs.filter(c => statusOf(c) === "next" && !unavailable(c)).sort(byOrder);
+  const out = [];
+  while (fresh.length || again.length) { out.push(...fresh.splice(0, NEXT_EVERY)); if (again.length) out.push(again.shift()); }
+  return out;
+};
+const listOf = s => s === "gone" ? DATA.dogs.filter(c => unavailable(c) && statusOf(c) !== "no").sort(byChoice)
+  : s === "no" ? DATA.dogs.filter(c => statusOf(c) === "no").sort(byChoice)
+  : DATA.dogs.filter(c => statusOf(c) === s && !unavailable(c)).sort(byOrder);
+function weightLabel(c) { const b = band(c); return b === "unknown" ? "Weight not stated" : `${Number(c.weight_top).toFixed(2)} lbs`; }
+function photo(c, cls = "", big = false) { return c.thumb ? `<img src="${esc(c.thumb)}" alt="Photo of ${esc(c.name)}" loading="lazy" class="${cls}"${big && c.bigc != null ? ` data-big="${esc(c.key)}" data-bigc="${c.bigc}"` : ""}>` : `<div class="nophoto ${cls}">No photo</div>`; }
+// Sharper photos for big views, fetched in small batches only when needed.
+const BIGP = {};
+const bigBatch = i => BIGP[i] ||= fetch(`big/b${String(i).padStart(2, "0")}.json`).then(r => r.ok ? r.json() : {}).catch(() => ({}));
+function sharpen(root) {
+  (root || document).querySelectorAll("img[data-big]").forEach(im => {
+    const k = im.dataset.big; im.removeAttribute("data-big");
+    bigBatch(Number(im.dataset.bigc)).then(b => { if (b[k]) im.src = b[k]; });
+  });
+}
+
+// ---- toast ----
+let tt = null;
+function toast(msg) { const t = $("toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("on"), 2600); }
+
+// ---- the deck ----
+function deckCard(c, back) {
+  const chips = [`<span class="chip ${band(c) === "ok" ? "ok" : band(c) === "mid" ? "mid" : ""}">${esc(weightLabel(c))}</span>`];
+  if (statusOf(c) === "next") chips.push(`<span class="chip new">Back again: you marked Next</span>`);
+  if (isNew(c)) chips.push(`<span class="chip new">New</span>`);
+  if (c.pair) chips.push(`<span class="chip pair">Bonded pair</span>`);
+  chips.push(`<span class="chip kind">${esc(kindOf(c.rescue))}</span>`);
+  if (trialOf(c) && trialOf(c) !== "No foster-to-adopt") chips.push(`<span class="chip ok">${esc(trialOf(c))}</span>`);
+  chips.push(`<span class="chip">${c.housetrained === "not stated" ? "House-training not stated" : "House-training mentioned"}</span>`);
+  return `<article class="dcard ${back ? "back" : "top"}" data-key="${esc(c.key)}">${photo(c, "", true)}
+    ${back ? "" : `<span class="tapinfo">Tap for details</span><span class="stamp s-star">STAR</span><span class="stamp s-no">NO</span><span class="stamp s-park">PARK</span><span class="stamp s-next">NEXT</span>`}
+    <div class="info"><p class="nm">${esc(c.name)}</p><p class="sub">${esc([breedOf(c), ageOf(c)].filter(Boolean).join(" · "))}<br>${esc(c.rescue)} · ${esc(c.town || "")}</p><div class="chips">${chips.join("")}</div></div></article>`;
+}
+function drawKindbar() {
+  const off = state.picks.kind || new Set(), sh = !off.has("Shelter"), re = !off.has("Rescue");
+  const cur = sh && re ? "both" : sh ? "Shelter" : re ? "Rescue" : "both";
+  $("kindbar").innerHTML = [["both", "Both"], ["Shelter", "Shelters only"], ["Rescue", "Rescues only"]].map(([v, l]) => `<button type="button" data-kb="${v}" aria-pressed="${cur === v}">${l}</button>`).join("");
+}
+$("kindbar").addEventListener("click", e => {
+  const b = e.target.closest("[data-kb]"); if (!b) return;
+  const v = b.dataset.kb; state.picks.kind = new Set(v === "both" ? [] : KINDS.filter(k => k !== v)); changed();
+  toast(v === "both" ? "Showing shelters and rescues" : v === "Shelter" ? "Showing shelter dogs only" : "Showing rescue dogs only");
+});
+function drawDeck() {
+  drawKindbar();
+  const list = deckList(), deck = $("deck");
+  $("b-deck").hidden = !list.length; $("b-deck").textContent = list.length > 99 ? "99+" : list.length;
+  if (tab === "deck" && sec === "dogs") $("subtitle").textContent = list.length ? `${list.length} dog${list.length === 1 ? "" : "s"} to decide on` : "All caught up";
+  ["a-no", "a-star", "a-park", "a-next", "a-info"].forEach(id => $(id).disabled = !list.length);
+  $("a-undo").disabled = !history.length;
+  if (!list.length) { deck.innerHTML = `<div class="empty"><b>You've gone through every dog</b>that matches your filters. New dogs appear here after each refresh, every other day.</div>`; return; }
+  deck.innerHTML = (list[1] ? deckCard(list[1], true) : "") + deckCard(list[0], false);
+  sharpen(deck);
+  if (list[2] && list[2].bigc != null) bigBatch(list[2].bigc);  // fetch the next dog's batch early
+}
+let drag = null;
+$("deck").addEventListener("pointerdown", e => {
+  const card = e.target.closest(".dcard.top"); if (!card) return;
+  drag = { x: e.clientX, y: e.clientY, dx: 0, dy: 0, card, moved: false, id: e.pointerId };
+  card.setPointerCapture(e.pointerId); card.style.transition = "none";
+});
+$("deck").addEventListener("pointermove", e => {
+  if (!drag || e.pointerId !== drag.id) return;
+  drag.dx = e.clientX - drag.x; drag.dy = e.clientY - drag.y;
+  if (Math.abs(drag.dx) + Math.abs(drag.dy) > 8) drag.moved = true;
+  drag.card.style.transform = `translate(${drag.dx}px,${drag.dy}px) rotate(${drag.dx / 20}deg)`;
+  const s = drag.card.querySelector.bind(drag.card);
+  s(".s-star").style.opacity = Math.max(0, Math.min(1, drag.dx / 110));
+  s(".s-no").style.opacity = Math.max(0, Math.min(1, -drag.dx / 110));
+  s(".s-park").style.opacity = Math.abs(drag.dx) < 60 ? Math.max(0, Math.min(1, -drag.dy / 110)) : 0;
+  s(".s-next").style.opacity = Math.abs(drag.dx) < 60 ? Math.max(0, Math.min(1, drag.dy / 110)) : 0;
+});
+function endDrag(e) {
+  if (!drag || (e && e.pointerId !== drag.id)) return;
+  const { dx, dy, card, moved } = drag; drag = null;
+  if (!moved) { card.style.transform = ""; openDetail(card.dataset.key); return; }
+  if (dx > 110) return decide("star", card);
+  if (dx < -110) return decide("no", card);
+  if (dy < -110 && Math.abs(dx) < 80) return decide("park", card);
+  if (dy > 110 && Math.abs(dx) < 80) return decide("next", card);
+  card.style.transition = "transform .2s"; card.style.transform = "";
+  card.querySelectorAll(".stamp").forEach(s => s.style.opacity = 0);
+}
+$("deck").addEventListener("pointerup", endDrag);
+$("deck").addEventListener("pointercancel", endDrag);
+function topCard() { return $("deck").querySelector(".dcard.top"); }
+async function decide(status, card) {
+  card = card || topCard(); if (!card) return;
+  const key = card.dataset.key;
+  const fly = status === "star" ? "translate(140%,0) rotate(18deg)" : status === "no" ? "translate(-140%,0) rotate(-18deg)" : status === "next" ? "translate(0,130%)" : "translate(0,-130%)";
+  card.style.transition = "transform .25s ease"; card.style.transform = fly;
+  const prev = STATUS[key] ? { ...STATUS[key] } : null;
+  setTimeout(async () => {
+    history.push({ key, prev });
+    await setStatus(key, status, prev);
+    if (status === "no") offerSiblings(key);
+  }, 200);
+}
+["star", "no", "park", "next"].forEach(s => $("a-" + s).addEventListener("click", () => decide(s)));
+$("a-info").addEventListener("click", () => { const c = topCard(); if (c) openDetail(c.dataset.key); });
+$("a-undo").addEventListener("click", async () => {
+  const h = history.pop(); if (!h) return;
+  await setStatus(h.key, h.prev ? h.prev.status : null, STATUS[h.key] ? { ...STATUS[h.key] } : null, h.prev && h.prev.order);
+  toast("Undone");
+});
+
+// ---- saying No to a whole litter ----
+const openMates = c => c && c.litter ? c.litter.mates.map(k => DATA.dogs.find(d => d.key === k)).filter(d => d && !unavailable(d) && statusOf(d) !== "no") : [];
+let sibT = null;
+function offerSiblings(key) {
+  const c = DATA.dogs.find(d => d.key === key), mates = openMates(c), el = $("sibask");
+  if (!mates.length) return;
+  el.innerHTML = `${esc(c.name)} has ${mates.length} sibling${mates.length === 1 ? "" : "s"} here (${esc(mates.map(m => m.name).join(", "))}). <button type="button" class="btn" id="sib-all" style="width:auto;margin:8px 4px 0;padding:8px 14px">Say no to them too</button><button type="button" class="btn soft" id="sib-keep" style="width:auto;margin:8px 4px 0;padding:8px 14px">Keep them</button>`;
+  el.hidden = false; el.dataset.keys = mates.map(m => m.key).join("|");
+  clearTimeout(sibT); sibT = setTimeout(() => el.hidden = true, 9000);
+}
+async function noToAll(keys) {
+  for (const k of keys) { const prev = STATUS[k] ? { ...STATUS[k] } : null; history.push({ key: k, prev }); await setStatus(k, "no", prev); }
+  toast(`${keys.length} dog${keys.length === 1 ? "" : "s"} moved to Said no`);
+}
+$("sibask").addEventListener("click", async e => {
+  const el = $("sibask");
+  if (e.target.id === "sib-all") { el.hidden = true; await noToAll(el.dataset.keys.split("|")); }
+  if (e.target.id === "sib-keep") el.hidden = true;
+});
+document.addEventListener("click", async e => {
+  const g = e.target.closest("[data-nogroup]"); if (!g) return;
+  e.stopPropagation(); await noToAll(g.dataset.nogroup.split("|"));
+});
+
+// ---- saving Star / Park / No (shows at once; saved in the background) ----
+async function setStatus(key, status, revertTo, order) {
+  if (!db) { toast("Storage isn't available on this device."); drawAll(); return; }
+  const now = new Date().toISOString();
+  if (status) {
+    const same = DATA.dogs.filter(d => statusOf(d) === status && d.key !== key);
+    order = order ?? (same.length ? Math.max(...same.map(d => STATUS[d.key].order ?? 0)) + 1 : 1);
+    STATUS[key] = { status, order, updated: now };
+  } else delete STATUS[key];
+  drawAll();
+  try {
+    const ref = db.collection("status").doc(key);
+    if (status) await ref.set({ status, order, updated: now }); else await ref.delete();
+    // Clear any copy saved under this dog's older links, so it can't come back.
+    const c = DATA.dogs.find(d => d.key === key);
+    for (const k of (c && c.urls || []).map(keyOf).filter(k => k !== key)) { try { await db.collection("status").doc(k).delete(); } catch (e) {} }
+    if (status) toast(status === "star" ? "★ Starred" : status === "park" ? "Parked for later" : status === "next" ? "Saved to look at next" : "Moved to Said no");
+  } catch (err) {
+    if (revertTo) STATUS[key] = revertTo; else delete STATUS[key];
+    drawAll(); toast("Couldn't save. Check your connection and try again.");
+  }
+}
+async function move(key, dir) {
+  const st = statusOf({ key }), list = listOf(st), i = list.findIndex(d => d.key === key), j = i + dir;
+  if (i < 0 || j < 0 || j >= list.length) return;
+  const keys = list.map(d => d.key); [keys[i], keys[j]] = [keys[j], keys[i]];
+  keys.forEach((k, n) => STATUS[k] = { ...STATUS[k], order: n + 1 }); drawAll();
+  try { for (let n = 0; n < keys.length; n++) await db.collection("status").doc(keys[n]).set({ ...STATUS[keys[n]], order: n + 1, updated: new Date().toISOString() }); }
+  catch (err) { toast("Couldn't save the new order."); }
+}
+
+// ---- lists (Starred, Parked, Not available, Said no, search) ----
+function rowHTML(c, movable) {
+  return `<div class="row" data-open="${esc(c.key)}">${photo(c)}<div><div class="t">${esc(c.name)}</div>
+    <div class="s">${esc([breedOf(c), ageOf(c)].filter(Boolean).join(" · "))}</div><div class="s">${esc(weightLabel(c))} · ${esc(c.rescue)}</div><div class="s"><b>${esc(kindOf(c.rescue))}</b>${trialOf(c) ? " · " + esc(trialOf(c)) : ""}</div>
+    ${NOTES[c.key] ? `<div class="s">📝 My notes</div>` : ""}</div>
+    ${movable ? `<div class="mv"><button type="button" data-move="-1" data-key="${esc(c.key)}" aria-label="Move ${esc(c.name)} up">↑</button><button type="button" data-move="1" data-key="${esc(c.key)}" aria-label="Move ${esc(c.name)} down">↓</button></div>` : `<span class="s">›</span>`}</div>`;
+}
+function drawList(s, el) {
+  const list = listOf(s);
+  const notes = { next: "Dogs to come back to. They also keep coming back in Go through (one after every 10 dogs) until you Star, Park or say No. Use the arrows to order them.", star: "Your favorites. Use the arrows to put them in order.", park: "Maybe later. Use the arrows to order them.",
+    gone: "Adoption pending, on hold, or no longer listed. A dog moves back by itself if it's listed again; dogs that left stay here 60 days.",
+    no: "Kept in case you change your mind. Open a dog and tap No again to move it back." }[s];
+  el.innerHTML = `<p class="sec-note">${esc(notes)}</p>` + (list.length ? list.map(c => rowHTML(c, s === "star" || s === "park" || s === "next")).join("")
+    : `<div class="empty"><b>${s === "star" ? "Nothing starred yet" : s === "park" ? "Nothing parked yet" : s === "next" ? "Nothing saved for next yet" : "Nothing here"}</b>${s === "star" ? "Swipe right on a dog you like." : s === "park" ? "Swipe up on a dog to park it." : s === "next" ? "Swipe down on a dog, or tap Next." : ""}</div>`);
+}
+document.addEventListener("click", async e => {
+  const mv = e.target.closest("[data-move]");
+  if (mv) { e.stopPropagation(); if (db) await move(mv.dataset.key, Number(mv.dataset.move)); return; }
+  const op = e.target.closest("[data-open]");
+  if (op) openDetail(op.dataset.open);
+});
+
+// ---- detail page ----
+function answer(v) {
+  if (Array.isArray(v)) { if (v.length === 1 && v[0] === "not stated") return `<span class="ns">not stated</span>`; return `<ul>${v.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`; }
+  if (v === "not stated") return `<span class="ns">not stated</span>`;
+  if (/^https:\/\//.test(v)) return `<a href="${esc(v)}" target="_blank" rel="noopener">${esc(v)}</a>`;
+  return esc(v);
+}
+let openKey = null;
+function openDetail(key) {
+  const c = DATA.dogs.find(d => d.key === key); if (!c) return;
+  openKey = key; $("d-title").textContent = c.name; drawDetail(); openSheet("detail");
+  $("d-body").scrollTop = 0;
+}
+function drawDetail() {
+  const c = DATA.dogs.find(d => d.key === openKey); if (!c) return;
+  const st = statusOf(c), n = NOTES[c.key];
+  const tags = [`<span class="tag">${esc(weightLabel(c))}</span>`];
+  if (c.pair) tags.push(`<span class="tag">Bonded pair</span>`);
+  tags.push(`<span class="tag ${c.housetrained === "not stated" ? "warn" : ""}">${c.housetrained === "not stated" ? "House-training not stated" : "House-training mentioned"}</span>`);
+  if (isNew(c)) tags.push(`<span class="tag">New</span>`);
+  if (shedScore(c) != null) tags.push(`<span class="tag">${esc(shedBand(c))} (breed)</span>`);
+  if (c.gone) tags.push(`<span class="tag no">No longer listed</span>`); else if (c.pending) tags.push(`<span class="tag no">Adoption pending / on hold</span>`);
+  const draft = $("d-note") && $("d-note").dataset.dirty ? $("d-note").value : null;
+  $("d-body").innerHTML = `<div class="hero">${photo(c, "", true)}</div>
+    <p class="d-nm">${esc(c.name)}</p><p class="d-sub">${esc([breedOf(c), ageOf(c)].filter(Boolean).join(" · "))}<br>${esc(c.rescue)} · ${esc(c.town || "")} · ${esc(kindOf(c.rescue))}</p>
+    <div class="tags">${tags.join("")}</div>
+    ${c.unverified ? `<p class="alert">Listing not verified: the page would not open.</p>` : ""}
+    ${c.fence_required ? `<p class="alert">Fenced yard required</p>` : ""}
+    ${(c.possible_dups || []).length ? `<p class="alert">Possible duplicate of ${c.possible_dups.map(esc).join("; ")}. Compare the photos before contacting both.</p>` : ""}
+    <div class="dact"><button type="button" data-s="no" aria-pressed="${st === "no"}">✕ No</button><button type="button" data-s="park" aria-pressed="${st === "park"}">? Park</button><button type="button" data-s="next" aria-pressed="${st === "next"}">Next</button><button type="button" data-s="star" aria-pressed="${st === "star"}">★ Star</button></div>
+    ${(c.urls || [c.url]).filter(u => /^https:\/\//.test(u || "")).map((u, i, all) => `<a class="btn" href="${esc(u)}" target="_blank" rel="noopener">${all.length > 1 ? `Open listing ${i + 1} of ${all.length}` : "Open the rescue's listing"} ↗</a>`).join("")}
+    ${(c.videos || []).filter(v => /^https:\/\//.test(v)).map((v, i, all) => `<a class="btn soft" href="${esc(v)}" target="_blank" rel="noopener">▶ Watch video${all.length > 1 ? " " + (i + 1) : ""}</a>`).join("")}
+    ${breedBtn(c)}
+    <div class="box"><h3><label for="d-note">My notes</label></h3>
+      <textarea id="d-note" placeholder="Questions to ask, how you feel about this dog…">${esc(draft ?? (n ? n.text : ""))}</textarea>
+      <button class="btn" type="button" id="d-save" ${db ? "" : "disabled"}>Save note</button><span class="st" id="d-st">${n ? "Saved " + esc(when(n.updated)) : db ? "" : "Storage isn't available on this device."}</span></div>
+    <details class="box ans"><summary>All 20 answers from the listing</summary><dl>${c.answers.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${answer(v)}</dd>`).join("")}</dl></details>`;
+  sharpen($("d-body"));
+  if (draft !== null) $("d-note").dataset.dirty = "1";
+}
+$("d-body").addEventListener("input", e => { if (e.target.id === "d-note") e.target.dataset.dirty = "1"; });
+$("d-body").addEventListener("click", async e => {
+  const b = e.target.closest("[data-s]");
+  if (b) { const cur = STATUS[openKey] ? { ...STATUS[openKey] } : null; const s = b.dataset.s; history.push({ key: openKey, prev: cur }); await setStatus(openKey, cur && cur.status === s ? null : s, cur); if (s === "no" && !(cur && cur.status === "no")) offerSiblings(openKey); return; }
+  if (e.target.id === "d-save") {
+    const ta = $("d-note"), st = $("d-st"), text = ta.value.trim(), c = DATA.dogs.find(d => d.key === openKey);
+    e.target.disabled = true; st.textContent = "Saving…";
+    try {
+      const ref = db.collection("notes").doc(openKey);
+      if (text) await ref.set({ text, updated: new Date().toISOString(), name: c.name, rescue: c.rescue, url: c.url }); else await ref.delete();
+      delete ta.dataset.dirty; st.textContent = text ? "Saved" : "Note removed";
+    } catch (err) { st.textContent = "Couldn't save. Check your connection and tap Save again."; }
+    finally { e.target.disabled = false; }
+  }
+});
+
+// ---- sheets and tabs ----
+function openSheet(id) { $(id).classList.add("open"); }
+function closeSheet(id) { $(id).classList.remove("open"); if (id === "detail") openKey = null; }
+document.addEventListener("click", e => { const c = e.target.closest("[data-close]"); if (c) closeSheet(c.dataset.close); });
+const TITLES = { deck: "Go through", next: "Look at next", star: "Starred", park: "Parked", sib: "Siblings", more: "More" };
+let sec = "dogs", ciTab = "check";
+const CI_TITLES = { check: "Check in", land: "Where I land", hist: "Past check-ins", size: "Size trade-offs", quiz: "Find my match" };
+function showViews() {
+  ["deck", "next", "star", "park", "sib", "more"].forEach(t => $("v-" + t).hidden = sec !== "dogs" || t !== tab);
+  ["check", "land", "hist", "size", "quiz"].forEach(t => $("v-" + t).hidden = sec !== "check" || t !== ciTab);
+  $("v-q").hidden = sec !== "q";
+  $("seg-dogs").hidden = sec !== "dogs"; $("seg-check").hidden = sec !== "check";
+  $("open-filters").hidden = sec !== "dogs";
+  document.querySelectorAll("nav.tabs button").forEach(x => x.setAttribute("aria-selected", x.dataset.sec === sec));
+  document.querySelectorAll("#seg-dogs button").forEach(x => x.setAttribute("aria-selected", x.dataset.tab === tab));
+  document.querySelectorAll("#seg-check button").forEach(x => x.setAttribute("aria-selected", x.dataset.ci === ciTab));
+  if (sec === "check") { $("title").firstChild.nodeValue = CI_TITLES[ciTab]; $("subtitle").textContent = ciTab === "size" ? "What each size would mean for me" : ciTab === "quiz" ? "One questionnaire, all the quizzes combined" : "How I'm feeling about adopting"; }
+  if (sec === "q") { $("title").firstChild.nodeValue = "Questions"; $("subtitle").textContent = "What to ask each place"; }
+  try { localStorage.setItem("dogfinder-tab", tab); localStorage.setItem("dogapp-sec", sec); localStorage.setItem("dogapp-ci", ciTab); } catch (e) {}
+}
+document.querySelectorAll("#seg-dogs button").forEach(b => b.addEventListener("click", () => { tab = b.dataset.tab; showViews(); drawAll(); }));
+document.querySelectorAll("#seg-check button").forEach(b => b.addEventListener("click", () => { ciTab = b.dataset.ci; showViews(); }));
+document.addEventListener("click", e => { const g = e.target.closest("[data-goci]"); if (g) { sec = "check"; ciTab = g.dataset.goci; showViews(); $("v-" + ciTab).scrollTop = 0; } });
+document.querySelectorAll("nav.tabs button").forEach(b => b.addEventListener("click", () => { sec = b.dataset.sec; showViews(); if (sec === "dogs") drawAll(); }));
+document.querySelectorAll("[data-list]").forEach(b => b.addEventListener("click", () => {
+  const s = b.dataset.list; $("l-title").textContent = s === "gone" ? "Not available" : "Said no";
+  drawList(s, $("l-body")); $("l-body").dataset.list = s; openSheet("listsheet");
+}));
+
+// ---- filters sheet ----
+function activeFilters() {
+  let n = ALL_W.filter(w => w !== "over" && !state.w.has(w)).length + Object.values(state.inc).filter(v => !v).length + (state.video ? 1 : 0) + (state.notes ? 1 : 0);
+  Object.values(state.picks).forEach(s => n += s.size ? 1 : 0); return n;
+}
+function tog(attr, val, label, on) { return `<button type="button" ${attr}="${esc(val)}" aria-pressed="${on}">${esc(label)}</button>`; }
+const openFacets = new Set(), findText = {};
+function drawFilters() {
+  const facets = FACETS.map(f => {
+    const counts = new Map(), all = new Map();
+    DATA.dogs.forEach(c => f.get(c).forEach(v => all.set(v, 1)));
+    DATA.dogs.filter(c => !statusOf(c) && !unavailable(c) && matches(c, f.id)).forEach(c => f.get(c).forEach(v => counts.set(v, (counts.get(v) || 0) + 1)));
+    const vals = [...all.keys()].sort((a, b) => f.order ? f.order.indexOf(a) - f.order.indexOf(b) : (a === "Not stated") - (b === "Not stated") || a.localeCompare(b));
+    const off = state.picks[f.id] || new Set();
+    if (f.id === "kind") return "";
+    const label = v => `<label data-v="${esc(v)}" ${findText[f.id] && !v.toLowerCase().includes(findText[f.id]) ? "hidden" : ""}><input type="checkbox" data-facet-v="${f.id}" value="${esc(v)}" ${off.has(v) ? "" : "checked"}> <span>${esc(v)}</span><span class="n">${counts.get(v) || 0}</span></label>`;
+    if (f.id === "rescue") {
+      const kindOff = state.picks.kind || new Set();
+      return `<details class="facet" data-facet="rescue" ${openFacets.has("rescue") ? "open" : ""}><summary>Which ones <span>${off.size ? `${vals.length - off.size} of ${vals.length}` : "all"}</span></summary><div class="fp">
+        <input type="search" placeholder="Find a shelter or rescue" data-find="rescue" value="${esc(findText.rescue || "")}">
+        ${KINDS.filter(k => !kindOff.has(k)).map(k => { const vs = vals.filter(v => kindOf(v) === k); return vs.length ? `<div class="kgrp"><h4>${k === "Shelter" ? "Shelters" : k === "Rescue" ? "Rescues" : "Private owners"} (${vs.length})</h4>
+          <div class="fa"><button type="button" data-all="rescue" data-kind="${k}">All on</button><button type="button" data-none="rescue" data-kind="${k}">All off</button></div>${vs.map(label).join("")}</div>` : ""; }).join("")}</div></details>`;
+    }
+    return `<details class="facet" data-facet="${f.id}" ${openFacets.has(f.id) ? "open" : ""}><summary>${esc(f.label)} <span>${off.size ? `${vals.length - off.size} of ${vals.length}` : "all"}</span></summary><div class="fp">
+      ${f.search ? `<input type="search" placeholder="Find a breed" data-find="${f.id}" value="${esc(findText[f.id] || "")}">` : ""}
+      <div class="fa"><button type="button" data-all="${f.id}">All on</button><button type="button" data-none="${f.id}">All off</button></div>
+      ${vals.map(v => `<label data-v="${esc(v)}" ${findText[f.id] && !v.toLowerCase().includes(findText[f.id]) ? "hidden" : ""}><input type="checkbox" data-facet-v="${f.id}" value="${esc(v)}" ${off.has(v) ? "" : "checked"}> <span>${esc(v)}</span><span class="n">${counts.get(v) || 0}</span></label>`).join("")}</div></details>`;
+  }).join("");
+  $("f-body").innerHTML = `<div class="fgroup"><h3>Weight</h3><div class="tog">${tog("data-w", "ok", "Up to 20 lbs", state.w.has("ok"))}${tog("data-w", "mid", "20–25 lbs", state.w.has("mid"))}${tog("data-w", "unknown", "Weight not stated", state.w.has("unknown"))}</div></div>
+    <div class="fgroup"><h3>Include</h3><div class="tog">${tog("data-inc", "singles", "Single dogs", state.inc.singles)}${tog("data-inc", "pairs", "Bonded pairs", state.inc.pairs)}${tog("data-inc", "htYes", "House-training mentioned", state.inc.htYes)}${tog("data-inc", "htNo", "House-training not stated", state.inc.htNo)}</div></div>
+    <div class="fgroup"><h3>Shelter or rescue</h3><div class="tog">${KINDS.map(k => tog("data-kind-tog", k, k === "Shelter" ? "Shelters" : k === "Rescue" ? "Rescues" : "Private owners", !(state.picks.kind || new Set()).has(k))).join("")}</div>
+      <p class="st" style="margin:6px 0 0">Shelters: county and city shelters, humane societies and SPCAs, usually quicker to adopt from. Rescues: foster-based groups with an application first. Pick the names under "Which ones" below.</p></div>
+    <div class="fgroup"><h3>Only show</h3><div class="tog">${tog("data-only", "video", "Dogs with a video", state.video)}${tog("data-only", "notes", "Dogs with my notes", state.notes)}</div></div>
+    <div class="fgroup"><h3><label for="f-sort">Order</label></h3><select id="f-sort">${[["newest", "Newest first"], ["name", "Name"], ["weight", "Weight, lightest first"], ["age", "Age, youngest first"], ["rescue", "Rescue"]].map(([v, l]) => `<option value="${v}" ${state.sort === v ? "selected" : ""}>${l}</option>`).join("")}</select></div>
+    <div class="fgroup"><h3>Choose</h3>${facets}</div>
+    <p class="st">${deckList().length} dogs to decide on with these filters. Everything starts switched on; switch things off to narrow the list.</p>`;
+}
+function changed() { saveFilters(); drawFilters(); drawAll(); }
+$("f-body").addEventListener("click", e => {
+  const b = e.target.closest("[data-w],[data-inc],[data-only],[data-all],[data-none],[data-kind-tog]"); if (!b) return;
+  if (b.dataset.kindTog) { const off = state.picks.kind || (state.picks.kind = new Set()); const k = b.dataset.kindTog; off.has(k) ? off.delete(k) : off.add(k); return changed(); }
+  if (b.dataset.w) { const w = b.dataset.w; state.w.has(w) ? state.w.delete(w) : state.w.add(w); }
+  else if (b.dataset.inc) state.inc[b.dataset.inc] = !state.inc[b.dataset.inc];
+  else if (b.dataset.only) state[b.dataset.only] = !state[b.dataset.only];
+  else {
+    const id = b.dataset.all || b.dataset.none, off = state.picks[id] || (state.picks[id] = new Set());
+    (b.closest(".kgrp") || b.closest(".fp")).querySelectorAll("label:not([hidden]) input").forEach(cb => b.dataset.all ? off.delete(cb.value) : off.add(cb.value));
+  }
+  changed();
+});
+$("f-body").addEventListener("change", e => {
+  if (e.target.id === "f-sort") { state.sort = e.target.value; return changed(); }
+  const id = e.target.dataset.facetV; if (!id) return;
+  const off = state.picks[id] || (state.picks[id] = new Set());
+  e.target.checked ? off.delete(e.target.value) : off.add(e.target.value); changed();
+});
+$("f-body").addEventListener("toggle", e => { const d = e.target.closest && e.target.closest("details.facet"); if (d) d.open ? openFacets.add(d.dataset.facet) : openFacets.delete(d.dataset.facet); }, true);
+$("f-body").addEventListener("input", e => {
+  const id = e.target.dataset.find; if (!id) return;
+  findText[id] = e.target.value.trim().toLowerCase();
+  e.target.closest(".fp").querySelectorAll("label[data-v]").forEach(l => { l.hidden = findText[id] && !l.dataset.v.toLowerCase().includes(findText[id]); });
+});
+$("f-reset").addEventListener("click", () => { state.w = new Set(ALL_W); state.inc = { ...INC }; state.video = state.notes = false; state.picks = {}; changed(); toast("Filters reset: everything is on"); });
+$("open-filters").addEventListener("click", () => { drawFilters(); openSheet("filters"); });
+$("m-filters").addEventListener("click", () => { drawFilters(); openSheet("filters"); });
+function saveFilters() { try { localStorage.setItem("dogfinder-phone-filters", JSON.stringify({ w: [...state.w], inc: state.inc, video: state.video, notes: state.notes, sort: state.sort, picks: Object.fromEntries(Object.entries(state.picks).map(([k, v]) => [k, [...v]])) })); } catch (e) {} }
+function loadFilters() {
+  try {
+    const f = JSON.parse(localStorage.getItem("dogfinder-phone-filters") || "null"); if (!f) return;
+    state.w = new Set(f.w || ALL_W); state.inc = { ...INC, ...(f.inc || {}) }; state.video = !!f.video; state.notes = !!f.notes; state.sort = f.sort || "newest";
+    state.picks = Object.fromEntries(Object.entries(f.picks || {}).map(([k, v]) => [k, new Set(v)]));
+  } catch (e) {}
+}
+
+// ---- search (More tab): looks through every dog, whatever the filters say ----
+$("q").addEventListener("input", e => { searchQ = e.target.value.trim().toLowerCase(); drawSearch(); });
+function drawSearch() {
+  const res = $("search-results"), main = $("more-main");
+  if (!searchQ) { res.innerHTML = ""; main.hidden = false; return; }
+  main.hidden = true;
+  const hits = DATA.dogs.filter(c => { const hay = (c.name + " " + c.rescue + " " + (c.town || "") + " " + JSON.stringify(c.answers)).toLowerCase(); return searchQ.split(/\s+/).every(w => hay.includes(w)); }).sort(byName);
+  res.innerHTML = `<p class="sec-note">${hits.length} match${hits.length === 1 ? "" : "es"} (search looks at every dog, whatever the filters say)</p>` + hits.slice(0, 80).map(c => rowHTML(c, false)).join("");
+}
+
+// ---- More tab: counts and notes ----
+function drawMore() {
+  $("m-gone").textContent = listOf("gone").length; $("m-no").textContent = listOf("no").length;
+  const n = activeFilters(); $("m-fcount").textContent = n ? `${n} on` : "none";
+  const small = DATA.dogs.filter(c => band(c) === "ok");
+  const items = [[small.length, "up to 20 lbs"], [DATA.dogs.filter(c => band(c) === "mid").length, "20–25 lbs"], [DATA.dogs.filter(c => band(c) === "unknown").length, "weight not stated"],
+    [small.filter(c => c.pair).length, "pairs up to 20 lbs"], [DATA.dogs.filter(isNew).length, `new in ${NEW_DAYS} days`], [Object.keys(NOTES).length, "with my notes"]];
+  $("stats").innerHTML = items.map(([v, t]) => `<div><b>${v}</b><span>${esc(t)}</span></div>`).join("");
+  $("checked").textContent = `Rescues last checked ${DATA.checked}. ${DATA.dogs.length} dogs in all.`;
+  const failed = (DATA.coverage || []).filter(s => !s.ok);
+  $("foot").textContent = "Answers are quoted word for word from each listing; read them yourself before deciding. Dogs listed over 25 lbs are left out." + (failed.length ? ` Not checked this time: ${failed.map(s => s.source).join("; ")}.` : "");
+}
+
+// ---- Add a dog (requests) ----
+let _urls = null; const dogUrls = () => (_urls = _urls || new Set(DATA ? DATA.dogs.flatMap(c => c.urls || [c.url]) : []));
+const effStatus = r => (r.status || "waiting") !== "waiting" ? r.status : (dogUrls().has(r.url) ? "added" : "waiting");
+function renderRequests() {
+  const waiting = REQS.filter(r => effStatus(r) === "waiting");
+  $("inbox-ct").textContent = REQS.length ? (waiting.length ? `· ${waiting.length} waiting` : "· all handled") : "";
+  const done = REQS.length - waiting.length;
+  $("reqs").innerHTML = (done ? `<li class="st">${done} earlier request${done === 1 ? "" : "s"} already handled.</li>` : "") + waiting.map(r =>
+    `<li>${esc(r.url || r.note || "")}${r.note && r.url ? `<br><span class="st">${esc(r.note)}</span>` : ""}<br><span class="st">Waiting · ${esc(when(r.created))}</span> <button type="button" class="rm" data-req="${esc(r.id)}">Remove</button></li>`).join("");
+}
+function linksIn(text) { const found = (text.match(/https?:\/\/[^\s<>"')\]|,]+/g) || []).map(u => u.replace(/[.;]+$/, "").replace(/&amp;/g, "&")); const sent = new Set(REQS.map(r => r.url)); return [...new Set(found)].filter(u => !sent.has(u)); }
+$("req-url").addEventListener("input", e => { const n = linksIn(e.target.value).length; $("req-found").textContent = e.target.value.trim() ? (n ? `${n} new link${n === 1 ? "" : "s"} found` : "No new links yet. Links start with https://") : ""; });
+$("req-form").addEventListener("submit", async e => {
+  e.preventDefault();
+  const links = linksIn($("req-url").value), note = $("req-note").value.trim(), st = $("req-st"), btn = $("req-send");
+  if (!db) { st.textContent = "Storage isn't available on this device."; return; }
+  if (!links.length) { st.textContent = "No new links found. Paste links that start with https://"; return; }
+  btn.disabled = true; let sent = 0;
+  try { for (const url of links) { st.textContent = `Saving ${sent + 1} of ${links.length}…`; await db.collection("requests").add({ url, note, status: "waiting", created: new Date().toISOString() }); sent++; }
+    $("req-url").value = ""; $("req-note").value = ""; $("req-found").textContent = ""; st.textContent = `Saved ${sent} request${sent === 1 ? "" : "s"} on this device.`;
+  } catch (err) { st.textContent = sent ? `Saved ${sent} of ${links.length}. Tap Save again for the rest.` : "Couldn't save on this device."; if (sent) $("req-url").value = links.slice(sent).join("\n"); }
+  finally { btn.disabled = false; }
+});
+$("reqs").addEventListener("click", async e => { const b = e.target.closest("[data-req]"); if (!b || !db) return; b.disabled = true; try { await db.collection("requests").doc(b.dataset.req).delete(); } catch (err) { b.disabled = false; } });
+
+// ---- breed guide ----
+const RATING_ORDER = [["affectionate_with_family", "Cuddly and affectionate"], ["barking_level", "Barking"], ["energy_level", "Energy"], ["shedding_level", "Shedding"],
+  ["coat_grooming_frequency", "Grooming needed"], ["good_with_other_dogs", "Good with other dogs"], ["trainability_level", "Easy to train"], ["adaptability_level", "Adapts to change"]];
+const TOPIC_LABEL = { alone: "Being alone", house: "House-training", travel: "Travel, heat and flat faces", cuddle: "Cuddling and closeness", groom_cost: "Grooming (cost and upkeep)", dig_prey: "Digging, escaping, chasing", barking: "Barking" };
+function breedKeys(c) {
+  if (!BREEDS) return [];
+  const full = breedOf(c).toLowerCase(); if (!full) return [];
+  const all = Object.values(BREEDS), keys = [], add = k => { if (k && !keys.includes(k)) keys.push(k); };
+  all.filter(b => b.kind === "cross" && new RegExp(b.match).test(full)).forEach(b => add(b.key));
+  const parts = full.split(/\s*(?:\/|&|;|\band\b|\bx\b|\bwith\b)\s*/).map(p => p.replace(/\((?:mix|unknown type)[^)]*\)|\bmix(?:ed)?\b|\bbreed\b/g, "").trim()).filter(Boolean);
+  const named = [];
+  parts.forEach(p => {
+    const hit = all.find(b => b.kind === "breed" && new RegExp(b.match).test(p));
+    if (hit) { named.push(hit.key); add(hit.key); return; }
+    if (keys.some(k => BREEDS[k].kind === "cross")) return;
+    const g = all.find(b => b.kind === "group" && new RegExp(b.match).test(p)); if (g) add(g.key);
+  });
+  for (const a of named) for (const b of named) { const x = PAIRS[a + "+" + b]; if (x && BREEDS[x] && !keys.includes(x)) keys.unshift(x); }
+  return keys;
+}
+function breedBtn(c) { const k = breedKeys(c); return k.length ? `<button type="button" class="bbtn" data-breeds="${esc(k.join(","))}">ⓘ Breed info: ${esc(k.map(x => BREEDS[x].label.replace(/ \(.*$/, "")).join(" · "))} ›</button>` : ""; }
+function breedPanel(b) {
+  const kind = b.kind === "cross" ? "Crossbreed. Traits vary between the two parent breeds, so check both." : b.kind === "group" ? "A broad description of the whole group. A mix can vary a lot, so the dog's own listing matters most." : (b.group || "");
+  const life = b.lifespan ? `<div><b>${esc(b.lifespan)}</b><span>average lifespan (AKC)</span></div>` : b.life_sentence ? `<div><b>${esc((b.life_sentence.match(/\d+\s*(?:–|-|to|and)\s*\d+\s*years/) || [b.life_sentence])[0])}</b><span>average lifespan (PetMD)</span></div>` : "";
+  const size = b.weight ? `<div><b>${esc(b.weight)}</b><span>typical weight (AKC)</span></div>` : b.size_sentence ? `<div><b>${esc((b.size_sentence.match(/(?:about )?\d+\s*(?:–|-|to)\s*\d+\s*pounds/) || [""])[0] || "See note")}</b><span>typical weight (PetMD)</span></div>` : "";
+  const r = b.ratings || {};
+  const rows = RATING_ORDER.filter(([k]) => r[k]).map(([k, lab]) => `<span>${esc(lab)}</span><span class="bar" aria-label="${r[k].score} of 5">${[1, 2, 3, 4, 5].map(n => `<i class="${n <= r[k].score ? "on" : ""}"></i>`).join("")}</span><small>${r[k].score} of 5 · 1 = ${esc(r[k].low || "")}, 5 = ${esc(r[k].high || "")}</small>`).join("");
+  const q = b.quotes || {};
+  const quotes = Object.entries(TOPIC_LABEL).filter(([t]) => q[t]).map(([t, lab]) => `<dt>${esc(lab)}</dt>${q[t].map(s => `<dd>“${esc(s)}”</dd>`).join("")}`).join("");
+  const health = (b.health_issues || []).length ? `<dt>Health issues to ask about</dt><dd>${esc(b.health_issues.join(", "))}</dd>` : (b.health || []).length ? `<dt>Health</dt>${b.health.map(s => `<dd>“${esc(s)}”</dd>`).join("")}` : "";
+  const about = (b.about || []).length ? `<dl class="bq"><dt>About the group</dt>${b.about.map(s => `<dd>“${esc(s)}”</dd>`).join("")}</dl>` : "";
+  return `<section class="bp"><h3>${esc(b.label)}</h3><p class="kind">${esc(kind)}</p>${life || size ? `<div class="life">${life}${size}</div>` : ""}
+    ${b.blurb ? `<p>${esc(b.blurb)}</p>` : ""}${about}${rows ? `<div class="rt">${rows}</div>` : ""}${quotes || health ? `<dl class="bq">${quotes}${health}</dl>` : ""}
+    <p class="bsrc">Sources: ${(b.sources || []).filter(x => /^https:\/\//.test(x.url)).map(x => `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.name)} ↗</a>`).join(" · ")}. Quotes are the source's own words.</p></section>`;
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-breeds]"); if (!b || !BREEDS) return;
+  const ks = b.dataset.breeds.split(",").filter(k => BREEDS[k]); if (!ks.length) return;
+  $("bdlg-t").textContent = b.dataset.title || "Breed info"; $("bdlg-b").innerHTML = ks.map(k => breedPanel(BREEDS[k])).join(""); $("bdlg-b").scrollTop = 0; openSheet("breedsheet");
+});
+function drawGuide() {
+  if (!BREEDS) { $("bguide-list").innerHTML = `<p class="st">The breed guide couldn't be loaded.</p>`; return; }
+  const order = { breed: 0, cross: 1, group: 2 };
+  $("bguide-list").innerHTML = Object.values(BREEDS).sort((a, b) => order[a.kind] - order[b.kind] || a.label.localeCompare(b.label)).map(b =>
+    `<button type="button" data-breeds="${esc(b.key)}" data-title="${esc(b.label)}"><b>${esc(b.label)}</b><span>${esc(b.lifespan ? b.lifespan : b.kind === "group" ? "General mix" : b.kind === "cross" ? "Crossbreed" : "")}</span></button>`).join("");
+}
+
+// ---- draw everything ----
+// ---- Siblings: littermates listed separately, not as a bonded pair (matched at each refresh) ----
+function parseListingAge(t) {
+  t = String(t || "").toLowerCase(); if (!t) return "unknown";
+  let y = 0, m = 0, w = 0, hit = false, r;
+  if ((r = t.match(/(\d+)\s*y\b|(\d+)\s*-?\s*(?:years?|yrs?)\b/))) { y = Number(r[1] || r[2]); hit = true; }
+  if ((r = t.match(/(\d+)\s*m\b|(\d+)\s*-?\s*(?:months?|mos?)\b/))) { m = Number(r[1] || r[2]); hit = true; }
+  if ((r = t.match(/(\d+)\s*w\b|(\d+)\s*-?\s*weeks?\b/))) { w = Number(r[1] || r[2]); hit = true; }
+  const range = t.match(/\((\d+)\s*-\s*(\d+)\s*years?\)/);
+  if (hit && !range) {
+    const months = y * 12 + m + Math.floor(w / 4.35);
+    return months < 12 ? "puppy" : months < 36 ? "young" : months < 96 ? "adult" : "senior";
+  }
+  return /puppy|baby/.test(t) ? "puppy" : /senior/.test(t) ? "senior" : /young/.test(t) ? "young" : /adult/.test(t) ? "adult" : "unknown";
+}
+function sibAge(c) {
+  const t = ageOf(c).toLowerCase();
+  const r = t.match(/\(\s*(\d+)\s*(weeks?|months?)\s*-\s*\d+\s*(years?|yrs?)/);
+  if (/^\s*(puppy|baby|juvenile)/.test(t)) return "puppy";
+  if (r) return (r[2].startsWith("month") && Number(r[1]) >= 10) ? "young" : "mixed";
+  if (/\d+\s*-\s*\d+\s*(weeks?|months?)\b/.test(t) || (/puppy|juvenile|baby/.test(t) && !/years?|yrs?/.test(t)) || /(less than|under)\s*(1|one|a)\s*year/.test(t)) return "puppy";
+  const g = parseListingAge(t);
+  return g === "senior" ? "adult" : g;
+}
+const SIB_SECTIONS = [
+  ["young", "Young littermates (about 1 to 3 years)", true],
+  ["mixed", "Age range could be puppy or young: check each listing", true],
+  ["adult", "Adult or senior littermates", true],
+  ["unknown", "Age not stated", true],
+  ["puppy", "Puppy litters (under 1 year)", false],
+];
+function drawSib(el) {
+  const by = {};
+  DATA.dogs.forEach(c => { if (c.litter && !unavailable(c) && statusOf(c) !== "no") (by[c.litter.id] ||= []).push(c); });
+  const groups = Object.values(by), alone = groups.filter(g => g[0].litter.sure === "elsewhere"), real = groups.filter(g => g[0].litter.sure !== "elsewhere" && g.length > 1);
+  const ageRank = { young: 0, mixed: 1, adult: 2, unknown: 3, puppy: 4 };
+  const gAge = g => g.map(sibAge).sort((a, b) => ageRank[a] - ageRank[b])[0];
+  const box = g => { const said = g.some(c => c.litter.sure === "said"), q = (g.find(c => c.litter.why) || {}).litter?.why || "";
+    return `<div class="box" style="margin:10px 0;padding:10px 12px"><p style="margin:0 0 4px"><strong>${esc(g[0].rescue)}</strong> · ${g.length} dogs</p>
+      <p class="st" style="margin:0 0 6px">${said ? "The listing says they're littermates." : "Maybe littermates: same rescue, same intake date, same age and breed. Ask the rescue."}${q && said ? ` <em>“${esc(q.slice(0, 140))}”</em>` : ""}</p>
+      ${g.map(c => rowHTML(c, false)).join("")}
+      <button type="button" class="btn soft" data-nogroup="${esc(g.map(c => c.key).join("|"))}" style="margin-top:6px">✕ No to ${g.length === 2 ? "both" : "all " + g.length}</button></div>`; };
+  const secs = SIB_SECTIONS.map(([k, title, openIt]) => { const gs = real.filter(g => gAge(g) === k); if (!gs.length) return "";
+    const n = gs.reduce((s, g) => s + g.length, 0), inner = gs.map(box).join("");
+    return openIt ? `<h2>${esc(title)} <span class="st">${gs.length} group${gs.length === 1 ? "" : "s"}, ${n} dogs</span></h2>${inner}`
+      : `<details class="box"><summary style="font-weight:700;cursor:pointer">${esc(title)} <span class="st">${gs.length} groups, ${n} dogs</span></summary>${inner}</details>`; }).join("");
+  el.innerHTML = `<p class="sec-note">Dogs from the same litter that rescues list one by one, not as a bonded pair. Young dogs are first. Puppy litters are folded at the bottom. Bonded pairs stay in Go through, as before. Dogs you say no to move to More → Said no, where you can bring them back.</p>
+    <p class="alert">Caveat: two young littermates adopted together can bond more with each other than with you. Trainers often suggest separate walks, training time and sleeping spots at first. Ask the rescue whether they'd place two together.</p>`
+    + (secs || `<div class="empty"><b>No littermates found right now</b>The list is checked again at each refresh.</div>`)
+    + (alone.length ? `<details class="box"><summary style="font-weight:700;cursor:pointer">A sibling is mentioned but isn't listed here <span class="st">${alone.length} dogs</span></summary><p class="st">The rescue may have more of the litter. Ask them.</p>${alone.map(g => g.map(c => rowHTML(c, false) + `<p class="st" style="margin:-4px 0 8px 8px"><em>“${esc(c.litter.why.slice(0, 140))}”</em></p>`).join("")).join("")}</details>` : "");
+}
+function drawAll() {
+  if (!DATA) return;
+  drawDeck();
+  if (tab === "star") drawList("star", $("v-star"));
+  if (tab === "park") drawList("park", $("v-park"));
+  if (tab === "next") drawList("next", $("v-next"));
+  if (tab === "more") { drawMore(); drawSearch(); }
+  if (tab === "sib") drawSib($("v-sib"));
+  if (tab !== "deck" && sec === "dogs") $("subtitle").textContent = tab === "star" ? `${listOf("star").length} starred` : tab === "next" ? `${listOf("next").length} to look at next` : tab === "park" ? `${listOf("park").length} parked` : tab === "sib" ? "Littermates listed separately" : `${DATA.dogs.length} dogs · checked ${DATA.checked}`;
+  if (sec === "dogs") $("title").firstChild.nodeValue = TITLES[tab];
+  const n = activeFilters(); $("open-filters").innerHTML = n ? `Filters <b>${n}</b>` : "Filters";
+  if ($("listsheet").classList.contains("open")) drawList($("l-body").dataset.list, $("l-body"));
+  if (openKey && $("detail").classList.contains("open")) drawDetail();
+}
+
+async function startDb() {
+  db = window.LocalDogStore ? window.LocalDogStore.getDb() : null;
+  if (!db) { toast("Storage isn't available on this device."); drawAll(); return; }
+  db.collection("status").onSnapshot(snap => {
+    const next = {}; snap.docs.forEach(d => { const v = d.data(); if (v && v.status) next[d.id] = { status: String(v.status), order: Number(v.order) || 0, updated: v.updated }; });
+    STATUS = aliasOld(next); drawAll();
+  }, () => toast("Your Star, Park and No choices couldn't be loaded. Reload to try again."));
+  db.collection("notes").onSnapshot(snap => {
+    const next = {}; snap.docs.forEach(d => { const v = d.data(); if (v && v.text) next[d.id] = { text: String(v.text), updated: v.updated }; });
+    NOTES = aliasOld(next); if (tab !== "deck") drawAll();
+  }, () => {});
+  db.collection("requests").onSnapshot(snap => {
+    REQS = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => String(b.created || "").localeCompare(String(a.created || ""))); renderRequests();
+  }, () => { $("req-st").textContent = "Your requests couldn't be loaded. Reload to try again."; });
+  drawAll();
+}
+
+try {
+  const t = localStorage.getItem("dogfinder-tab"), s = localStorage.getItem("dogapp-sec"), c = localStorage.getItem("dogapp-ci");
+  if (t && TITLES[t]) tab = t; if (["dogs", "check", "q"].includes(s)) sec = s; if (c && CI_TITLES[c]) ciTab = c;
+} catch (e) {}
+showViews();
+fetch("breeds.json").then(r => r.json()).then(d => { BREEDS = d.breeds; PAIRS = d.pairs || {}; drawGuide(); if (openKey) drawDetail(); window.dispatchEvent(new Event("dogs-loaded")); }).catch(() => drawGuide());
+// status-updates.json: a recheck (from OpenBot) applied on top of dogs.json until the next full refresh.
+function applyUpdates(d, u) {
+  if (!u || !d || !Array.isArray(d.dogs)) return;
+  const when = Date.parse(u.checked), data = Date.parse(d.checked);
+  if (!when || (data && data > when)) return;
+  const gone = new Set(u.gone || []), pend = new Set(u.pending || []);
+  for (const c of d.dogs) {
+    const ks = [c.key, ...(c.urls || []).map(keyOf)];
+    if (ks.some(k => gone.has(k))) c.gone = true; else if (ks.some(k => pend.has(k))) c.pending = true;
+  }
+}
+fetch("dogs.json").then(r => r.json()).then(d => fetch("status-updates.json").then(r => r.ok ? r.json() : null).catch(() => null).then(u => { try { applyUpdates(d, u); } catch (e) {} return d; })).then(d => { DATA = d; loadFilters(); drawAll(); startDb(); window.dispatchEvent(new Event("dogs-loaded")); })
+  .catch(() => { $("deck").innerHTML = `<div class="empty"><b>The dog list didn't load.</b>Reload the page to try again.</div>`; });
+}
+</script>
+<script>
+{
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+// type: one (pick one), many (pick any), scale (1-5), text
+const Q = [
+  ["What I want", [
+    ["count","One dog or a bonded pair?","one",["One dog","A bonded pair","Either","Not sure today"]],
+    ["weight","Most I'd take, per dog?","one",["Up to 15 lbs","Up to 20 lbs","Up to 25 lbs"]],
+    ["age","Ages I'd consider","many",["Puppy","Young (1–2)","Adult (3–7)","Senior (8+)"]],
+    ["energy","Energy level I want","one",["Couch potato","Chill with some play","Playful and active","Doesn't matter"]],
+    ["ht","House-trained?","one",["Must be","Strongly prefer","I can work on it"]],
+    ["bed","Dog sleeping in my bed?","one",["Yes, I want that","Either way","No"]],
+    ["velcro","Follows me around, or independent?","one",["Velcro dog","Somewhere in between","Independent"]],
+    ["coat","Shedding and grooming","one",["Low-shed only","Some shedding is fine","Don't mind"]],
+    ["bark","Barking","one",["Needs to be quiet","Some is fine","Doesn't matter"]],
+    ["why","What do I want a dog to add to my life?","many",["Company at home","Cuddles","Walks and time outside","Routine and structure","A calm presence","Fun and play"]],
+  ]],
+  ["Size", [
+    ["size","Size I'm leaning toward today","one",["Small (up to 25 lbs)","Medium (25–50 lbs)","Large (50+ lbs)","Not sure"]],
+    ["lift","Heaviest dog I could lift into a car or carry in an emergency","one",["Up to 15 lbs","Up to 25 lbs","Up to 40 lbs","60 lbs or more"]],
+    ["pull","How much leash pulling my wrists can handle","scale",["None at all","Strong pulling is fine"]],
+    ["stairs","If the elevator is out, could I carry the dog down the stairs?","one",["Yes, any size","Only a small dog","No"]],
+    ["monthly","Monthly budget for food, grooming and medicine","one",["Under $100","$100–200","$200–350","$350 or more"]],
+    ["staff","Before choosing, ask staff about the dog's energy and leash manners?","one",["Yes, always","Sometimes","Didn't think of it"]],
+  ]],
+  ["My life right now", [
+    ["alone","Longest the dog would be alone on a normal day","one",["Under 4 hours","4–6 hours","6–8 hours","More than 8"]],
+    ["hour","Can I give at least an hour a day of direct attention?","scale",["Not really","Easily"]],
+    ["ready","How ready do I feel to bring a dog home?","scale",["Not ready","Very ready"]],
+    ["overwhelm","How overwhelming does this feel today?","scale",["Calm","Very overwhelming"]],
+    ["money","About $2,000–2,400 the first year plus the fee: comfortable?","one",["Yes","Probably","Worried"]],
+    ["housing","Landlord or housing rules","one",["Confirmed OK","Need to check","No issue"]],
+    ["travel","When I travel (usually solo)","one",["The dog comes with me","Usually with me, sometimes not","The dog would stay home"]],
+    ["backup","For the rare trips the dog can't come","one",["Someone lined up","I'd pay a sitter or boarding","Don't know yet"]],
+  ]],
+  ["Timing and process", [
+    ["when","When do I want the dog to come home?","one",["Before Christmas","Right after Christmas","Right after New Year's","Later in January","February or later","Not sure"]],
+    ["days","Do I have days fully at home for the first 3 days (3-3-3)?","one",["Yes, planned","Can arrange","Not yet"]],
+    ["pickup","Best time of day to pick up","one",["Morning","Early afternoon","Late afternoon","Any"]],
+    ["where","Where I'd rather adopt from","one",["County shelter (fast)","Rescue (slower, foster knows the dog)","Either"]],
+    ["fast","If I love a shelter dog, could I go within 1–2 days?","one",["Yes","Maybe","No"]],
+    ["fta","Foster-to-adopt or a trial period","one",["Must have","Prefer","Don't need"]],
+    ["visit","Home visit","one",["In person is fine","Virtual or photos only","Prefer none"]],
+    ["paper","Is my paperwork ready (landlord OK, vet, references)?","one",["Ready","Partly","Not started"]],
+  ]],
+  ["Today", [
+    ["note","Anything on my mind about this today","text"],
+  ]],
+];
+const ALL = Q.flatMap(([, qs]) => qs);
+const PAL = ["#2b4acb","#e86a1c","#1f9e74","#a23fb5","#c9a100","#6b7280"];
+let ans = {}, LOG = [], db = null;
+try { ans = JSON.parse(localStorage.getItem("checkin-draft") || "{}"); } catch (e) { ans = {}; }
+const keep = () => { try { localStorage.setItem("checkin-draft", JSON.stringify(ans)); } catch (e) {} };
+
+function qHTML([id, text, type, opts]) {
+  const v = ans[id];
+  if (type === "text") return `<div class="q"><p><label for="q-${id}">${esc(text)}</label></p><textarea id="q-${id}" data-text="${id}">${esc(v || "")}</textarea></div>`;
+  if (type === "scale") return `<div class="q"><p>${esc(text)}</p><div class="opts scale">${[1,2,3,4,5].map(n => `<button type="button" data-q="${id}" data-v="${n}" aria-pressed="${v === n}">${n}</button>`).join("")}</div><div class="ends"><span>1 = ${esc(opts[0])}</span><span>5 = ${esc(opts[1])}</span></div></div>`;
+  const on = o => type === "many" ? (v || []).includes(o) : v === o;
+  return `<div class="q"><p>${esc(text)}</p>${type === "many" ? "<small>Pick any</small>" : ""}<div class="opts">${opts.map(o => `<button type="button" data-q="${id}" data-v="${esc(o)}" aria-pressed="${on(o)}">${esc(o)}</button>`).join("")}</div></div>`;
+}
+function drawForm() {
+  document.getElementById("ci-form").innerHTML = Q.map(([h, qs]) => `<h2>${esc(h)}</h2>` + qs.map(qHTML).join("")).join("");
+}
+document.getElementById("ci-form").addEventListener("click", e => {
+  const b = e.target.closest("[data-q]"); if (!b) return;
+  const q = ALL.find(x => x[0] === b.dataset.q), raw = b.dataset.v;
+  const val = q[2] === "scale" ? Number(raw) : raw;
+  if (q[2] === "many") { const s = new Set(ans[q[0]] || []); s.has(val) ? s.delete(val) : s.add(val); ans[q[0]] = [...s]; if (!ans[q[0]].length) delete ans[q[0]]; }
+  else if (ans[q[0]] === val) delete ans[q[0]]; else ans[q[0]] = val;
+  keep(); drawForm();
+});
+document.getElementById("ci-form").addEventListener("input", e => {
+  const t = e.target.closest("[data-text]"); if (!t) return;
+  t.value.trim() ? ans[t.dataset.text] = t.value : delete ans[t.dataset.text]; keep();
+});
+document.getElementById("ci-clear").addEventListener("click", () => { ans = {}; keep(); drawForm(); st.textContent = ""; });
+
+const st = document.getElementById("ci-st");
+document.getElementById("ci-save").addEventListener("click", async () => {
+  const n = Object.keys(ans).length;
+  if (!n) { st.textContent = "Answer at least one question first."; return; }
+  if (!db) { st.textContent = "Storage isn't available on this device."; return; }
+  const btn = document.getElementById("ci-save"); btn.disabled = true; st.textContent = "Saving…";
+  try {
+    await db.collection("checkins").add({ at: new Date().toISOString(), answers: ans });
+    ans = {}; keep(); drawForm();
+    st.textContent = `Saved (${n} answer${n === 1 ? "" : "s"}). See "Where I land" for the pattern so far.`;
+  } catch (err) { st.textContent = "Couldn't save. Check your connection and try again; your answers are still here."; }
+  finally { btn.disabled = false; }
+});
+
+const fmt = iso => { const d = new Date(iso); return isNaN(d) ? "" : d.toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" }); };
+function verdict(share, n) {
+  if (n < 2) return ["Only one answer so far", "t-mix"];
+  if (share >= .75 && n >= 3) return ["Settled", "t-set"];
+  if (share >= .5) return ["Leaning", "t-lean"];
+  return ["Changes day to day", "t-mix"];
+}
+function drawLand() {
+  const el = document.getElementById("v-land");
+  if (!LOG.length) { el.innerHTML = `<div class="ci-empty"><b>No check-ins yet.</b><p>Save your first check-in and this page starts showing where you land. After three or more, answers you keep giving are marked Settled, and ones that keep changing are marked as such.</p></div>`; return; }
+  const settled = [], open = [];
+  const rows = ALL.filter(q => q[2] !== "text").map(([id, text, type, opts]) => {
+    const got = LOG.filter(c => c.answers && c.answers[id] !== undefined);
+    if (!got.length) return "";
+    const n = got.length;
+    let right = "", top = "", share = 0;
+    if (type === "scale") {
+      const vals = got.map(c => Number(c.answers[id])), avg = vals.reduce((a, b) => a + b, 0) / n;
+      const lo = Math.min(...vals), hi = Math.max(...vals);
+      share = hi - lo <= 1 ? 1 : (hi - lo <= 2 ? .6 : .3);
+      top = `about ${avg.toFixed(1)} of 5`;
+      right = `<div class="verdict">${esc(top)}</div><div class="legend">Range ${lo}–${hi}; latest ${vals[vals.length - 1]} (1 = ${esc(opts[0])}, 5 = ${esc(opts[1])})</div><div class="dots">${vals.map((v, i) => `<span class="dot" title="${esc(fmt(got[i].at))}: ${v}" style="background:var(--lead);opacity:${.2 + v * .16}"></span>`).join("")}</div>`;
+    } else if (type === "many") {
+      const pct = opts.map(o => [o, got.filter(c => (c.answers[id] || []).includes(o)).length / n]).sort((a, b) => b[1] - a[1]);
+      const core = pct.filter(p => p[1] >= .6).map(p => p[0]);
+      share = core.length ? Math.min(...pct.filter(p => p[1] >= .6).map(p => p[1])) : pct[0][1];
+      top = core.length ? core.join(", ") : "no clear pattern yet";
+      right = `<div class="verdict">${esc(top)}</div><div class="bars">${pct.map(([o, p]) => `<div><span>${esc(o)}</span><i style="width:${Math.round(p * 100)}%"></i><span>${Math.round(p * 100)}%</span></div>`).join("")}</div>`;
+    } else {
+      const counts = opts.map(o => [o, got.filter(c => c.answers[id] === o).length]).sort((a, b) => b[1] - a[1]);
+      share = counts[0][1] / n; top = counts[0][0];
+      const col = o => PAL[opts.indexOf(o) % PAL.length];
+      right = `<div class="verdict">${esc(top)}</div><div class="legend">${counts.filter(c => c[1]).map(([o, c]) => `<span style="color:${col(o)}">●</span> ${esc(o)} ${c} of ${n}`).join(" · ")}</div><div class="dots">${got.map(c => `<span class="dot" title="${esc(fmt(c.at))}: ${esc(c.answers[id])}" style="background:${col(c.answers[id])}"></span>`).join("")}</div>`;
+    }
+    const [label, cls] = verdict(share, n);
+    (cls === "t-set" ? settled : cls === "t-mix" && n >= 2 ? open : []).push(`${text.replace(/\?$/, "")}: ${top}`);
+    return `<div class="ci-row"><div><div class="qt">${esc(text)}</div><span class="legend">${n} answer${n === 1 ? "" : "s"}</span><span class="ci-tag ${cls}">${esc(label)}</span></div><div>${right}</div></div>`;
+  }).join("");
+  el.innerHTML = `<div class="ci-lead"><b>${LOG.length} check-in${LOG.length === 1 ? "" : "s"} since ${esc(fmt(LOG[0].at))}</b>
+    <p><strong>Settled so far:</strong> ${settled.length ? esc(settled.join("; ")) : "nothing yet. An answer counts as settled once you've given it at least 3 times out of 4."}</p>
+    <p><strong>Still changing:</strong> ${open.length ? esc(open.join("; ")) : "nothing flagged."}</p>
+    <p class="legend">Each dot is one check-in, oldest first. Saved on this device.</p></div>${rows}`;
+}
+function drawHist() {
+  const el = document.getElementById("v-hist");
+  if (!LOG.length) { el.innerHTML = `<div class="ci-empty">Your saved check-ins will be listed here, newest first.</div>`; return; }
+  el.innerHTML = LOG.slice().reverse().map(c => `<div class="hist"><h3><span>${esc(fmt(c.at))}</span><button type="button" data-del="${esc(c.id)}">Delete</button></h3><ul>${ALL.filter(q => c.answers && c.answers[q[0]] !== undefined).map(q => {
+    const v = c.answers[q[0]]; return `<li>${esc(q[1])} <strong>${esc(Array.isArray(v) ? v.join(", ") : v)}</strong></li>`; }).join("")}</ul></div>`).join("");
+}
+document.getElementById("v-hist").addEventListener("click", async e => {
+  const b = e.target.closest("[data-del]"); if (!b || !db) return;
+  if (b.dataset.sure !== "1") { b.dataset.sure = "1"; b.textContent = "Tap again to delete"; return; }
+  b.disabled = true;
+  try { await db.collection("checkins").doc(b.dataset.del).delete(); } catch (err) { b.disabled = false; b.textContent = "Couldn't delete"; }
+});
+
+// ---------- Questions ----------
+let QLIST = [], qLoaded = false, qSaving = Promise.resolve(), qTimer = null;
+const qEl = document.getElementById("v-q");
+const QSUGGEST = ["Any rescue or shelter", "Foster parent", "Shelter staff", "Vet", "Landlord or property manager"];
+let qFilter = "open";
+function qWhoList() { return [...new Set([...QLIST.map(x => x.who).filter(Boolean), ...QSUGGEST])]; }
+function qItem(x) {
+  return `<div class="ref" data-qid="${esc(x.id)}">
+    <p style="margin:6px 0 2px;font-weight:700;${x.done ? "opacity:.6" : ""}">${esc(x.q)}</p>
+    ${x.done ? `<span class="legend">Answered</span>` : ""}
+    <textarea data-qans="${esc(x.id)}" placeholder="Answer (when you get it)" style="min-height:56px;margin-top:6px">${esc(x.answer || "")}</textarea>
+    <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:4px"><button type="button" class="linkbtn" data-qdone="${esc(x.id)}">${x.done ? "Mark as still open" : "Mark answered"}</button><button type="button" class="linkbtn" data-qmove="${esc(x.id)}">Change where to ask</button><button type="button" class="linkbtn" data-qdel="${esc(x.id)}">Delete</button></div>
+  </div>`;
+}
+function drawQ() {
+  if (!db) { qEl.innerHTML = `<div class="ci-empty">Storage isn't available on this device.</div>`; return; }
+  if (!qLoaded) { qEl.innerHTML = `<div class="ci-empty">Loading your questions…</div>`; return; }
+  const qs = QLIST || [], open = qs.filter(x => !x.done).length;
+  const shown = qs.filter(x => qFilter === "all" || (qFilter === "open" ? !x.done : x.done));
+  const groups = {};
+  shown.forEach(x => (groups[x.who || "Not sure yet"] ||= []).push(x));
+  const body = Object.keys(groups).length ? Object.entries(groups).sort((a, b) => a[0].localeCompare(b[0])).map(([w, xs]) =>
+    `<div class="pw"><h3>${esc(w)} <span class="ci-badge ${xs.some(x => !x.done) ? "b-part" : "b-done"}">${xs.filter(x => !x.done).length} open</span></h3>${xs.map(qItem).join("")}</div>`).join("")
+    : `<div class="ci-empty">${qFilter === "answered" ? "No answered questions yet." : "No open questions. Add one below."}</div>`;
+  qEl.innerHTML = `<p class="sec-note">Questions to ask each rescue or shelter. Type the answer in when you get it. Saved on this device.</p>
+    <div class="opts" id="q-filter" style="margin:8px 0">${[["open", `Open (${open})`], ["answered", `Answered (${qs.length - open})`], ["all", "All"]].map(([k, l]) => `<button type="button" data-f="${k}" aria-pressed="${qFilter === k}">${esc(l)}</button>`).join("")}</div>
+    ${body}
+    <div class="pw"><h3>Add a question</h3>
+      <textarea id="q-new" placeholder="e.g. Can I meet the dog more than once before deciding?"></textarea>
+      <label for="q-where">Where to ask (a rescue, shelter, foster…)</label>
+      <input type="text" id="q-where" list="q-where-list" placeholder="e.g. Any rescue or shelter">
+      <datalist id="q-where-list">${qWhoList().map(w => `<option value="${esc(w)}">`).join("")}</datalist>
+      <button class="btn" type="button" id="q-add" style="margin-top:10px">Add question</button>
+    </div>`;
+}
+function qPersist(immediate) {
+  if (!db) return;
+  const write = () => {
+    const data = { questions: QLIST, updated: new Date().toISOString() };
+    qSaving = qSaving.then(() => db.collection("questions").doc("list").set(data)).catch(() => {});
+  };
+  clearTimeout(qTimer);
+  if (immediate) write(); else qTimer = setTimeout(write, 300);
+}
+function qSave(list) { QLIST = list; qPersist(true); drawQ(); }
+qEl.addEventListener("click", e => {
+  const f = e.target.closest("#q-filter button");
+  if (f) { qFilter = f.dataset.f; drawQ(); return; }
+  if (e.target.closest("#q-add")) {
+    const t = document.getElementById("q-new"), q = t.value.trim(); if (!q) { t.focus(); return; }
+    const who = document.getElementById("q-where").value.trim() || "Not sure yet";
+    qFilter = "open"; qSave([...QLIST, { id: "q" + Date.now().toString(36), q, who, answer: "", done: false }]); return;
+  }
+  const d = e.target.closest("[data-qdone]");
+  if (d) { qSave(QLIST.map(x => x.id === d.dataset.qdone ? { ...x, done: !x.done } : x)); return; }
+  const m = e.target.closest("[data-qmove]");
+  if (m) {
+    const box = m.closest(".ref"); if (box.querySelector(".qmove")) return;
+    box.insertAdjacentHTML("beforeend", `<div class="qmove" style="display:flex;gap:8px;margin-top:6px"><input type="text" list="q-where-list" placeholder="Where to ask" style="flex:1"><button type="button" class="btn" style="width:auto;margin:0;padding:8px 14px;min-height:40px" data-qmoveok="${esc(m.dataset.qmove)}">Save</button></div>`);
+    box.querySelector(".qmove input").focus(); return;
+  }
+  const ok = e.target.closest("[data-qmoveok]");
+  if (ok) { const v = ok.previousElementSibling.value.trim(); if (v) qSave(QLIST.map(x => x.id === ok.dataset.qmoveok ? { ...x, who: v } : x)); return; }
+  const r = e.target.closest("[data-qdel]");
+  if (r) { if (r.dataset.sure !== "1") { r.dataset.sure = "1"; r.textContent = "Tap again to delete"; return; } qSave(QLIST.filter(x => x.id !== r.dataset.qdel)); }
+});
+qEl.addEventListener("input", e => {
+  const a = e.target.closest("[data-qans]"); if (!a) return;
+  QLIST = QLIST.map(x => x.id === a.dataset.qans ? { ...x, answer: a.value } : x);
+  qPersist(false);
+});
+
+window.ciRedraw = () => { drawLand(); drawHist(); };
+drawForm(); drawLand(); drawHist(); drawQ();
+(async () => {
+  db = window.LocalDogStore ? window.LocalDogStore.getDb() : null;
+  if (!db) { st.textContent = "Storage isn't available on this device."; drawQ(); return; }
+  db.collection("questions").doc("list").onSnapshot(snap => {
+    const first = !qLoaded; qLoaded = true;
+    const remote = snap.exists ? snap.data() || {} : {};
+    const ae = document.activeElement, inQ = qEl.contains(ae);
+    const typing = inQ && (ae.dataset.qans || ["q-new", "q-where"].includes(ae.id) || ae.closest(".qmove"));
+    if (first || !typing) { QLIST = Array.isArray(remote.questions) ? remote.questions : []; drawQ(); }
+  }, () => { qLoaded = true; drawQ(); });
+  db.collection("checkins").onSnapshot(snap => {
+    LOG = snap.docs.map(d => ({ id: d.id, ...d.data() })).filter(c => c.at).sort((a, b) => String(a.at).localeCompare(String(b.at)));
+    drawLand(); drawHist();
+  }, () => { st.textContent = "Saved check-ins couldn't be loaded. Reload to try again."; });
+})();
+}
+</script>
+
+<script>
+{
+// ---- Size trade-offs: no score, no verdict. For each topic you see what small, medium and
+// large mean for you, rate how much it matters, lean one way or "depends on the dog", and
+// write your own caveat. Saved with the date in "sizesheet"; old quiz results stay readable.
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const T = [
+  ["lift", "Lifting and emergencies", "Carry in one arm, even on a sore-wrist day.", "Two arms and real effort; hard on a bad-wrist day.", "Can't carry alone; would need a sling or another person."],
+  ["stairs", "Stairs if the elevator is out", "Easy to carry down from a high floor.", "Walks down if healthy; carrying is hard.", "Must walk down; an injured or senior big dog is a real problem."],
+  ["leash", "Leash pulling and your wrists", "Even a puller is barely felt.", "A puller can strain wrists; training matters most.", "A puller can pull you over; needs a well-trained dog."],
+  ["travel", "Travel with you", "Can fly in the cabin under the seat (about 20 lbs with carrier).", "Car only; airlines put medium dogs in cargo.", "Car only, and needs room in the car."],
+  ["food", "Food", "About $18–31 a month.", "About $40–62 a month.", "About $75–90+ a month."],
+  ["groom", "Grooming", "You can often do baths and brushing at home.", "Bath at a groomer (~$26/mo) or yourself with effort.", "Groomer; doodles can be ~$87 a month."],
+  ["vet", "Vet care and medicine", "Lowest doses and prices.", "In between.", "Flea, heartworm and anesthesia are priced by weight: highest."],
+  ["space", "Space in the apartment", "Crate and bed fit easily.", "Fine with some planning.", "Big crate and bed take real space."],
+  ["potty", "Potty trips and time alone", "Small bladders: more frequent trips; pee pads possible.", "Adults can usually hold longer.", "Adults can usually hold longer."],
+  ["bark", "Barking and neighbors", "Some small breeds bark a lot (breed more than size).", "Depends on the dog.", "A bigger bark carries farther."],
+  ["exercise", "Exercise", "Short walks are enough for many.", "Moderate; varies by energy.", "Often more; energy level matters more than size."],
+  ["life", "How long they live", "Often 14–16 years.", "Often 12–14 years.", "Often 10–12 years."],
+];
+const LEAN = { S: "Leans small", M: "Leans medium", L: "Leans large", D: "Depends on the dog" };
+let ans = {}, sdb = null, saved = [], oldQuiz = [], el = document.getElementById("v-size"), st = "";
+try { ans = JSON.parse(localStorage.getItem("sizesheet-draft") || "{}"); } catch (e) {}
+const keep = () => { try { localStorage.setItem("sizesheet-draft", JSON.stringify(ans)); } catch (e) {} };
+const fmt = iso => new Date(iso).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
+function summary(a) {
+  const rated = T.filter(([id]) => a[id] && a[id].w).sort((x, y) => a[y[0]].w - a[x[0]].w);
+  const top = rated.filter(([id]) => a[id].w >= 4), dog = rated.filter(([id]) => a[id].lean === "D");
+  return { rated, top, dog };
+}
+function draw() {
+  const S = summary(ans);
+  el.innerHTML = `<p class="sec-note">No score and no right answer. For each topic, see what each size would mean for you, rate how much it matters (1 = barely, 5 = a lot), lean one way or say it depends on the dog, and write any caveat.</p>`
+    + T.map(([id, title, s, m, l]) => { const a = ans[id] || {}; return `<div class="q"><p>${esc(title)}</p>
+      <div class="ss-grid"><div><b>Small</b>${esc(s)}</div><div><b>Medium</b>${esc(m)}</div><div><b>Large</b>${esc(l)}</div></div>
+      <small>How much this matters to me</small>
+      <div class="opts scale">${[1,2,3,4,5].map(n => `<button type="button" data-w="${id}" data-v="${n}" aria-pressed="${a.w === n}">${n}</button>`).join("")}</div>
+      <div class="ends"><span>1 = barely</span><span>5 = a lot</span></div>
+      <div class="opts" style="margin-top:8px">${Object.entries(LEAN).map(([k, v]) => `<button type="button" data-l="${id}" data-v="${k}" aria-pressed="${a.lean === k}">${esc(v)}</button>`).join("")}</div>
+      <textarea data-n="${id}" placeholder="Caveat, e.g. depends on my wrist that day, or fine if leash-trained" style="min-height:56px;margin-top:8px">${esc(a.note || "")}</textarea></div>`; }).join("")
+    + `<div class="ci-lead"><b>What matters most to me</b>
+      ${S.top.length ? `<ul>${S.top.map(([id, title]) => `<li><strong>${esc(title)}</strong> (${ans[id].w}/5)${ans[id].lean ? ": " + esc(LEAN[ans[id].lean].toLowerCase()) : ""}${ans[id].note ? ` · <em>${esc(ans[id].note)}</em>` : ""}</li>`).join("")}</ul>` : `<p>Rate a few topics 4 or 5 to see them here.</p>`}
+      ${S.dog.length ? `<p><strong>Where the individual dog matters more than size:</strong> ${esc(S.dog.map(t => t[1]).join(", "))}.</p>` : ""}
+      <p class="legend">${S.rated.length} of ${T.length} topics rated.</p></div>
+      <div class="save"><button class="btn" type="button" id="ss-save" ${S.rated.length ? "" : "disabled"}>Save with today's date</button><button class="btn soft" type="button" id="ss-clear">Start over</button><span class="st">${esc(st)}</span></div>
+      ${saved.length ? `<h2>Saved</h2>` + saved.map(x => { const s2 = summary(x.answers || {}); return `<div class="hist"><h3><span>${esc(fmt(x.at))}</span></h3>${s2.top.length ? `<ul>${s2.top.map(([id, title]) => `<li>${esc(title)} (${x.answers[id].w}/5)${x.answers[id].lean ? ": " + esc(LEAN[x.answers[id].lean].toLowerCase()) : ""}</li>`).join("")}</ul>` : `<p class="legend">Nothing rated 4 or 5.</p>`}</div>`; }).join("") : ""}
+      ${oldQuiz.length ? `<details class="hist"><summary>Earlier quiz results (old format)</summary>${oldQuiz.map(x => `<p class="legend">${esc(fmt(x.at))}: best fit ${esc({ S: "small", M: "medium", L: "large" }[x.best] || "")}</p>`).join("")}</details>` : ""}`;
+}
+const setA = (id, k, v) => { ans[id] = Object.assign({}, ans[id], { [k]: v }); keep(); };
+el.addEventListener("click", async e => {
+  const w = e.target.closest("[data-w]"); if (w) { const v = Number(w.dataset.v); setA(w.dataset.w, "w", (ans[w.dataset.w] || {}).w === v ? 0 : v); return draw(); }
+  const l = e.target.closest("[data-l]"); if (l) { setA(l.dataset.l, "lean", (ans[l.dataset.l] || {}).lean === l.dataset.v ? "" : l.dataset.v); return draw(); }
+  if (e.target.id === "ss-clear") { ans = {}; keep(); st = ""; return draw(); }
+  if (e.target.id === "ss-save") {
+    if (!sdb) { st = "Storage isn't available on this device."; return draw(); }
+    e.target.disabled = true; st = "Saving…"; draw();
+    try { await sdb.collection("sizesheet").add({ at: new Date().toISOString(), answers: JSON.parse(JSON.stringify(ans)) }); st = "Saved."; }
+    catch (err) { st = "Couldn't save. Try again."; }
+    draw();
+  }
+});
+el.addEventListener("change", e => { const n = e.target.closest("[data-n]"); if (n) { setA(n.dataset.n, "note", n.value); draw(); } });
+draw();
+(async () => {
+  sdb = window.LocalDogStore ? window.LocalDogStore.getDb() : null;
+  if (!sdb) return;
+  sdb.collection("sizesheet").onSnapshot(snap => { saved = snap.docs.map(d => d.data()).filter(x => x.at).sort((a, b) => String(b.at).localeCompare(String(a.at))); if (!el.contains(document.activeElement)) draw(); }, () => {});
+  sdb.collection("sizequiz").onSnapshot(snap => { oldQuiz = snap.docs.map(d => d.data()).filter(x => x.at).sort((a, b) => String(b.at).localeCompare(String(a.at))); if (!el.contains(document.activeElement)) draw(); }, () => {});
+})();
+}
+</script>
+<script>
+{
+// ---- "Find my match": one questionnaire covering the topics asked by Hooman Finder, Dog Breed Wiki,
+// Helpless Hounds (readiness), Montgomery County's adoption form and BC SPCA's pre-adoption form,
+// written in our own words. Every choice question allows more than one answer. Each question has an
+// optional "add context" note. Answers feed the profile at the bottom (no score). Saved in "matchprofile".
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+// [id, question, type ("many" | "scale"), options, help]
+const S = [
+  ["The dog I'm open to", "dog", [
+    ["sizes", "Sizes I'm open to", "many", ["Small (up to 25 lbs)", "Medium (25–50 lbs)", "Large (50+ lbs)", "Any size"], "Your dog search stays at 25 lbs and under unless you change it. This is for your profile."],
+    ["ages", "Ages I'm open to", "many", ["Puppy (under 1)", "Young (1–2)", "Adult (3–7)", "Senior (8+)"]],
+    ["count", "How many dogs", "many", ["One dog", "A bonded pair", "Two dogs, not a pair", "Open to either"]],
+    ["sex", "Male or female", "many", ["Male", "Female", "Either"]],
+    ["energy", "Energy levels I'd be happy with", "many", ["Low: mostly naps", "Calm with short play", "Moderate", "Playful", "High energy", "Depends on the dog"], "Pick every level you could live with."],
+    ["traits", "Personality I'd love", "many", ["Cuddly", "Follows me around", "Independent", "Calm", "Playful", "Social and outgoing", "Friendly with strangers", "Quiet", "Eager to learn", "Gentle"]],
+    ["affection", "How I'd like the dog to be with touch", "many", ["Likes being petted", "OK being picked up and held", "Likes my lap", "Puts up with baths and brushing", "Likes its own space"]],
+    ["play", "Play I'd enjoy together", "many", ["Fetch", "Tug", "Chase games", "Sniffing and scent games", "Puzzle toys", "Playing with other dogs", "Cuddles and low-key play", "Long walks and exploring"]],
+    ["coat", "Coat", "many", ["Short", "Medium", "Long", "Wiry", "Curly / low-shed", "Any coat"]],
+    ["shed", "Dog hair in my home", "many", ["As little as possible", "Some is fine", "Doesn't bother me"]],
+    ["groom", "Grooming I'll do or pay for", "many", ["Weekly brushing", "Brushing a few times a week", "Daily brushing", "Regular haircuts (I do them)", "Regular haircuts (groomer)"]],
+    ["bark", "Barking", "many", ["I like an alert dog", "Some barking is fine", "Mostly quiet", "Must be very quiet (shared walls)"]],
+    ["house", "House-training", "many", ["Must already be trained", "Prefer trained", "I can teach it"]],
+    ["leash", "Leash manners", "many", ["Must walk nicely now", "Some pulling is OK", "I'll train it"]],
+    ["getsalong", "The dog must be OK with", "many", ["Other dogs", "Cats", "Children", "Visitors", "Small animals", "Being left with a sitter", "None of these matter"]],
+    ["otherdogs", "With other dogs, I'm OK with a dog that is", "many", ["Very dog-friendly", "Picky about dogs", "Best as an only dog"]],
+    ["medical", "Health needs I'm open to", "many", ["Healthy only", "Minor issues", "Ongoing condition", "Special diet", "Senior care", "Depends on cost and support"]],
+    ["deal", "Deal breakers", "many", ["Biting", "Aggression toward people", "Constant barking", "Separation anxiety", "Not good with other dogs", "Not good with cats", "Not house-trained", "High prey drive", "Needs a yard", "Wakes me at night", "Major medical needs", "Very fearful of people"]],
+  ]],
+  ["Behavior I can work on", "work", [
+    ["challenges", "Things I'm willing to work through", "many", ["Jumping", "Barking", "Chewing", "Leash pulling", "Accidents while settling in", "Shyness or fear", "Mild reactivity on leash", "Separation anxiety", "Guarding food or toys", "None: I need an easy dog"], "Many rescue dogs need a few weeks to settle. Pick what you'd take on."],
+    ["crate", "Crate use", "many", ["Yes, I'll crate", "Only if needed", "Prefer not to", "Not sure"]],
+    ["train", "Training time each week", "many", ["Under 1 hour", "1–3 hours", "3+ hours", "Open to a class", "Open to a paid trainer"]],
+    ["mental", "Games and brain work beyond walks", "many", ["Just walks and company", "Short games most days", "Daily puzzles, sniffing or a dog sport"]],
+  ]],
+  ["My home and household", "home", [
+    ["housing", "Where I live", "many", ["Apartment with an elevator", "Apartment with stairs only", "Ground-floor apartment", "Townhouse", "House", "Fenced yard", "No yard"]],
+    ["ownrent", "Rent or own", "many", ["I rent", "I own", "I live with family or roommates"]],
+    ["rules", "Pet rules where I live", "many", ["No limits", "Weight limit", "Breed limit", "Number of pets limit", "Pet fee or rent", "Pet deposit", "Need landlord's OK", "Not sure yet"]],
+    ["stairs", "Stairs the dog would use every day", "many", ["None", "A few steps", "One flight", "Several flights"]],
+    ["people", "Who lives here or visits often", "many", ["Just me", "Other adults", "Children under 3", "Children 3–5", "Children 6–9", "Children 10–12", "Teens", "Children visit sometimes", "Frequent visitors", "Older adults"]],
+    ["pets", "Pets I have now", "many", ["None", "Dog(s)", "Cat(s)", "Birds", "Small animals", "Other"], "Add their age and size under 'Add context'."],
+    ["exp", "My experience", "many", ["First dog of my own", "Grew up with dogs", "Had dogs as an adult", "Fostered dogs", "Trained a dog", "Cared for a dog with special needs"]],
+    ["mess", "My home and wear and tear", "many", ["I want it spotless", "Lived-in; some hair is fine", "Scuffs and accidents won't upset me"]],
+    ["allergy", "Allergies at home", "many", ["None", "Mild", "Strong", "Not sure"]],
+    ["area", "Where I'll walk the dog", "many", ["Busy city streets", "Quiet neighborhood", "Parks or trails nearby", "Mostly a yard"]],
+  ]],
+  ["My body and handling", "body", [
+    ["carry", "Carrying or lifting the dog", "many", ["Up to 15 lbs easily", "Up to 25 lbs", "Up to 40 lbs", "More than 40 lbs", "Depends on the day", "Short distances only"], "Think: into the car, up stairs, to the vet, or if the dog is hurt or old."],
+    ["hold", "Holding a dog that pulls or lunges", "scale", ["hard for me", "OK some days", "easy"]],
+    ["bend", "Bending down for leash, clean-up, nails", "scale", ["hard for me", "OK some days", "easy"]],
+    ["ride", "How I'd get the dog to the vet", "many", ["My car", "Someone else's car", "Pet taxi or rideshare", "Transit", "Walk"]],
+  ]],
+  ["My time and routine", "time", [
+    ["home", "Someone is home and awake", "many", ["Most of the day", "6–8 hours", "3–5 hours", "Under 3 hours", "Varies"]],
+    ["alone", "Longest the dog is alone on a workday", "many", ["Under 4 hours", "4–6 hours", "6–8 hours", "8+ hours", "With a midday walker", "Varies"]],
+    ["exercise", "Walking or exercise each day", "many", ["Under 15 minutes", "15–30 minutes", "30–60 minutes", "1–2 hours", "2+ hours", "Varies"]],
+    ["sched", "My schedule", "many", ["Mostly the same each day", "Changes week to week", "Unpredictable"]],
+    ["weekend", "My weekends", "many", ["Homebody", "Some outings", "Outdoorsy and busy", "Varies"]],
+    ["activities", "Things I'd like to do with the dog", "many", ["Neighborhood walks", "Hikes", "Jogging", "Dog parks", "Errands and patios", "Car trips", "Visiting family", "Mostly home together"]],
+    ["travel", "How often I travel", "many", ["Rarely", "A few short trips a year", "About monthly", "Often for work", "Long trips"]],
+    ["along", "When I travel, the dog", "many", ["Comes with me", "Stays with family or a friend", "Stays with a sitter", "Goes to boarding", "Not sure yet"]],
+    ["distance", "How far I'll go to meet or adopt", "many", ["10 miles", "25 miles", "50 miles", "100+ miles", "Will travel for the right dog"]],
+  ]],
+  ["Money", "money", [
+    ["budget", "Monthly amount I'm comfortable with", "many", ["Under $75", "$75–200", "$200–300", "$300+", "Not sure"]],
+    ["vet", "I could pay a surprise $500–3,000 vet bill", "scale", ["not yet", "with some strain", "yes, easily"]],
+    ["insure", "For big vet bills I'd use", "many", ["Pet insurance", "A wellness plan", "Savings", "A credit line", "Not sure"]],
+  ]],
+  ["Am I ready?", "ready", [
+    ["steady", "My life looks steady for the next few years", "scale", null, "Think about moves, job changes, a new baby or big travel."],
+    ["years", "I can commit for the dog's whole life (10–16 years)", "scale"],
+    ["backup", "I have backup care for emergencies and trips", "scale"],
+    ["agree", "Everyone in my home is on board", "scale"],
+    ["daily", "I'm ready for daily walks, feeding and grooming", "scale"],
+    ["soon", "I'm ready to bring a dog home in the next two months", "scale"],
+    ["why", "Why I want a dog", "many", ["Companionship", "Emotional support", "An activity partner", "To give a dog a home", "For my family", "Routine and structure"]],
+  ]],
+  ["When I meet a dog", "meet", [
+    ["watch", "Things I want to see at the meet", "many", ["Walking on leash", "Being picked up", "Meeting a stranger", "Meeting another dog", "Paws and ears touched", "Calming down after play", "Riding in a car", "Being left for a minute"], "These become your meet checklist below."],
+    ["ask", "Things to ask the foster or shelter", "many", ["Medical history and records", "Why the dog came in", "House-training", "Time alone", "Barking", "Food and feeding", "Dogs, cats, kids", "Crate", "Grooming needs", "Bite history", "Trial or foster-to-adopt", "Return policy", "What comes with the dog", "Microchip"]],
+    ["bring", "Things to bring", "many", ["Leash", "Harness or collar", "Treats", "Carrier", "My ID", "A friend", "My questions list", "My other dog (if allowed)"]],
+    ["later", "Topics I want help with after adoption", "many", ["The first days home", "Feeding", "Introducing other pets", "House-training", "Finding a trainer", "Nails and grooming", "Gear", "Dog-proofing", "Exercise and toys", "Microchip", "Crate training", "Finding a vet", "Leash pulling", "Landlord rules", "Yearly costs", "Pet insurance", "County license rules"]],
+  ]],
+];
+const ALL = S.flatMap(x => x[2]);
+const Q = Object.fromEntries(ALL.map(q => [q[0], q]));
+let A = {}, mdb = null, saved = [], st = "", open = {}, el = document.getElementById("mq");
+// Older saves kept single answers as text; turn them into lists so they still show.
+const norm = a => { const o = Object.assign({}, a); for (const id in o) { const q = Q[id]; if (q && q[2] === "many" && typeof o[id] === "string") o[id] = [o[id]]; } return o; };
+try { A = norm(JSON.parse(localStorage.getItem("match-draft") || "{}")); } catch (e) {}
+const keep = () => { try { localStorage.setItem("match-draft", JSON.stringify(A)); } catch (e) {} };
+const fmt = iso => new Date(iso).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
+const list = (a, id) => Array.isArray(a[id]) ? a[id] : (a[id] ? [a[id]] : []);
+const answered = (a, id) => Q[id][2] === "scale" ? !!a[id] : list(a, id).length > 0;
+const txt = (a, id) => Q[id][2] === "scale" ? `${a[id]}/5 (${scaleWords(Q[id][3])[a[id] - 1]})` : list(a, id).join(", ");
+
+// Gentle "worth thinking about" notes, from combinations of answers. Never a verdict.
+function think(a) {
+  const L = id => list(a, id), has = (id, v) => L(id).includes(v), out = [];
+  const hiE = has("energy", "High energy") || has("energy", "Playful");
+  if (hiE && (has("exercise", "Under 15 minutes") || has("exercise", "15–30 minutes"))) out.push("You picked playful or high energy, and under 30 minutes of exercise a day. Ask the foster how the dog does on short walks plus games at home.");
+  if ((has("alone", "8+ hours") || has("alone", "6–8 hours")) && !has("deal", "Separation anxiety") && has("challenges", "Separation anxiety")) out.push("Long workdays and openness to separation anxiety can be hard together. A midday walker or daycare may help.");
+  if ((has("alone", "8+ hours")) && L("ages").includes("Puppy (under 1)")) out.push("Puppies need potty breaks every few hours. Plan who covers the middle of an 8+ hour day.");
+  if ((has("housing", "Apartment with stairs only") || has("stairs", "Several flights")) && (has("carry", "Up to 15 lbs easily") || (a.hold && a.hold <= 2))) out.push("Stairs every day and limited lifting: ask how the dog handles stairs, and think about carrying an older or hurt dog.");
+  if ((has("carry", "Up to 15 lbs easily")) && (has("sizes", "Medium (25–50 lbs)") || has("sizes", "Large (50+ lbs)"))) out.push("You're open to bigger dogs and lifting up to 15 lbs is easy. Check the vet trip, car and stairs plan for a dog you couldn't lift.");
+  if (has("bark", "Must be very quiet (shared walls)") && L("challenges").includes("Barking")) out.push("You need quiet but would work on barking. Ask how much the dog barks at noises and when left.");
+  if ((has("allergy", "Strong") || has("allergy", "Mild")) && !has("shed", "As little as possible")) out.push("Allergies at home: no breed is reliably allergy-free. Spending time with the actual dog is the best test.");
+  if (has("rules", "Weight limit") || has("rules", "Breed limit")) out.push("Your building has weight or breed rules. Check each dog's adult weight and how the rescue lists the breed.");
+  if (has("count", "A bonded pair") && (has("budget", "Under $75") || (a.vet && a.vet <= 2))) out.push("A pair roughly doubles food, vet and insurance.");
+  if (has("challenges", "None: I need an easy dog") && L("challenges").length > 1) out.push("You picked 'I need an easy dog' and also some things you'd work on. Add context to say which matters more.");
+  if (has("medical", "Healthy only") && L("ages").includes("Senior (8+)")) out.push("Seniors often have some health needs. Ask for recent vet records.");
+  return out;
+}
+function profile(a) {
+  const P = [];
+  for (const [title, sid, qs] of S) {
+    if (sid === "meet") continue;
+    const rows = qs.filter(([id]) => answered(a, id)).map(([id, t]) => ({ t, v: txt(a, id), c: a["ctx_" + id] || "" }));
+    if (rows.length || a["note_" + sid]) P.push({ title, rows, note: a["note_" + sid] || "" });
+  }
+  const low = ALL.filter(q => q[2] === "scale" && a[q[0]] && a[q[0]] <= 2).map(q => q[1]);
+  const meet = { watch: list(a, "watch"), ask: list(a, "ask"), bring: list(a, "bring"), later: list(a, "later") };
+  return { P, low, meet, flags: think(a) };
+}
+function plain(a) {
+  const p = profile(a), out = ["My dog profile"];
+  p.P.forEach(s => { out.push("", s.title.toUpperCase()); s.rows.forEach(r => out.push(`- ${r.t}: ${r.v}${r.c ? ` (${r.c})` : ""}`)); if (s.note) out.push(`  Note: ${s.note}`); });
+  if (p.meet.ask.length) out.push("", "QUESTIONS FOR THE FOSTER OR SHELTER", ...p.meet.ask.map(x => "- " + x));
+  return out.join("\n");
+}
+// Words for a 1–5 rating: [low, middle, high] -> five labels.
+const scaleWords = o => { const [lo, mid, hi] = o || ["not yet", "partly", "definitely"]; return [lo, "mostly not", mid, "mostly yes", hi]; };
+const SEC_INTRO = {
+  ready: "Rate each one from 1 to 5. 1 = not yet, 2 = mostly not, 3 = partly, 4 = mostly yes, 5 = definitely. Low numbers aren't a fail. They show up in your profile under 'Still to work on', so you know what to plan for.",
+  body: "Two of these are ratings from 1 to 5: 1 = hard for me, 3 = OK some days, 5 = easy.",
+  money: "The vet-bill question is a rating from 1 to 5: 1 = not yet, 3 = with some strain, 5 = yes, easily.",
+};
+function qhtml([id, text, type, opts, help]) {
+  const c = A["ctx_" + id] || "", show = open[id] || c;
+  const body = type === "scale"
+    ? `<div class="opts scale">${[1,2,3,4,5].map(v => `<button type="button" data-q="${id}" data-v="${v}" aria-pressed="${A[id] === v}" aria-label="${v}: ${esc(scaleWords(opts)[v - 1])}">${v}</button>`).join("")}</div>
+       <div class="ends" style="display:flex;justify-content:space-between;gap:6px;font-size:13px;margin-top:4px"><span>1 = ${esc(scaleWords(opts)[0])}</span><span>3 = ${esc(scaleWords(opts)[2])}</span><span>5 = ${esc(scaleWords(opts)[4])}</span></div>
+       ${A[id] ? `<small class="legend">You picked ${A[id]}: ${esc(scaleWords(opts)[A[id] - 1])}</small>` : ""}`
+    : `<small>Pick all that fit</small><div class="opts">${opts.map(o => `<button type="button" data-q="${id}" data-v="${esc(o)}" aria-pressed="${list(A, id).includes(o)}">${esc(o)}</button>`).join("")}</div>`;
+  return `<div class="q"><p>${esc(text)}</p>${help ? `<small class="legend" style="display:block;margin:-6px 0 8px">${esc(help)}</small>` : ""}${body}
+    ${show ? `<textarea data-ctx="${id}" placeholder="Context, e.g. 'only if leash-trained' or 'depends on my wrist that day'" style="min-height:52px;margin-top:8px">${esc(c)}</textarea>`
+           : `<button type="button" class="btn soft" data-open="${id}" style="margin-top:8px;min-height:36px;font-size:14px">+ Add context</button>`}</div>`;
+}
+function draw() {
+  const p = profile(A), n = ALL.filter(([id]) => answered(A, id)).length;
+  const sec = (title, items) => items.length ? `<p><strong>${esc(title)}</strong></p><ul>${items.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : "";
+  el.innerHTML = `<p class="sec-note">One questionnaire with the topics from the outside quizzes and shelter forms. Tap as many answers as fit, and add context to any question. Skip anything. Your answers build the profile at the bottom. There's no score.</p>`
+    + S.map(([title, sid, qs]) => `<h2>${esc(title)}</h2>` + (SEC_INTRO[sid] ? `<p class="sec-note">${esc(SEC_INTRO[sid])}</p>` : "") + qs.map(qhtml).join("")
+      + `<textarea data-note="${sid}" placeholder="Anything else about ${esc(title.toLowerCase())} (optional)" style="min-height:52px;margin:4px 0 8px">${esc(A["note_" + sid] || "")}</textarea>`).join("")
+    + `<div class="ci-lead" id="mq-result"><b>My dog profile</b>
+      ${p.P.length ? p.P.map(s => `<p style="margin:10px 0 4px"><strong>${esc(s.title)}</strong></p><ul>${s.rows.map(r => `<li>${esc(r.t)}: ${esc(r.v)}${r.c ? ` · <em>${esc(r.c)}</em>` : ""}</li>`).join("")}</ul>${s.note ? `<p class="legend">${esc(s.note)}</p>` : ""}`).join("") : "<p>Answer a few questions to build it.</p>"}
+      ${p.flags.length ? `<p style="margin-top:12px"><strong>Worth thinking about</strong></p><ul>${p.flags.map(f => `<li>${esc(f)}</li>`).join("")}</ul>` : ""}
+      ${p.low.length ? `<p><strong>Still to work on:</strong> ${esc(p.low.join("; "))}.</p>` : ""}
+      ${(p.meet.watch.length || p.meet.ask.length || p.meet.bring.length) ? `<p style="margin-top:12px"><strong>My meet checklist</strong></p>${sec("Watch for", p.meet.watch)}${sec("Ask", p.meet.ask)}${sec("Bring", p.meet.bring)}` : ""}
+      ${p.meet.later.length ? `<p><strong>Help I want after adoption:</strong> ${esc(p.meet.later.join(", "))}.</p>` : ""}
+      <p class="legend">${n} of ${ALL.length} answered. Nothing here changes your dog filters.</p></div>
+      <div class="save"><button class="btn" type="button" id="mq-save" ${n ? "" : "disabled"}>Save with today's date</button><button class="btn soft" type="button" id="mq-copy" ${n ? "" : "disabled"}>Copy profile</button><button class="btn soft" type="button" id="mq-clear">Start over</button><span class="st">${esc(st)}</span></div>
+      ${saved.length ? `<h2>Saved profiles</h2>` + saved.map(x => { const q = profile(norm(x.answers || {})); return `<details class="hist"><summary>${esc(fmt(x.at))}</summary>${q.P.map(s => `<p><strong>${esc(s.title)}</strong></p><ul>${s.rows.map(r => `<li>${esc(r.t)}: ${esc(r.v)}</li>`).join("")}</ul>`).join("")}</details>`; }).join("") : ""}`;
+}
+el.addEventListener("click", async e => {
+  const o = e.target.closest("[data-open]");
+  if (o) { open[o.dataset.open] = 1; draw(); const t = el.querySelector(`[data-ctx="${o.dataset.open}"]`); if (t) t.focus(); return; }
+  const b = e.target.closest("[data-q]");
+  if (b) { const q = Q[b.dataset.q];
+    if (q[2] === "scale") { const v = Number(b.dataset.v); A[q[0]] = A[q[0]] === v ? undefined : v; }
+    else { const s2 = new Set(list(A, q[0])); s2.has(b.dataset.v) ? s2.delete(b.dataset.v) : s2.add(b.dataset.v); A[q[0]] = [...s2]; }
+    keep(); const y = window.scrollY; draw(); window.scrollTo(0, y); return; }
+  if (e.target.id === "mq-clear") { if (!confirm("Clear all answers on this page? Saved profiles stay.")) return; A = {}; open = {}; keep(); st = ""; return draw(); }
+  if (e.target.id === "mq-copy") { try { await navigator.clipboard.writeText(plain(A)); st = "Copied."; } catch (err) { st = "Couldn't copy on this device."; } return draw(); }
+  if (e.target.id === "mq-save") {
+    if (!mdb) { st = "Storage isn't available on this device."; return draw(); }
+    e.target.disabled = true; st = "Saving…"; draw();
+    try { await mdb.collection("matchprofile").add({ at: new Date().toISOString(), v: 2, answers: JSON.parse(JSON.stringify(A)) }); st = "Saved."; } catch (err) { st = "Couldn't save. Try again."; }
+    draw();
+  }
+});
+el.addEventListener("change", e => {
+  const t = e.target.closest("[data-note]"); if (t) { A["note_" + t.dataset.note] = t.value; keep(); draw(); return; }
+  const c = e.target.closest("[data-ctx]"); if (c) { A["ctx_" + c.dataset.ctx] = c.value; keep(); const y = window.scrollY; draw(); window.scrollTo(0, y); }
+});
+draw();
+(async () => {
+  mdb = window.LocalDogStore ? window.LocalDogStore.getDb() : null;
+  if (!mdb) return;
+  mdb.collection("matchprofile").onSnapshot(snap => { saved = snap.docs.map(d => d.data()).filter(x => x.at).sort((a, b) => String(b.at).localeCompare(String(a.at))); if (!el.contains(document.activeElement)) draw(); }, () => {});
+})();
+}
+</script>
+
+</body>
+</html>

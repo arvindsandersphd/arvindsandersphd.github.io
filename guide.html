@@ -1,0 +1,729 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Adoption Questionnaire</title>
+<style>.back{display:inline-block;margin:12px 0 0;font-weight:700}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#eef0ea;
+    --surface:#ffffff;
+    --surface2:#f4f6f1;
+    --ink:#1d2420;
+    --muted:#55635a;
+    --faint:#6d7a70;
+    --accent:#226653;
+    --accent-ink:#ffffff;
+    --accent-soft:#dcebe2;
+    --line:#d3d8cd;
+    --tag-bg:#edf1ea;
+    --warn-bg:#fdf3e3;
+    --warn-line:#e8cf9e;
+    --warn-ink:#5c4512;
+    --own-bg:#eef3fb;
+    --own-line:#b9cbe8;
+    --own-accent:#2b4f81;
+    --radius:14px;
+    color-scheme: light dark;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#121512;
+      --surface:#1c201c;
+      --surface2:#232823;
+      --ink:#eef0ea;
+      --muted:#aeb8ac;
+      --faint:#8f9a8d;
+      --accent:#7cc7a5;
+      --accent-ink:#10231b;
+      --accent-soft:#24382e;
+      --line:#333a33;
+      --tag-bg:#262c26;
+      --warn-bg:#2e2716;
+      --warn-line:#5a4a22;
+      --warn-ink:#e8d5a0;
+      --own-bg:#1b2637;
+      --own-line:#3a5073;
+      --own-accent:#a9c4ea;
+    }
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Atkinson Hyperlegible", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size:19px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  button, [role="button"], select, summary, input:not([type="checkbox"],[type="radio"]){min-height:2rem;}
+  a{color:var(--accent); text-underline-offset:3px;}
+  a:focus-visible, button:focus-visible, summary:focus-visible{outline:3px solid var(--accent); outline-offset:2px; border-radius:6px;}
+
+  .wrap{max-width:820px; margin:0 auto; padding:28px 18px 64px;}
+
+  header.top{padding:10px 2px 4px;}
+  h1{font-size:2.15rem; line-height:1.15; margin:0 0 10px; letter-spacing:-0.01em; font-weight:700;}
+  .subtitle{font-size:1.12rem; line-height:1.55; color:var(--muted); margin:0; max-width:36em;}
+  .meta-line{margin:16px 0 0; font-size:0.92rem; color:var(--faint);}
+
+  .note{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:20px 22px;
+    margin:22px 0 8px;
+  }
+  .note h2{font-size:1.05rem; margin:0 0 8px;}
+  .note p{margin:0 0 10px; font-size:0.98rem; line-height:1.6;}
+  .note p:last-child{margin-bottom:0;}
+  .gap{
+    background:var(--warn-bg);
+    border:1px solid var(--warn-line);
+    color:var(--warn-ink);
+    border-radius:10px;
+    padding:12px 14px;
+    font-size:0.95rem;
+    margin-top:12px;
+  }
+  .gap strong{font-weight:700;}
+
+  nav.toc{margin:20px 0 6px;}
+  nav.toc p{font-size:0.9rem; color:var(--faint); margin:0 0 8px; font-weight:700; letter-spacing:0.02em; text-transform:uppercase;}
+  .chips{display:flex; flex-wrap:wrap; gap:8px;}
+  .chips a{
+    display:inline-flex; align-items:center; min-height:40px;
+    padding:8px 14px; border-radius:999px;
+    background:var(--surface); border:1px solid var(--line);
+    color:var(--ink); text-decoration:none; font-size:0.95rem; line-height:1.3;
+  }
+  .chips a:hover{border-color:var(--accent);}
+
+  .controls{display:flex; gap:10px; margin:18px 0 4px; flex-wrap:wrap;}
+  .controls button{
+    min-height:44px; padding:10px 16px; border-radius:10px;
+    border:1px solid var(--line); background:var(--surface); color:var(--ink);
+    font:inherit; font-size:0.95rem; cursor:pointer;
+  }
+  .controls button:hover{border-color:var(--accent);}
+
+  details.section{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    margin:16px 0;
+    overflow:hidden;
+  }
+  details.section > summary{
+    list-style:none; cursor:pointer; min-height:56px;
+    padding:16px 20px; display:flex; align-items:flex-start; gap:12px;
+  }
+  details.section > summary::-webkit-details-marker{display:none;}
+  .sec-num{
+    flex:0 0 auto; width:34px; height:34px; border-radius:50%;
+    background:var(--accent-soft); color:var(--accent);
+    display:flex; align-items:center; justify-content:center;
+    font-weight:700; font-size:0.95rem; margin-top:2px;
+  }
+  .sec-head{flex:1 1 auto;}
+  .sec-head h2{font-size:1.28rem; line-height:1.3; margin:0; font-weight:700;}
+  .sec-head p{margin:4px 0 0; font-size:0.97rem; color:var(--muted); line-height:1.5;}
+  .chev{flex:0 0 auto; font-size:1.1rem; color:var(--faint); margin-top:4px; transition:transform .18s ease;}
+  details.section[open ] .chev{transform:rotate(180deg);}
+  @media (prefers-reduced-motion: reduce){ .chev{transition:none;} html{scroll-behavior:auto;} }
+  .sec-body{padding:4px 20px 22px;}
+  .sec-body > p.intro{font-size:1rem; color:var(--muted); margin:6px 0 14px; line-height:1.6;}
+
+  ul.qlist{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:10px;}
+  li.q{
+    background:var(--surface2);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:14px 16px;
+  }
+  li.q p.qtext{margin:0; font-size:1.02rem; line-height:1.55;}
+  li.q p.src{margin:7px 0 0; font-size:0.82rem; line-height:1.45; color:var(--faint);}
+  li.q p.src::before{content:"Sources: "; font-weight:700;}
+  li.q p.detail{margin:8px 0 0; font-size:0.95rem; line-height:1.55; color:var(--muted);}
+  li.q p.detail + p.src{margin-top:8px;}
+
+  .factbox{
+    border:1px solid var(--line); border-radius:12px; padding:14px 16px; margin:10px 0;
+    background:var(--surface2);
+  }
+  .factbox p{margin:0 0 6px; font-size:0.98rem; line-height:1.55;}
+  .factbox p:last-child{margin-bottom:0;}
+  .factbox .org{font-weight:700;}
+
+  .timeline{display:grid; grid-template-columns:1fr; gap:12px; margin:6px 0 16px;}
+  @media (min-width:640px){ .timeline{grid-template-columns:1fr 1fr 1fr;} }
+  .tcard{border:1px solid var(--line); border-radius:12px; padding:16px; background:var(--surface2);}
+  .tcard .when{font-size:1.35rem; font-weight:700; color:var(--accent); line-height:1.2; margin:0 0 2px;}
+  .tcard .what{font-weight:700; margin:0 0 8px; font-size:1rem;}
+  .tcard p{margin:0 0 8px; font-size:0.95rem; line-height:1.55; color:var(--muted);}
+  .tcard p:last-child{margin-bottom:0;}
+  .tcard p.src{font-size:0.8rem; color:var(--faint);}
+  .tcard p.src::before{content:"Sources: "; font-weight:700;}
+
+  h3.sub{font-size:1.08rem; margin:22px 0 10px; font-weight:700;}
+  h3.sub:first-child{margin-top:6px;}
+
+  .twocol{display:grid; grid-template-columns:1fr; gap:12px;}
+  @media (min-width:640px){ .twocol{grid-template-columns:1fr 1fr;} }
+  .panel{border:1px solid var(--line); border-radius:12px; padding:16px; background:var(--surface2);}
+  .panel h4{margin:0 0 8px; font-size:1rem;}
+  .panel ul{margin:0; padding-left:20px;}
+  .panel li{margin:0 0 6px; font-size:0.97rem; line-height:1.5;}
+  .panel li:last-child{margin-bottom:0;}
+  .panel p.src{margin:10px 0 0; font-size:0.8rem; color:var(--faint);}
+  .panel p.src::before{content:"Sources: "; font-weight:700;}
+
+  details.section.own{background:var(--own-bg); border-color:var(--own-line);}
+  details.section.own .sec-num{background:var(--surface); color:var(--own-accent);}
+  details.section.own li.q{background:var(--surface); border-color:var(--own-line);}
+  .own-badge{
+    display:inline-block; font-size:0.8rem; font-weight:700; letter-spacing:0.03em; text-transform:uppercase;
+    border:1px solid var(--own-line); border-radius:999px; padding:3px 10px; margin:0 0 10px;
+    color:var(--own-accent); background:var(--surface);
+  }
+  ul.ownlist{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:10px;}
+  ul.ownlist li{
+    background:var(--surface); border:1px solid var(--own-line); border-radius:12px; padding:14px 16px;
+    font-size:1.02rem; line-height:1.55;
+  }
+  ul.ownlist li strong{font-weight:700;}
+
+  .sources-group{margin:0 0 18px;}
+  .sources-group h3{font-size:1.02rem; margin:0 0 6px;}
+  .sources-group ul{list-style:none; margin:0; padding:0;}
+  .sources-group li{padding:9px 0; border-bottom:1px solid var(--line);}
+  .sources-group li:last-child{border-bottom:none;}
+  .sources-group a{display:inline-block; padding:4px 0; min-height:36px; font-size:1rem; line-height:1.45;}
+  .sources-group .note-small{display:block; font-size:0.88rem; color:var(--muted); line-height:1.5;}
+
+  footer{margin-top:28px; padding:18px 2px 0; border-top:1px solid var(--line); color:var(--muted); font-size:0.92rem; line-height:1.6;}
+  footer p{margin:0 0 8px;}
+
+  @media (max-width:480px){
+    body{font-size:18px;}
+    h1{font-size:1.85rem;}
+    .sec-body{padding:4px 14px 18px;}
+    details.section > summary{padding:14px 14px;}
+    .note{padding:16px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="index.html">← Back to the app</a>
+
+  <header class="top">
+    <h1>Adoption Questionnaire</h1>
+    <p class="subtitle">What to look for and what to think about when adopting a dog, gathered from many sources, not one.</p>
+    <p class="meta-line">Questions gathered December 1, 2026. Every question below names the sources that raised it.</p>
+  </header>
+
+  <div class="note" aria-labelledby="howbuilt">
+    <h2 id="howbuilt">How this was built</h2>
+    <p>Four separate searches gathered this material: one by ChatGPT, one by Claude, one by Gemini, and one by Muse (Jarvis). Each one opened and read real pages from shelters, rescues, humane organizations, and veterinary sources.</p>
+    <p>The four batches were merged here into one questionnaire. When several sources raised the same question, it appears once, with every source that raised it listed under it. Where a page describes its own organization and its own fees, trial periods, or return windows, that is shown as that organization&#8217;s fact, not as a general rule.</p>
+    <p>Nothing here is ranked. There are no best picks and no recommendations. These are questions and considerations only. The last section before the source list, called Your version, is different: those points are your own settled rules, not from the sources.</p>
+    <div class="gap"><strong>Two honest gaps.</strong> An AAHA page on adopting a rescue dog could not be opened by any of the tools, and one Petfinder question and answer page failed to load. Neither one is in here, because nothing was included that was not actually read.</div>
+  </div>
+
+  <nav class="toc" aria-label="Sections">
+    <p>Jump to a section</p>
+    <div class="chips">
+      <a href="#yourself">Questions for yourself first</a>
+      <a href="#kind">Choosing the kind of dog</a>
+      <a href="#about-dog">Ask about this dog</a>
+      <a href="#org">The organization and process</a>
+      <a href="#pair">If it is a bonded pair</a>
+      <a href="#senior">If the dog is a senior</a>
+      <a href="#firstdays">The first days and weeks</a>
+      <a href="#yourversion">Your version</a>
+      <a href="#sources">Sources</a>
+    </div>
+  </nav>
+
+  <div class="controls">
+    <button type="button" id="openAll">Open all sections</button>
+    <button type="button" id="closeAll">Close all sections</button>
+  </div>
+
+  <!-- SECTION 1 -->
+  <details class="section" id="yourself" open>
+    <summary><span class="sec-num">1</span><span class="sec-head"><h2>Questions for yourself first</h2><p>Lifestyle, time, household, housing, costs, backup care, and the long term. Settle these before you fall for a specific dog.</p></span><span class="chev" aria-hidden="true">&#9662;</span></summary>
+    <div class="sec-body">
+      <h3 class="sub">Lifestyle and daily schedule</h3>
+      <ul class="qlist">
+        <li class="q"><p class="qtext">Do you have time to give a dog the care and attention it needs each day?</p><p class="src">AVMA &#183; Best Friends &#183; Humane World &#183; Massachusetts Veterinary Medical Association</p></li>
+        <li class="q"><p class="qtext">How will work, social life, and obligations after work affect your ability to care for a dog?</p><p class="src">Petfinder &#183; AVMA</p></li>
+        <li class="q"><p class="qtext">What do you want a dog to add to your life? A running or hiking partner, or a quieter, less active companion?</p><p class="src">Petfinder &#183; AVMA &#183; Best Friends &#183; ASPCA</p></li>
+        <li class="q"><p class="qtext">Can your daily schedule fit feeding two to three times a day, several bathroom trips, walks, training, play, exercise, and coat care?</p><p class="detail">Petfinder calls for at least one hour a day of direct attention for training, exercise, grooming, and play, and notes that high energy dogs need more.</p><p class="src">Petfinder</p></li>
+        <li class="q"><p class="qtext">Are your expectations of a dog realistic?</p><p class="detail">Best Friends puts it plainly: a dog is not a furry little person. AVMA and ASPCA note that unfulfilled expectations are a leading reason dogs are given up.</p><p class="src">Best Friends &#183; AVMA &#183; ASPCA</p></li>
+        <li class="q"><p class="qtext">Could a shelter or rescue help match a dog to your household and lifestyle, rather than you choosing on looks alone?</p><p class="src">Humane World &#183; ASPCA &#183; Best Friends</p></li>
+      </ul>
+
+      <h3 class="sub">Time, and time alone</h3>
+      <ul class="qlist">
+        <li class="q"><p class="qtext">How long will the dog be alone on a normal day, and what will the dog have to do during that time?</p><p class="detail">AVMA warns that a dog left alone all day with no outlet for exercise, exploration, and social needs can become bored and destructive. Animal Humane Society notes that many adopters work full time, and staff can share tips for alone time.</p><p class="src">AVMA &#183; Animal Humane Society &#183; Best Friends</p></li>
+        <li class="q"><p class="qtext">If you are gone for long stretches, would you pay for daycare or a sitter? An older dog who is comfortable relaxing at home is one option some sources raise for long work hours.</p><p class="src">Best Friends</p></li>
+        <li class="q"><p class="qtext">Can you give extra time in the first weeks for bonding, reassurance, and settling in?</p><p class="src">Petfinder</p></li>
+      </ul>
+
+      <h3 class="sub">Who else is in the household</h3>
+      <ul class="qlist">
+        <li class="q"><p class="qtext">Is everyone in the household on board with getting a dog, and have they met the dog or agreed before you adopt?</p><p class="src">Petfinder &#183; Animal Humane Society &#183; AVMA</p></li>
+        <li class="q"><p class="qtext">Has one adult agreed to be ultimately responsible for the dog&#8217;s care? Who is the primary caretaker, and is care shared?</p><p class="src">Petfinder</p></li>
+        <li class="q"><p class="qtext">Is there tension in the home? Petfinder notes that dogs pick up on household stress, and that it can make health and behavior problems worse.</p><p class="src">Petfinder</p></li>
+        <li class="q"><p class="qtext">Does anyone in the household have allergies, a fear or discomfort around animals, or a health issue a dog could affect? Is anyone bothered by hair, dirt, or mess?</p><p class="src">Petfinder &#183; Humane World &#183; Animal Humane Society &#183; AVMA</p></li>
+      </ul>
+
+      <h3 class="sub">Housing and landlord rules</h3>
+      <ul class="qlist">
+        <li class="q"><p class="qtext">Do you rent or own? If you rent, does your lease allow a dog, and are there size, breed, or number limits, or a pet deposit?</p><p class="src">AVMA &#183; Animal Humane Society &#183; Homeward Trails &#183; Montgomery County Animal Services</p></li>
+        <li class="q"><p class="qtext">Are there building, condo, HOA, town, or county rules that limit the number or type of pets?</p><p class="detail">Fairfax County lists zoning requirements for residents with three or more dogs, and a $10 county dog license for Fairfax residents. Those are Fairfax County&#8217;s rules, given here as an example of the kind of local rule to check where you live.</p><p class="src">AVMA &#183; Petfinder &#183; Fairfax County Animal Services</p></li>
+        <li class="q"><p class="qtext">Is your home suited to the dog you are considering, including space to settle in and easy access to a place to exercise and go outside several times a day?</p><p class="src">Petfinder &#183; AVMA &#183; Best Friends &#183; ASPCA</p></li>
+        <li class="q"><p class="qtext">If you are in an apartment, could noise be a problem for neighbors? Some dogs are noisier than others.</p><p class="src">Best Friends &#183; AVMA</p></li>
+      </ul>
+
+      <h3 class="sub">Costs: upfront, ongoing, and unexpected</h3>
+      <ul class="qlist">
+        <li class="q"><p class="qtext">Can you cover the adoption fee, plus any spay or neuter cost that is not included and has to be paid before the dog comes home?</p><p class="src">Petfinder</p></li>
+        <li class="q"><p class="qtext">Can you cover the ongoing basics: food, routine veterinary care, vaccines, monthly flea, tick, and heartworm prevention, licensing, collar, leash, and ID tags?</p><p class="src">Petfinder &#183; Adopt a Pet &#183; AVMA &#183; Animal Humane Society</p></li>
+        <li class="q"><p class="qtext">Can you cover the recommended extras: microchip, training classes, professional grooming, a bed, toys, treats, and a crate or carrier?</p><p class="detail">Petfinder notes that toys and treats add up over time, and Animal Humane Society notes that vet costs alone can reach $400 or more in the first few weeks.</p><p class="src">Petfinder &#183; ASPCA &#183; Animal Humane Society</p></li>
+        <li class="q"><p class="qtext">Can you cover the unexpected: emergency vet care, boarding, the cost of finding a lost dog, and professional help for a physical or behavioral problem?</p><p class="src">Petfinder &#183; ASPCA &#183; AVMA</p></li>
+        <li class="q"><p class="qtext">Have you thought about pet insurance, or a savings account set aside for the dog? If insurance, what are the waiting periods and the rules on pre-existing conditions?</p><p class="src">ASPCA &#183; AVMA</p></li>
+        <li class="q"><p class="qtext">Can you sustain the time and money for the dog&#8217;s whole life, including preventive care, illness, and injury?</p><p class="src">Massachusetts Veterinary Medical Association &#183; Homeward Trails</p></li>
+      </ul>
+
+      <h3 class="sub">Backup care</h3>
+      <ul class="qlist">
+        <li class="q"><p class="qtext">Who will care for the dog during vacations or work travel?</p><p class="src">Petfinder &#183; AVMA</p></li>
+        <li class="q"><p class="qtext">Who could take over if you are temporarily unable to provide care, or can no longer provide care at all?</p><p class="src">AVMA &#183; Massachusetts Veterinary Medical Association</p></li>
+        <li class="q"><p class="qtext">Do you have a plan for emergencies and disasters, including how the dog would be evacuated?</p><p class="src">Massachusetts Veterinary Medical Association &#183; AVMA</p></li>
+      </ul>
+
+      <h3 class="sub">Long-term commitment and end of life</h3>
+      <ul class="qlist">
+        <li class="q"><p class="qtext">Are you taking on this dog for the rest of its life? Dogs and cats may live 12 to 15 years or more.</p><p class="src">AVMA &#183; ASPCA &#183; Animal Humane Society &#183; Petfinder</p></li>
+        <li class="q"><p class="qtext">If your circumstances or living situation change, will you still be able to care for the dog?</p><p class="src">ASPCA &#183; AVMA</p></li>
+        <li class="q"><p class="qtext">How will you recognize declining quality of life, and make care and end of life decisions in time, together with a veterinarian? AVMA names palliative care, hospice, and euthanasia as part of that planning.</p><p class="src">Massachusetts Veterinary Medical Association &#183; AVMA</p></li>
+        <li class="q"><p class="qtext">Are you deciding slowly, not on impulse, and not as a surprise gift for someone else?</p><p class="src">AVMA</p></li>
+      </ul>
+    </div>
+  </details>
+
+  <!-- SECTION 2 -->
+  <details class="section" id="kind" open>
+    <summary><span class="sec-num">2</span><span class="sec-head"><h2>Choosing the kind of dog</h2><p>Age, size, energy, and coat. Breed can hint at tendencies, but every source that raises it says the individual dog is what counts.</p></span><span class="chev" aria-hidden="true">&#9662;</span></summary>
+    <div class="sec-body">
+      <ul class="qlist">
+        <li class="q"><p class="qtext">Puppy, adult, or senior: which fits your life right now?</p><p class="detail">Puppies need a lot of time, work, and patience, including weeks to months of house-training and socialization. Adults often have more settled personalities, may already be house-trained, and are past the chewing stage. An older dog has an established personality, which can make fit easier to judge.</p><p class="src">Petfinder &#183; AVMA &#183; Best Friends &#183; ASPCA &#183; Adopt a Pet</p></li>
+        <li class="q"><p class="qtext">If it is a puppy, how big will this dog grow, and how active will the adult dog be? Will your home still have room if the dog grows bigger than expected?</p><p class="src">Petfinder &#183; Best Friends</p></li>
+        <li class="q"><p class="qtext">What size dog suits your home, the people who live in or visit it, and any travel you want to do with the dog?</p><p class="src">Petfinder &#183; AVMA</p></li>
+        <li class="q"><p class="qtext">What energy level can you actually live with, day after day? How much exercise, play, and enrichment does this kind of dog need?</p><p class="src">AKC &#183; Petfinder &#183; Best Friends &#183; Adopt a Pet &#183; Dogs Trust</p></li>
+        <li class="q"><p class="qtext">Do you want a dog who follows you around, or a more independent dog?</p><p class="src">Petfinder</p></li>
+        <li class="q"><p class="qtext">Can you train and handle a dog with behavior issues, or do you need an easygoing companion? Be realistic about your experience.</p><p class="src">Petfinder &#183; AKC</p></li>
+        <li class="q"><p class="qtext">What does the breed or mix suggest, and what does it not tell you?</p><p class="detail">Several sources say breed or mix can hint at energy, temperament, exercise needs, grooming, and possible health concerns. All of them stress that it is a clue, not a guarantee, and that today&#8217;s purebreds may not carry every trait they were bred for.</p><p class="src">AKC &#183; Adopt a Pet &#183; ASPCA &#183; Best Friends &#183; Petfinder &#183; Dogs Trust</p></li>
+        <li class="q"><p class="qtext">Which traits do you need to avoid: boisterous, noisy, or needing intensive grooming, for example?</p><p class="src">AVMA</p></li>
+        <li class="q"><p class="qtext">How much grooming and shedding comes with this coat? A long coat may need about 20 minutes of brushing a day to prevent matting. Some coats need regular professional grooming.</p><p class="src">Petfinder &#183; AVMA</p></li>
+        <li class="q"><p class="qtext">Do household allergies or health issues rule out some coats or some dogs?</p><p class="src">Petfinder &#183; Humane World &#183; Animal Humane Society</p></li>
+        <li class="q"><p class="qtext">Have you talked with a veterinarian, even before choosing, about what care a breed or type commonly needs?</p><p class="src">AVMA</p></li>
+      </ul>
+    </div>
+  </details>
+
+  <!-- SECTION 3 -->
+  <details class="section" id="about-dog" open>
+    <summary><span class="sec-num">3</span><span class="sec-head"><h2>Questions to ask the shelter or rescue about this dog</h2><p>The specific dog in front of you: its history, health, training, and behavior. Ask even the questions that do not apply to your household today, because neighbors, walks, and future changes count too.</p></span><span class="chev" aria-hidden="true">&#9662;</span></summary>
+    <div class="sec-body">
+      <h3 class="sub">History</h3>
+      <ul class="qlist">
+        <li class="q"><p class="qtext">How did this dog come to be here? Owner surrender, and if so, why? Found as a stray, and if so, where and in what condition? Or brought in through a rescue or cruelty case?</p><p class="src">AKC &#183; PetMD &#183; Adopt a Pet</p></li>
+        <li class="q"><p class="qtext">How long has the dog been at the shelter or rescue?</p><p class="src">AKC &#183; Dogs Trust</p></li>
+        <li class="q"><p class="qtext">How many homes has the dog had before, and why did those placements end? Has the dog been adopted out and returned before?</p><p class="detail">AKC notes that a dog rehomed for behavior raises the question of whether you can manage that behavior, and that dogs with several past homes may take longer to feel secure.</p><p class="src">AKC &#183; Dogs Trust</p></li>
+        <li class="q"><p class="qtext">What was the dog&#8217;s condition on arrival?</p><p class="src">AKC</p></li>
+        <li class="q"><p class="qtext">Is there a history form from the previous owner? What else from the dog&#8217;s history is worth knowing, even if it is incomplete?</p><p class="detail">Several sources note that histories are often incomplete, especially for strays and senior dogs. Staff may not know a dog&#8217;s full history, depending on how the dog came in.</p><p class="src">ASPCA &#183; Whole Dog Journal &#183; Dogs Trust &#183; Homeward Trails</p></li>
+        <li class="q"><p class="qtext">Can you talk with the staff member or foster who has spent the most time with this dog?</p><p class="src">Whole Dog Journal</p></li>
+      </ul>
+
+      <h3 class="sub">Health</h3>
+      <ul class="qlist">
+        <li class="q"><p class="qtext">What veterinary care has the dog had: exam, vaccines, heartworm test, spay or neuter? Can you have copies of the complete medical records?</p><p class="src">AKC &#183; PetMD &#183; Adopt a Pet &#183; AVMA</p></li>
+        <li class="q"><p class="qtext">If the dog is over 6 months old, was a heartworm test done, and did prevention start right after? Whole Dog Journal describes heartworm treatment as expensive and risky, and suggests considering paying for the test before adoption if the shelter does not test.</p><p class="src">Whole Dog Journal</p></li>
+        <li class="q"><p class="qtext">Is the dog microchipped, and have you registered the chip in your own name and contact details?</p><p class="src">Whole Dog Journal &#183; AVMA</p></li>
+        <li class="q"><p class="qtext">Does the dog have any ongoing or chronic condition, such as diabetes, arthritis, hip dysplasia, allergies, or blindness? Any joint issues, past surgeries, or mobility needs?</p><p class="src">AKC &#183; Adopt a Pet &#183; Dogs Trust</p></li>
+        <li class="q"><p class="qtext">Is the dog on any medication? Does anything need to be given at set times, and what does that cost over time?</p><p class="src">Dogs Trust &#183; PetMD &#183; Petfinder</p></li>
+        <li class="q"><p class="qtext">Does the dog have dietary requirements or limits? What food is the dog eating now?</p><p class="src">Dogs Trust &#183; AKC &#183; PetMD</p></li>
+        <li class="q"><p class="qtext">Are there health problems this breed or type is more likely to develop, even if the dog does not have them now? Health history and parents&#8217; health are often unknown, so inherited conditions are possible.</p><p class="src">Dogs Trust &#183; Whole Dog Journal &#183; AVMA</p></li>
+        <li class="q"><p class="qtext">What do you see when you meet the dog? AVMA lists signs of a healthy dog: clear eyes, a clean coat, neither thin nor overweight, no nasal discharge or diarrhea, active, friendly, and inquisitive, accepting gentle handling with no aggression.</p><p class="src">AVMA</p></li>
+      </ul>
+
+      <h3 class="sub">Training and daily life</h3>
+      <ul class="qlist">
+        <li class="q"><p class="qtext">Is the dog house-trained, or will you be starting from scratch? AKC suggests treating a newly adopted adult like a puppy learning house-training until you know where the dog stands.</p><p class="src">AKC &#183; Dogs Trust &#183; Humane World &#183; AKC Top 10 Questions</p></li>
+        <li class="q"><p class="qtext">Is the dog crate-trained? Adopt a Pet notes that crate training can help with house-training and anxiety, and says not to rule out a dog who is not crate-trained.</p><p class="src">AKC &#183; Adopt a Pet</p></li>
+        <li class="q"><p class="qtext">What cues and manners does the dog already know? Does the dog respond to verbal cues or hand signals? Has the dog had any formal training?</p><p class="src">AKC &#183; Adopt a Pet &#183; Whole Dog Journal</p></li>
+        <li class="q"><p class="qtext">How does the dog walk on leash? Calmly in public, or does the dog need more training? Can you take the dog for a walk before deciding, to see for yourself?</p><p class="src">AKC &#183; Whole Dog Journal</p></li>
+        <li class="q"><p class="qtext">What are the dog&#8217;s feeding, walking, and sleep routines right now? What are the dog&#8217;s favorite games, snacks, and toys?</p><p class="src">AKC &#183; Dogs Trust</p></li>
+        <li class="q"><p class="qtext">What other skills might need teaching: leash walking, waiting at doors, staying off counters, recall, and being handled for grooming, such as nail trims and brushing?</p><p class="src">Whole Dog Journal &#183; Best Friends</p></li>
+      </ul>
+
+      <h3 class="sub">Behavior</h3>
+      <ul class="qlist">
+        <li class="q"><p class="qtext">What are the dog&#8217;s likes, dislikes, and temperament? What is the dog&#8217;s play style, and how vocal is the dog?</p><p class="src">AKC &#183; Whole Dog Journal</p></li>
+        <li class="q"><p class="qtext">Were behavior assessments or behavior tests done? What kind, and what were the results?</p><p class="src">PetMD &#183; ASPCA</p></li>
+        <li class="q"><p class="qtext">How does the dog do with other dogs: in a kennel, on leash, and loose in a play yard? How about cats, small pets, and other animals? Some dogs are fine with dogs but have a strong prey drive.</p><p class="src">AKC &#183; Whole Dog Journal &#183; Dogs Trust &#183; Adopt a Pet</p></li>
+        <li class="q"><p class="qtext">How does the dog do with children, visitors, and strangers? With people of different ages and body types? How does the dog react to loud noises?</p><p class="src">AKC &#183; Whole Dog Journal &#183; Adopt a Pet</p></li>
+        <li class="q"><p class="qtext">Is there any separation anxiety? How is the dog with being left alone?</p><p class="src">AKC &#183; Dogs Trust</p></li>
+        <li class="q"><p class="qtext">Is there any resource guarding? Does the dog tolerate having a food bowl or toy taken away, or someone approaching during eating or play?</p><p class="src">AKC &#183; Whole Dog Journal</p></li>
+        <li class="q"><p class="qtext">Is there any reactivity, fear of specific things, or any bite history?</p><p class="src">AKC &#183; Dogs Trust</p></li>
+        <li class="q"><p class="qtext">What has been observed in a foster home, compared with behavior at the shelter?</p><p class="detail">AKC, Best Friends, ASPCA, and Whole Dog Journal all note that a shelter is stressful, that stress can mask personality, and that foster homes usually have more detailed information about how a dog lives in a home. Behavior at the shelter is not always how the dog will behave at home.</p><p class="src">AKC &#183; Best Friends &#183; ASPCA &#183; Whole Dog Journal</p></li>
+        <li class="q"><p class="qtext">Have you learned basic dog body language before the meeting, and can household members meet the dog one at a time?</p><p class="src">Best Friends</p></li>
+        <li class="q"><p class="qtext">Is there a dog the staff suggest you consider, that you had not looked at?</p><p class="src">Adopt a Pet</p></li>
+      </ul>
+    </div>
+  </details>
+
+  <!-- SECTION 4 -->
+  <details class="section" id="org" open>
+    <summary><span class="sec-num">4</span><span class="sec-head"><h2>Questions about the organization and the process</h2><p>Every organization runs its process differently. Ask these before you visit, so nothing surprises you on the day.</p></span><span class="chev" aria-hidden="true">&#9662;</span></summary>
+    <div class="sec-body">
+      <ul class="qlist">
+        <li class="q"><p class="qtext">What is the application process, step by step? Is the application online? Is there an interview, by phone or in person?</p><p class="src">ASPCA &#183; Homeward Trails &#183; Whole Dog Journal &#183; Montgomery County Animal Services</p></li>
+        <li class="q"><p class="qtext">What is the timeline? Is same-day adoption possible, or is there screening and a wait?</p><p class="src">ASPCA &#183; PetMD</p></li>
+        <li class="q"><p class="qtext">Does the organization place holds on a dog while you decide, or is it first come, first served?</p><p class="src">Fairfax County Animal Services &#183; Lost Dog and Cat Rescue Foundation</p></li>
+        <li class="q"><p class="qtext">What does the adoption fee cover, exactly? Common items named across sources: spay or neuter, vaccinations, microchip, heartworm testing, parasite prevention, and deworming. Ask which of those this fee includes, and what is billed separately.</p><p class="src">Humane World &#183; Fairfax County Animal Services &#183; PetMD &#183; Homeward Trails &#183; Montgomery County Animal Services</p></li>
+        <li class="q"><p class="qtext">Is there a trial period, or a foster-to-adopt option? How long does it run, and what happens if you decide not to go ahead?</p><p class="src">Lost Dog and Cat Rescue Foundation &#183; Rescue City &#183; Best Friends</p></li>
+        <li class="q"><p class="qtext">What is the return policy if it does not work out? Is a return allowed, or even required? Is any of the fee refunded, and within what window?</p><p class="src">AKC &#183; Petfinder &#183; Montgomery County Animal Services</p></li>
+        <li class="q"><p class="qtext">Is there a home visit or home check? Is it in person, a video call, or photos only? Whole Dog Journal notes that some housing or experience requirements, such as a fenced yard or prior dog ownership, can be flexible.</p><p class="src">Whole Dog Journal &#183; Rescue City</p></li>
+        <li class="q"><p class="qtext">Does this specific dog come with requirements: a fence, limits on time left alone, an experienced adopter, or another animal in the home?</p><p class="src">Lost Dog and Cat Rescue Foundation</p></li>
+        <li class="q"><p class="qtext">Is a meet and greet with your resident dogs possible, or required? Can the shelter facilitate it? Fairfax County says it can facilitate one and encourages it even where it is not required. Montgomery County asks you to leave your own pets at home for the first visit, and a counselor may schedule an introduction at the shelter.</p><p class="src">AKC &#183; Fairfax County Animal Services &#183; ASPCA &#183; Montgomery County Animal Services</p></li>
+        <li class="q"><p class="qtext">Does the organization check anything about your current pets? Homeward Trails verifies with your vet that current or recent pets are vaccinated and spayed or neutered. Montgomery County asks that current pets&#8217; licenses and rabies certificates be in order before you adopt.</p><p class="src">Homeward Trails &#183; Montgomery County Animal Services</p></li>
+        <li class="q"><p class="qtext">What support is offered after adoption: behavior support, training advice, trainer referrals, check-ins, food help during hardship, or access to a clinic? Twin Cities Rescues notes that the amount varies a lot, and that rescues rarely lead with it, so you have to ask.</p><p class="src">Humane World &#183; AKC &#183; Homeward Trails &#183; Twin Cities Rescues &#183; ASPCA</p></li>
+        <li class="q"><p class="qtext">What do you need to bring on the day: photo ID, a leash, a collar or harness the dog cannot slip out of, and an ID tag?</p><p class="src">Homeward Trails &#183; Montgomery County Animal Services &#183; Fairfax County Animal Services</p></li>
+        <li class="q"><p class="qtext">Is this organization shelter based, or foster based with no public facility to visit? ASPCA notes that some organizations operate entirely through foster homes.</p><p class="src">ASPCA &#183; Best Friends</p></li>
+        <li class="q"><p class="qtext">Have you also checked local shelters&#8217; own sites, and not only the national listing sites? Humane World notes that national listings do not include every shelter or every animal.</p><p class="src">Humane World</p></li>
+      </ul>
+
+      <h3 class="sub">What specific organizations say about their own process</h3>
+      <p class="intro">These are facts about one organization each, from its own page. They are not general rules for other shelters or rescues.</p>
+      <div class="factbox"><p><span class="org">Lost Dog and Cat Rescue Foundation:</span> lists a $475 adoption fee for adult dogs and puppies, and a two-week trial after adoption, with a fee refund if the dog is returned within that window. Approval and payment can mean taking the dog home the same day. Its general application is valid for 90 days, and it generally does not reserve dogs.</p><p class="src" style="font-size:0.82rem;color:var(--faint);margin:0;">Source: Lost Dog and Cat Rescue Foundation, Adoption Process for Dogs</p></div>
+      <div class="factbox"><p><span class="org">Rescue City (foster-to-adopt):</span> eligible dogs are circulated through a dedicated newsletter, and dogs already listed as available on its site are not eligible. Approval requires an application, a nonrefundable $15 application fee, a home-visit call, and an adoption interview. There is about one week to decide. The foster provides supplies and takes the dog to a partner vet, and Rescue City pays for routine appointments during the foster period. If the adopter declines, the rescue asks them to keep fostering until a permanent home is found.</p><p class="src" style="font-size:0.82rem;color:var(--faint);margin:0;">Source: Rescue City, Foster To Adopt</p></div>
+      <div class="factbox"><p><span class="org">Fairfax County Animal Services:</span> charges one adoption fee for a pair it has designated as bonded. Its dog fee covers spay or neuter, applicable vaccinations and heartworm testing, a microchip, initial parasite prevention, a collar, tag, and leash, medical documents, and follow-up contact. A certificate covers an exam with a participating vet within 30 days, with additional services billed separately. It generally does not hold pets for people who are not ready to adopt.</p><p class="src" style="font-size:0.82rem;color:var(--faint);margin:0;">Source: Fairfax County Animal Services, Adoption FAQs</p></div>
+      <div class="factbox"><p><span class="org">Homeward Trails Animal Rescue:</span> adopters must be 21 or older. The process is an Adoption Questionnaire, then an in-person or phone interview, then a signed Adoption Agreement, which is a legal contract. Fees vary by animal and cover vetting, spay or neuter, transport, food, boarding, behavior training, and overhead.</p><p class="src" style="font-size:0.82rem;color:var(--faint);margin:0;">Source: Homeward Trails Animal Rescue, Pet Adoption Process</p></div>
+      <div class="factbox"><p><span class="org">Animal Humane Society:</span> says adoption fees are non-refundable, and notes that pets are sometimes returned because of lease limits or landlord disapproval, which is why it asks renters to check with a landlord first.</p><p class="src" style="font-size:0.82rem;color:var(--faint);margin:0;">Source: Animal Humane Society, Preparing to adopt</p></div>
+      <div class="factbox"><p><span class="org">Best Friends Animal Society:</span> describes a lifetime return policy at its own locations, and post-adoption behavior support. Some of its locations offer foster-to-adopt.</p><p class="src" style="font-size:0.82rem;color:var(--faint);margin:0;">Source: Best Friends Animal Society, How to Choose a Dog and its adoption pages</p></div>
+    </div>
+  </details>
+
+  <!-- SECTION 5 -->
+  <details class="section" id="pair" open>
+    <summary><span class="sec-num">5</span><span class="sec-head"><h2>If it is a bonded pair</h2><p>Extra questions for two dogs who come together. The main source here is a behavior handout devoted to bonded pairs.</p></span><span class="chev" aria-hidden="true">&#9662;</span></summary>
+    <div class="sec-body">
+      <ul class="qlist">
+        <li class="q"><p class="qtext">What does this shelter mean by &#8220;bonded&#8221;? Animal Care Centers of NYC distinguishes dogs that simply get along from dogs whose behavior gets worse when they are separated. Being related, or having shared a home, does not by itself establish a bond.</p><p class="src">Animal Care Centers of NYC</p></li>
+        <li class="q"><p class="qtext">What was observed when the two were apart? Did either dog pace, lose interest in food, become anxious or withdrawn, or behave destructively?</p><p class="src">Animal Care Centers of NYC</p></li>
+        <li class="q"><p class="qtext">What did staff observe with the pair together, and with each dog separately? The handout notes that behavior in a calm home can be easier to read than behavior in a stressful shelter.</p><p class="src">Animal Care Centers of NYC</p></li>
+        <li class="q"><p class="qtext">Is joint adoption required, or only encouraged? A shelter may house compatible animals together without requiring joint adoption. Fairfax County uses its bonded designation when it determines the animals need to stay together.</p><p class="src">Animal Care Centers of NYC &#183; Fairfax County Animal Services</p></li>
+        <li class="q"><p class="qtext">Is it one adoption fee for the pair, or two? At Fairfax County, a designated bonded pair carries one adoption fee. Ask each organization, because this varies.</p><p class="src">Fairfax County Animal Services</p></li>
+        <li class="q"><p class="qtext">Are BOTH dogs house-trained? Ask about each dog separately, not just the pair together.</p><p class="detail">This question combines the house-training questions raised across the sources with the bonded pair handout&#8217;s point that each animal in a pair still needs to be assessed on its own.</p><p class="src">AKC &#183; Dogs Trust &#183; Animal Care Centers of NYC</p></li>
+        <li class="q"><p class="qtext">How do the two do when left alone together? The handout notes that a genuinely bonded pair may give each other companionship during the move, and when people are away.</p><p class="src">Animal Care Centers of NYC</p></li>
+        <li class="q"><p class="qtext">Is there any dominance or aggression within the pair itself? The handout says that can weigh against keeping a pair together, and that automatically pairing siblings can slow placement.</p><p class="src">Animal Care Centers of NYC</p></li>
+        <li class="q"><p class="qtext">Have you doubled the ongoing math: two sets of food, vet care, prevention, grooming, and licensing, for two lifetimes?</p><p class="src">Massachusetts Veterinary Medical Association &#183; Petfinder</p></li>
+      </ul>
+    </div>
+  </details>
+
+  <!-- SECTION 6 -->
+  <details class="section" id="senior" open>
+    <summary><span class="sec-num">6</span><span class="sec-head"><h2>If the dog is a senior</h2><p>Older dogs are often calmer and already house-trained, and they can still learn new routines. These questions cover what changes with age.</p></span><span class="chev" aria-hidden="true">&#9662;</span></summary>
+    <div class="sec-body">
+      <ul class="qlist">
+        <li class="q"><p class="qtext">What does &#8220;senior&#8221; mean for a dog of this size? A large breed dog tends to live a shorter life than a smaller dog, so senior starts at a different age.</p><p class="src">PetMD &#183; AVMA</p></li>
+        <li class="q"><p class="qtext">Does the dog&#8217;s observed energy and adult size fit your household?</p><p class="src">PetMD</p></li>
+        <li class="q"><p class="qtext">What health conditions does this dog have, or is this dog likely to need treatment for, and what will that cost over time? Seniors may need more medical care.</p><p class="src">PetMD &#183; Adopt a Pet</p></li>
+        <li class="q"><p class="qtext">Is there a plan for an early veterinary exam, and for parasite prevention?</p><p class="src">PetMD</p></li>
+        <li class="q"><p class="qtext">What mobility help would make your home easier for this dog: gates, ramps, rugs on slippery floors, or supportive bedding?</p><p class="src">PetMD</p></li>
+        <li class="q"><p class="qtext">Is the history incomplete? PetMD notes that senior dogs&#8217; histories often are, even though many are calmer and already house-trained.</p><p class="src">PetMD</p></li>
+        <li class="q"><p class="qtext">Are you prepared for quality of life decisions that may come sooner with an older dog?</p><p class="src">PetMD &#183; Massachusetts Veterinary Medical Association</p></li>
+      </ul>
+    </div>
+  </details>
+
+  <!-- SECTION 7 -->
+  <details class="section" id="firstdays" open>
+    <summary><span class="sec-num">7</span><span class="sec-head"><h2>The first days and weeks</h2><p>What the sources say about bringing the dog home, including the 3-3-3 guideline that five of them describe.</p></span><span class="chev" aria-hidden="true">&#9662;</span></summary>
+    <div class="sec-body">
+      <h3 class="sub">The 3-3-3 guideline</h3>
+      <p class="intro">Five sources describe the same rough pattern. All of them present it as a flexible guide, not a rule. Individual dogs vary: some settle faster, and some, especially dogs with hard histories, need much longer. Whole Dog Journal puts the average at three to six months to fully settle and show a true personality, and Twin Cities Rescues says some dogs need up to six months or a year.</p>
+      <div class="timeline">
+        <div class="tcard">
+          <p class="when">First 3 days</p>
+          <p class="what">Decompress</p>
+          <p>The dog may be nervous, overwhelmed, scared, or shut down. The dog may eat and drink less, hide, sleep a lot, pace, or act out.</p>
+          <p>Keep things calm and predictable. Give the dog a quiet safe space. Let the dog come to you. Do not force interactions with people or other pets.</p>
+          <p class="src">ASPCA &#183; AKC &#183; PetMD &#183; Petfinder &#183; Twin Cities Rescues</p>
+        </div>
+        <div class="tcard">
+          <p class="when">First 3 weeks</p>
+          <p class="what">Learn the routine</p>
+          <p>The dog starts learning the household routine and daily schedule. Personality begins to show. The dog may test boundaries or get into things.</p>
+          <p>Keep feeding, walking, and sleep times consistent. Start basic training in short, positive sessions. Reinforce good behavior. Make the vet appointment if you have not already.</p>
+          <p class="src">ASPCA &#183; AKC &#183; PetMD &#183; Petfinder &#183; Twin Cities Rescues</p>
+        </div>
+        <div class="tcard">
+          <p class="when">First 3 months</p>
+          <p class="what">Settle and bond</p>
+          <p>Trust grows, and the dog shows more of its real personality. Some behavior issues only appear once a dog feels comfortable.</p>
+          <p>Keep learning what the dog likes, fears, and needs. Keep training and routines going. Fear, reactivity, and resource guarding can take longer than 90 days to work through.</p>
+          <p class="src">ASPCA &#183; AKC &#183; PetMD &#183; Petfinder &#183; Twin Cities Rescues</p>
+        </div>
+      </div>
+      <ul class="qlist">
+        <li class="q"><p class="qtext">How will you know the dog is settling? Twin Cities Rescues lists: eating with enthusiasm, starting play or contact, relaxed exploring, sound sleep, and loose body language. It also lists stress signals to learn: yawning out of context, lip licking, whale eye, a tucked tail, and panting in a cool room.</p><p class="src">Twin Cities Rescues</p></li>
+        <li class="q"><p class="qtext">If anxiety is still present after three months, the same guide says to start with a vet to rule out medical causes, then a certified trainer or an applied animal behaviorist.</p><p class="src">Twin Cities Rescues</p></li>
+        <li class="q"><p class="qtext">Does a crate help this dog settle, or not? Twin Cities Rescues says a crate works for many dogs if it is introduced positively, and that if a dog is frantic or hurts itself, a baby gated room is the better option.</p><p class="src">Twin Cities Rescues &#183; ASPCA</p></li>
+      </ul>
+
+      <h3 class="sub">Setting up the home</h3>
+      <ul class="qlist">
+        <li class="q"><p class="qtext">Is there a quiet place set up for the dog to decompress: a room, a crate, or a bed that is the dog&#8217;s own safe spot, where everyone leaves the dog alone?</p><p class="src">ASPCA &#183; Petfinder &#183; Twin Cities Rescues &#183; Whole Dog Journal</p></li>
+        <li class="q"><p class="qtext">Is the home safe: doors, windows, and cords secured, chewable items and breakables moved, hazardous chemicals put away, and plants checked for toxicity?</p><p class="src">ASPCA &#183; Petfinder &#183; AVMA</p></li>
+        <li class="q"><p class="qtext">If you have other pets, can their toys, food, and other high value items be put away or kept separate at first?</p><p class="src">ASPCA &#183; ASPCA Pet Insurance</p></li>
+        <li class="q"><p class="qtext">Do you have the supplies ready, sized for this dog: bowls, food, collar, a 4 to 6 foot leash, ID tag, crate or carrier, bed, grooming items, cleaning supplies, poop bags, toys, treats, first aid supplies, and baby gates? Petfinder suggests waiting to buy size dependent items until the dog is chosen.</p><p class="src">Petfinder &#183; ASPCA</p></li>
+        <li class="q"><p class="qtext">For the car ride home: can the dog ride secured in the back seat, ideally in a locked, anchored, size appropriate crate?</p><p class="src">Petfinder</p></li>
+      </ul>
+
+      <h3 class="sub">Food, routine, and alone time</h3>
+      <ul class="qlist">
+        <li class="q"><p class="qtext">What food is the dog eating now, and can you keep feeding that same food at first? Sources advise not changing food in the first 48 hours if possible, and talking with a vet before switching, then changing gradually.</p><p class="src">Petfinder &#183; PetMD</p></li>
+        <li class="q"><p class="qtext">Is there a written plan for the first days: who feeds and how often, who takes the dog out and how often, who walks and plays with the dog, and where the dog sleeps?</p><p class="src">Petfinder</p></li>
+        <li class="q"><p class="qtext">Will you build alone time slowly, rather than leaving the dog alone for long periods right away, and adjust your activities around the dog&#8217;s comfort at first?</p><p class="src">Petfinder &#183; ASPCA Pet Insurance</p></li>
+        <li class="q"><p class="qtext">Will you expect accidents, even from a house-trained adult, and reward good bathroom habits without scolding accidents?</p><p class="src">Petfinder &#183; AKC &#183; ASPCA Pet Insurance &#183; Whole Dog Journal</p></li>
+      </ul>
+
+      <div class="twocol">
+        <div class="panel">
+          <h4>First day: do</h4>
+          <ul>
+            <li>Keep the dog in one space at first, and introduce the home one room at a time.</li>
+            <li>Let the dog leave the crate on its own terms, and come to you.</li>
+            <li>Offer water, and keep feeding the previous food.</li>
+            <li>Keep the home quiet, and limit visitors.</li>
+            <li>Take the dog outside often, even if house-trained.</li>
+            <li>Plan for accidents.</li>
+            <li>Put a collar and ID tag on right away.</li>
+            <li>Stick to a schedule.</li>
+            <li>Feed meals in a quiet, secure area.</li>
+          </ul>
+          <p class="src">Petfinder &#183; Whole Dog Journal</p>
+        </div>
+        <div class="panel">
+          <h4>First day: do not</h4>
+          <ul>
+            <li>Do not give the dog the whole house right away.</li>
+            <li>Do not change the food in the first 48 hours if you can avoid it.</li>
+            <li>Do not invite many visitors, or hold a big welcome gathering.</li>
+            <li>Do not force attention. Avoid hugging and kissing until you know each other.</li>
+            <li>Do not leave the dog unsupervised in rooms that are not pet proofed.</li>
+            <li>Do not introduce the dog to small children or other pets on day one.</li>
+            <li>Do not scold accidents.</li>
+            <li>Avoid busy places, dog parks, large gatherings, and pet stores at first.</li>
+          </ul>
+          <p class="src">Petfinder &#183; ASPCA Pet Insurance</p>
+        </div>
+      </div>
+
+      <h3 class="sub">Introductions to other pets and children</h3>
+      <ul class="qlist">
+        <li class="q"><p class="qtext">Dog to dog: introduce on short leashes, ideally outside on neutral ground, walking in parallel at a distance, before bringing the dogs together inside. Plan an isolation period first, and make sure resident pets are current on vaccines and routine care.</p><p class="src">Petfinder &#183; ASPCA Pet Insurance &#183; Animal Humane Society &#183; Whole Dog Journal</p></li>
+        <li class="q"><p class="qtext">Dog to cat: keep them separate for a few days, swap scents, then use a barrier or gate with the dog on leash, and give the cat vertical escape space.</p><p class="src">ASPCA Pet Insurance</p></li>
+        <li class="q"><p class="qtext">Children: introduce a dog to older children on a short leash, and to young children through a baby gate. Model gentle touch. No dog should be left alone with children, and an adult must supervise.</p><p class="src">Petfinder &#183; AVMA</p></li>
+        <li class="q"><p class="qtext">How long might resident pets take to accept a new dog? Animal Humane Society says some accept a new housemate within a week or two, and others take a month or longer.</p><p class="src">Animal Humane Society</p></li>
+      </ul>
+
+      <h3 class="sub">The first vet visit, and when to call</h3>
+      <ul class="qlist">
+        <li class="q"><p class="qtext">Have you scheduled a vet visit within the first week, or as soon as possible, bringing the vaccination and deworming records with you? Sources list the first visit agenda as: establishing care, spay or neuter status, vaccines, food, and flea, tick, and heartworm prevention.</p><p class="src">Petfinder &#183; AVMA &#183; ASPCA &#183; Whole Dog Journal</p></li>
+        <li class="q"><p class="qtext">Have you set up a home grooming schedule, or a professional groomer if this breed needs one?</p><p class="src">Petfinder</p></li>
+      </ul>
+      <div class="twocol" style="margin-top:12px;">
+        <div class="panel">
+          <h4>Call the vet</h4>
+          <ul>
+            <li>Vomiting or diarrhea lasting more than 24 hours.</li>
+            <li>No urination for 24 hours.</li>
+            <li>Marked lethargy.</li>
+            <li>Limping, or labored breathing.</li>
+            <li>Discharge or swelling around a wound.</li>
+            <li>Discolored eye discharge, or eye swelling.</li>
+            <li>Refusing food for more than 48 hours.</li>
+          </ul>
+          <p class="src">Petfinder</p>
+        </div>
+        <div class="panel">
+          <h4>Can be normal in the first days</h4>
+          <ul>
+            <li>Hiding, or extra sleep.</li>
+            <li>Not eating in the first 24 hours.</li>
+            <li>One loose stool.</li>
+            <li>A single vomit.</li>
+          </ul>
+          <p class="src">Petfinder</p>
+        </div>
+      </div>
+    </div>
+  </details>
+
+  <!-- SECTION 8: YOUR VERSION -->
+  <details class="section own" id="yourversion" open>
+    <summary><span class="sec-num">8</span><span class="sec-head"><h2>Your version</h2><p>Your own settled points. These did not come from the sources above. They are yours, kept here so the general questions and your rules sit in one place.</p></span><span class="chev" aria-hidden="true">&#9662;</span></summary>
+    <div class="sec-body">
+      <span class="own-badge">Your points, not from the sources</span>
+      <ul class="ownlist">
+        <li><strong>House-trained is required.</strong> The dog must already be house-trained. This is a settled rule, not a preference to weigh case by case.</li>
+        <li><strong>Up to 20 lb per dog is the main search; 20 to 25 lb is the second tier; nothing over 25 lb,</strong> by listed weight. The limit applies to each dog, including each dog in a pair.</li>
+        <li><strong>Temperament:</strong> a chill dog with personality. One that sleeps in the bed.</li>
+        <li><strong>One dog or two is still undecided.</strong> A bonded pair is preferred. Singles are welcome too.</li>
+        <li><strong>Foster-to-adopt is preferred,</strong> so fit can be seen at home before the decision is final.</li>
+        <li><strong>No home visit preferred.</strong> Some rescues do virtual or photos only checks instead of an in person visit.</li>
+        <li><strong>Your schedule:</strong> clients are mostly late afternoon and evening, so an earlier in the day pickup works better. The 3-3-3 settling period has to fit around that client schedule.</li>
+        <li><strong>Your cost working figures:</strong> about $2,000 to $2,400 for the first year for one dog, plus the adoption fee. Then about $900 to $1,400 a year after that. These are your own working figures, not figures from the sources.</li>
+        <li><strong>Your county shelter:</strong> Montgomery County Animal Services in Derwood does same day, first come adoptions, with no holds. It allows a return within 2 weeks, with a refund. Because there are no holds, the questions in this questionnaire need to be settled before a visit there, not during one.</li>
+      </ul>
+    </div>
+  </details>
+
+  <!-- SECTION 9: SOURCES -->
+  <details class="section" id="sources" open>
+    <summary><span class="sec-num">9</span><span class="sec-head"><h2>Sources</h2><p>Every page that was opened and read, deduplicated across the four batches: 27 pages, grouped by organization. Each link goes to the page itself.</p></span><span class="chev" aria-hidden="true">&#9662;</span></summary>
+    <div class="sec-body">
+
+      <div class="sources-group"><h3>ASPCA</h3><ul>
+        <li><a href="https://www.aspca.org/adopt-pet/adoption-tips" target="_blank" rel="noopener">Navigating Adoption: Finding and Welcoming Home Your Pet</a></li>
+        <li><a href="https://www.aspca.org/news/finding-your-fido-tips-adopting-your-new-bff" target="_blank" rel="noopener">Finding Your Fido: Tips for Adopting Your New BFF</a></li>
+        <li><a href="https://www.aspcapetinsurance.com/resources/ins-and-outs-of-adopting-a-dog/" target="_blank" rel="noopener">Adopting a Rescue Dog: The Ins and Outs and What to Expect</a><span class="note-small">ASPCA Pet Health Insurance blog, with answers from an ASPCA Adoption Center administrator.</span></li>
+      </ul></div>
+
+      <div class="sources-group"><h3>American Kennel Club (AKC)</h3><ul>
+        <li><a href="https://www.akc.org/expert-advice/lifestyle/questions-to-ask-when-getting-a-dog-from-a-rescue-shelter/" target="_blank" rel="noopener">11 Questions to Ask When Rescuing a Dog</a></li>
+        <li><a href="https://www.akc.org/press-center/articles-resources/facts-and-stats/top-questions-getting-shelter-dog/" target="_blank" rel="noopener">Top 10 Questions to Ask When Getting a Dog from a Shelter</a></li>
+      </ul></div>
+
+      <div class="sources-group"><h3>American Veterinary Medical Association (AVMA)</h3><ul>
+        <li><a href="https://www.avma.org/resources/pet-owners/petcare/selecting-pet-dog" target="_blank" rel="noopener">Selecting a pet dog</a></li>
+        <li><a href="https://www.avma.org/resources-tools/avma-policies/pet-ownership-guidelines" target="_blank" rel="noopener">Pet ownership guidelines</a></li>
+        <li><a href="https://www.avma.org/news/press-releases/taylor-swifts-new-samoyed-steals-spotlight-avma-shares-tips-choosing-right-dog" target="_blank" rel="noopener">AVMA shares tips for choosing the right dog for your family</a><span class="note-small">Press release, August 19, 2026.</span></li>
+      </ul></div>
+
+      <div class="sources-group"><h3>Petfinder</h3><ul>
+        <li><a href="https://www.petfinder.com/dogs-and-puppies/adoption/finding-a-dog/dog-adoption-checklist/" target="_blank" rel="noopener">Dog Adoption Checklist</a></li>
+        <li><a href="https://www.petfinder.com/adopt-or-get-involved/adopting-pets/how-to/adjusting-to-first-month-333-rule/" target="_blank" rel="noopener">Your New Pet&#8217;s First Month: The 3-3-3 Rule and Beyond</a></li>
+        <li><a href="https://www.petfinder.com/dogs-and-puppies/adoption/finding-a-dog/how-to-adopt-a-dog/" target="_blank" rel="noopener">How to Adopt a Dog: Step-by-Step Guide</a></li>
+      </ul></div>
+
+      <div class="sources-group"><h3>PetMD</h3><ul>
+        <li><a href="https://www.petmd.com/dog/general-health/what-to-know-adopting-senior-dog" target="_blank" rel="noopener">6 Things To Know About Adopting a Senior Dog</a></li>
+        <li><a href="https://www.petmd.com/dog/centers/nutrition/questions-to-ask-animal-shelter" target="_blank" rel="noopener">6 Questions to Ask at the Animal Shelter</a></li>
+      </ul></div>
+
+      <div class="sources-group"><h3>Humane World for Animals</h3><ul>
+        <li><a href="https://www.humaneworld.org/en/resources/adopting-animal-shelter-or-rescue-group" target="_blank" rel="noopener">Adopt pets from animal shelters or rescues, not pet stores</a><span class="note-small">Humane World for Animals was formerly the Humane Society of the United States.</span></li>
+      </ul></div>
+
+      <div class="sources-group"><h3>Best Friends Animal Society</h3><ul>
+        <li><a href="https://bestfriends.org/pet-care-resources/how-choose-dog-find-your-match" target="_blank" rel="noopener">How to Choose a Dog: Find Your Match</a></li>
+      </ul></div>
+
+      <div class="sources-group"><h3>Adopt a Pet</h3><ul>
+        <li><a href="https://www.adoptapet.com/blog/lifestyle/questions-to-ask-a-shelter-about-an-adoptable-dog" target="_blank" rel="noopener">10 Questions to Ask a Shelter About an Adoptable Dog</a></li>
+      </ul></div>
+
+      <div class="sources-group"><h3>Dogs Trust (UK)</h3><ul>
+        <li><a href="https://www.dogstrust.org.uk/rehoming/choosing-a-rescue-dog" target="_blank" rel="noopener">19 Questions to Ask When Adopting a Dog</a></li>
+      </ul></div>
+
+      <div class="sources-group"><h3>Massachusetts Veterinary Medical Association</h3><ul>
+        <li><a href="https://www.massvet.org/responsible-pet-ownership" target="_blank" rel="noopener">Responsible Pet Ownership</a></li>
+      </ul></div>
+
+      <div class="sources-group"><h3>Animal Humane Society</h3><ul>
+        <li><a href="https://www.animalhumanesociety.org/resource/preparing-adopt" target="_blank" rel="noopener">Preparing to adopt</a></li>
+      </ul></div>
+
+      <div class="sources-group"><h3>Whole Dog Journal</h3><ul>
+        <li><a href="https://www.whole-dog-journal.com/lifestyle/adopting-a-dog-from-a-shelter/" target="_blank" rel="noopener">Adopting a Dog from a Shelter</a><span class="note-small">By Kate Basedow, LVT. Published March 7, 2025.</span></li>
+      </ul></div>
+
+      <div class="sources-group"><h3>Twin Cities Rescues</h3><ul>
+        <li><a href="https://twincitiesrescues.org/3-3-3-rule-rescue-dogs-twin-cities/" target="_blank" rel="noopener">3-3-3 rule for rescue dogs: a new adopter&#8217;s guide</a></li>
+      </ul></div>
+
+      <div class="sources-group"><h3>Animal Care Centers of NYC</h3><ul>
+        <li><a href="https://www.nycacc.org/wp-content/uploads/2023/10/Bonded-Pair.pdf" target="_blank" rel="noopener">Boroughbred Behavior Resources: Issue: Bonded Pairs</a><span class="note-small">PDF handout.</span></li>
+      </ul></div>
+
+      <div class="sources-group"><h3>Homeward Trails Animal Rescue</h3><ul>
+        <li><a href="https://www.homewardtrails.org/adopt-a-pet/pet-adoption-process-2/" target="_blank" rel="noopener">Pet Adoption Process</a><span class="note-small">Serves VA, DC, and MD.</span></li>
+      </ul></div>
+
+      <div class="sources-group"><h3>Lost Dog and Cat Rescue Foundation</h3><ul>
+        <li><a href="https://www.lostdogrescue.org/adopt/adoption-process-for-dogs/" target="_blank" rel="noopener">Adoption Process for Dogs</a></li>
+      </ul></div>
+
+      <div class="sources-group"><h3>Rescue City</h3><ul>
+        <li><a href="https://www.rescuecity.nyc/foster-to-adopt/" target="_blank" rel="noopener">Foster To Adopt</a></li>
+      </ul></div>
+
+      <div class="sources-group"><h3>Fairfax County Animal Services</h3><ul>
+        <li><a href="https://www.fairfaxcounty.gov/animalservices/FAQ/adopt" target="_blank" rel="noopener">Adoption FAQs</a></li>
+      </ul></div>
+
+      <div class="sources-group"><h3>Montgomery County Animal Services and Adoption Center</h3><ul>
+        <li><a href="https://www.montgomerycountymd.gov/animalservices/adoption/howtoadopt.html" target="_blank" rel="noopener">How to Adopt</a><span class="note-small">County shelter in Derwood, MD.</span></li>
+      </ul></div>
+
+    </div>
+  </details>
+
+  <footer>
+    <p>Built December 1, 2026, from four batches of source material gathered the same day by ChatGPT, Claude, Gemini, and Muse (Jarvis). Duplicates were collapsed. Every question keeps the sources that raised it.</p>
+    <p>Not included, because they could not be opened and read: an AAHA page on adopting a rescue dog, and a Petfinder question and answer page on questions to ask when adopting a dog.</p>
+  </footer>
+
+</div>
+
+<script>
+  (function(){
+    var sections = Array.prototype.slice.call(document.querySelectorAll('details.section'));
+    document.getElementById('openAll').addEventListener('click', function(){
+      sections.forEach(function(d){ d.open = true; });
+    });
+    document.getElementById('closeAll').addEventListener('click', function(){
+      sections.forEach(function(d){ d.open = false; });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+    // If a section anchor is jumped to while closed, open it.
+    function openFromHash(){
+      var id = window.location.hash.replace('#','');
+      if(!id) return;
+      var el = document.getElementById(id);
+      if(el && el.tagName === 'DETAILS'){ el.open = true; }
+    }
+    window.addEventListener('hashchange', openFromHash);
+    openFromHash();
+  })();
+</script>
+</body>
+</html>

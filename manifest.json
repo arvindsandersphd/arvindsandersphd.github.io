@@ -1,0 +1,17 @@
+{
+  "name": "Dog Adoption",
+  "short_name": "Dog Adoption",
+  "description": "Small adoptable dogs near Wheaton, MD, with daily check-in and questions.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f6f4ef",
+  "theme_color": "#0f6b60",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

@@ -1,0 +1,5338 @@
+{
+"pairs": {
+"maltese+poodle-miniature": "maltipoo",
+"yorkshire-terrier+poodle-miniature": "yorkipoo",
+"cocker-spaniel+poodle-miniature": "cockapoo",
+"cavalier+poodle-miniature": "cavapoo",
+"shih-tzu+poodle-miniature": "shih-poo",
+"labrador-retriever+poodle-miniature": "labradoodle",
+"beagle+pug": "puggle",
+"chihuahua+dachshund": "chiweenie",
+"maltese+yorkshire-terrier": "morkie",
+"bichon-frise+cavalier": "cavachon"
+},
+"breeds": {
+"chihuahua": {
+"key": "chihuahua",
+"label": "Chihuahua",
+"kind": "breed",
+"match": "chihuahua",
+"sources": [
+{
+"name": "American Kennel Club",
+"url": "https://www.akc.org/dog-breeds/chihuahua/"
+},
+{
+"name": "PetMD (reviewed by Veronica Higgs, DVM)",
+"url": "https://www.petmd.com/dog/breeds/chihuahua"
+}
+],
+"lifespan": "14-16 years",
+"group": "Toy Group",
+"ratings": {
+"affectionate_with_family": {
+"score": 4,
+"label": "Affectionate With Family",
+"low": "Independent",
+"high": "Lovey-Dovey"
+},
+"barking_level": {
+"score": 5,
+"label": "Barking Level",
+"low": "Only To Alert",
+"high": "Very Vocal"
+},
+"energy_level": {
+"score": 4,
+"label": "Energy Level",
+"low": "Couch Potato",
+"high": "High Energy"
+},
+"shedding_level": {
+"score": 2,
+"label": "Shedding Level",
+"low": "No Shedding",
+"high": "Hair Everywhere"
+},
+"coat_grooming_frequency": {
+"score": 1,
+"label": "Coat Grooming Frequency",
+"low": "Monthly",
+"high": "Daily"
+},
+"good_with_other_dogs": {
+"score": 3,
+"label": "Good With Other Dogs",
+"low": "Not Recommended",
+"high": "Good With Other Dogs"
+},
+"trainability_level": {
+"score": 3,
+"label": "Trainability Level",
+"low": "Self-Willed",
+"high": "Eager to Please"
+},
+"good_with_young_children": {
+"score": 1,
+"label": "Good With Young Children",
+"low": "Not Recommended",
+"high": "Good With Children"
+},
+"openness_to_strangers": {
+"score": 2,
+"label": "Openness To Strangers",
+"low": "Reserved",
+"high": "Everyone Is My Best Friend"
+},
+"adaptability_level": {
+"score": 4,
+"label": "Adaptability Level",
+"low": "Lives For Routine",
+"high": "Highly Adaptable"
+},
+"playfulness_level": {
+"score": 4,
+"label": "Playfulness Level",
+"low": "Only When You Want To Play",
+"high": "Non-Stop"
+}
+},
+"coat": "Smooth",
+"blurb": "The Chihuahua is a tiny dog with a huge personality. A national symbol of Mexico, these alert and amusing \"purse dogs\" stand among the oldest breeds of the Americas, with a lineage going back to the ancient kingdoms of pre-Columbian times.",
+"health": [
+"The majority of Chihuahuas are healthy little dogs, but there are some genetic issues that can affect the breed.",
+"You should choose your dog from a breeder who routinely does genetic health screenings on all breeding stock to ensure that the puppies they produce are as genetically sound as possible.",
+"Some of the issues that can possibly affect the Chihuahua include potential heart problems (patent ductus arteriosus, mitral valve disease), eye disease, and patellar luxation (loose kneecaps)."
+],
+"life_sentence": "The average Chihuahua lifespan is 14–16 years.",
+"size_sentence": "Chihuahuas typically weigh 6 pounds or less.",
+"health_issues": [
+"Obesity",
+"Luxating Patellas",
+"Periodontal Disease",
+"Collapsing Trachea",
+"Heart Disease",
+"Hydrocephalus"
+],
+"quotes": {
+"alone": [
+"Because these dogs are often carried around and go lots of places, they can easily develop separation anxiety ."
+],
+"house": [
+"This strong-willed nature can also make house training more difficult with a Chihuahua than with other breeds."
+],
+"cuddle": [
+"They are too small for roughhousing with kids, and special care must be taken in cold weather, but Chihuahuas are adaptable'¿as long as they get lots of quality time in their preferred lap.",
+"He could happily spend hours on your lap or snuggled under the blankets, where it's warm and cozy."
+],
+"groom_cost": [
+"To protect their trachea, pet parents should walk their Chihuahua on a harness instead of clipping a leash to their collar.",
+"Long-haired Chihuahuas may require professional grooming to remove hair around their eyes, which can cause irritation."
+],
+"barking": [
+"Their small size makes them easy to take with you on trips and errands, though they can be feisty and bark at other people and dogs.",
+"When they feel nervous, they will bark —and sometimes forget how truly tiny they are."
+]
+}
+},
+"shih-tzu": {
+"key": "shih-tzu",
+"label": "Shih Tzu",
+"kind": "breed",
+"match": "shih[- ]?tzu",
+"sources": [
+{
+"name": "American Kennel Club",
+"url": "https://www.akc.org/dog-breeds/shih-tzu/"
+},
+{
+"name": "PetMD (reviewed by Teresa Manucy, DVM)",
+"url": "https://www.petmd.com/dog/breeds/shih-tzu"
+}
+],
+"lifespan": "10-18 years",
+"group": "Toy Group",
+"ratings": {
+"affectionate_with_family": {
+"score": 5,
+"label": "Affectionate With Family",
+"low": "Independent",
+"high": "Lovey-Dovey"
+},
+"barking_level": {
+"score": 3,
+"label": "Barking Level",
+"low": "Only To Alert",
+"high": "Very Vocal"
+},
+"energy_level": {
+"score": 3,
+"label": "Energy Level",
+"low": "Couch Potato",
+"high": "High Energy"
+},
+"shedding_level": {
+"score": 1,
+"label": "Shedding Level",
+"low": "No Shedding",
+"high": "Hair Everywhere"
+},
+"coat_grooming_frequency": {
+"score": 4,
+"label": "Coat Grooming Frequency",
+"low": "Monthly",
+"high": "Daily"
+},
+"good_with_other_dogs": {
+"score": 5,
+"label": "Good With Other Dogs",
+"low": "Not Recommended",
+"high": "Good With Other Dogs"
+},
+"trainability_level": {
+"score": 4,
+"label": "Trainability Level",
+"low": "Self-Willed",
+"high": "Eager to Please"
+},
+"good_with_young_children": {
+"score": 5,
+"label": "Good With Young Children",
+"low": "Not Recommended",
+"high": "Good With Children"
+},
+"openness_to_strangers": {
+"score": 3,
+"label": "Openness To Strangers",
+"low": "Reserved",
+"high": "Everyone Is My Best Friend"
+},
+"adaptability_level": {
+"score": 5,
+"label": "Adaptability Level",
+"low": "Lives For Routine",
+"high": "Highly Adaptable"
+},
+"playfulness_level": {
+"score": 3,
+"label": "Playfulness Level",
+"low": "Only When You Want To Play",
+"high": "Non-Stop"
+}
+},
+"coat": "Double",
+"blurb": "That face! Those big dark eyes looking up at you with that sweet expression! It's no surprise that Shih Tzu owners have been so delighted with this little 'Lion Dog' for a thousand years. Where Shih Tzu go, giggles and mischief follow.",
+"health": [
+"Because of their heavy coats and short faces, Shih Tzu do not tolerate heat well and are not good swimmers.",
+"Most Shih Tzu are generally healthy, and responsible breeders screen their stock for health conditions such as such as hip dysplasia, patellar luxation (a slipped kneecap), eye anomalies including cataracts, progressive retinal atrophy, retinal detachment, and corneal dryness and inflammation from excessive exposure to the air because of improperly closing eyelids."
+],
+"size_sentence": "The Shih Tzu size is small. The dogs weigh between 9–16 pounds and stand about 10 inches tall.",
+"health_issues": [
+"Brachycephalic Syndrome",
+"Obesity",
+"Luxating Patella",
+"Periodontal Disease",
+"Hip Dysplasia",
+"Eye Problems"
+],
+"quotes": {
+"alone": [
+"They are generally happy and sociable with people and other animals of all ages, preferring to not spend their time alone."
+],
+"travel": [
+"It’s important to know that Shih Tzu are brachycephalic, meaning they have a short, squished muzzle.",
+"This can put them at a higher risk for overheating or heatstroke , so they need to stay out of the hot summer weather ."
+],
+"cuddle": [
+"Some dogs live to dig holes and chase cats, but a Shih Tzu's idea of fun is sitting in your lap acting adorable as you try to watch TV.",
+"Do Shih Tzu Like to Cuddle?"
+],
+"groom_cost": [
+"If you don't want to have to spend time on your dog's coat, the Shih Tzu can look adorable when clipped into a \"puppy trim\" by a professional groomer.",
+"Because of their anatomy, it’s best to use a harness instead of clipping their leash to their collar."
+],
+"dig_prey": [
+"Some dogs live to dig holes and chase cats, but a Shih Tzu's idea of fun is sitting in your lap acting adorable as you try to watch TV.",
+"Otherwise, they might display bad behaviors such as barking excessively or digging in your back yard ."
+],
+"barking": [
+"Imperial rulers bred Shih Tzu dogs to alert their homes to visitors with a sharp bark.",
+"Otherwise, they might display bad behaviors such as barking excessively or digging in your back yard ."
+]
+}
+},
+"poodle-toy": {
+"key": "poodle-toy",
+"label": "Toy Poodle",
+"kind": "breed",
+"match": "poodle.*\\b(toy|tea ?cup)|\\btoy poodle",
+"sources": [
+{
+"name": "American Kennel Club",
+"url": "https://www.akc.org/dog-breeds/poodle-toy/"
+},
+{
+"name": "PetMD (reviewed by Barri J. Morrison, DVM)",
+"url": "https://www.petmd.com/dog/breeds/toy-poodle"
+}
+],
+"lifespan": "10-18 years",
+"group": "Toy Group",
+"ratings": {
+"affectionate_with_family": {
+"score": 5,
+"label": "Affectionate With Family",
+"low": "Independent",
+"high": "Lovey-Dovey"
+},
+"barking_level": {
+"score": 4,
+"label": "Barking Level",
+"low": "Only To Alert",
+"high": "Very Vocal"
+},
+"energy_level": {
+"score": 4,
+"label": "Energy Level",
+"low": "Couch Potato",
+"high": "High Energy"
+},
+"shedding_level": {
+"score": 1,
+"label": "Shedding Level",
+"low": "No Shedding",
+"high": "Hair Everywhere"
+},
+"coat_grooming_frequency": {
+"score": 4,
+"label": "Coat Grooming Frequency",
+"low": "Monthly",
+"high": "Daily"
+},
+"good_with_other_dogs": {
+"score": 3,
+"label": "Good With Other Dogs",
+"low": "Not Recommended",
+"high": "Good With Other Dogs"
+},
+"trainability_level": {
+"score": 5,
+"label": "Trainability Level",
+"low": "Self-Willed",
+"high": "Eager to Please"
+},
+"good_with_young_children": {
+"score": 5,
+"label": "Good With Young Children",
+"low": "Not Recommended",
+"high": "Good With Children"
+},
+"openness_to_strangers": {
+"score": 5,
+"label": "Openness To Strangers",
+"low": "Reserved",
+"high": "Everyone Is My Best Friend"
+},
+"adaptability_level": {
+"score": 4,
+"label": "Adaptability Level",
+"low": "Lives For Routine",
+"high": "Highly Adaptable"
+},
+"playfulness_level": {
+"score": 5,
+"label": "Playfulness Level",
+"low": "Only When You Want To Play",
+"high": "Non-Stop"
+}
+},
+"coat": "Curly",
+"blurb": "Despite his diminutive size, the Toy Poodle stands proudly among dogdom's true aristocrats. Beneath the curly, low-allergen coat is an elegant athlete and companion for all reasons and seasons.",
+"health": [
+"Most Toy Poodles live long, happy, healthy lives thanks to the efforts of dedicated, responsible breeders who routinely test all breeding stock.",
+"As with all breeds, however, some health issues can occur, including hip dysplasia and several eye disorders.",
+"Idiopathic epilepsy, sebaceous adenitis, von Willebrand's disease, and immune-mediated disorders are also seen in the breed on occasion."
+],
+"size_sentence": "A Toy Poodle, full-grown, is typically no more than 10 inches tall and weighs between 4–6 pounds.",
+"health_issues": [
+"Progressive Retinal Atrophy",
+"Patellar Luxation",
+"Legg-Calve-Perthes",
+"Ear Infections",
+"Dental Disease",
+"Tracheal Collapse"
+],
+"quotes": {
+"alone": [
+"Toy Poodle Behavior Toy Poodles bond closely to their families and may develop separation anxiety if left alone for extended periods."
+],
+"groom_cost": [
+"Unless you plan to keep your Poodle clipped in a short trim, you will need to learn how to brush how to brush him daily to keep his coat from matting.",
+"Some owners learn to do this clipping and trimming themselves, while others choose to take their dog to a professional dog groomer every four to six weeks for a bath, grooming, and nail trim."
+],
+"barking": [
+"Bored dogs are more likely to bark , jump , and be destructive.",
+"Yes, Toy Poodles have a reputation for barking a lot."
+]
+}
+},
+"poodle-miniature": {
+"key": "poodle-miniature",
+"label": "Miniature Poodle",
+"kind": "breed",
+"match": "poodle|miniature poodle",
+"sources": [
+{
+"name": "American Kennel Club",
+"url": "https://www.akc.org/dog-breeds/poodle-miniature/"
+},
+{
+"name": "PetMD (reviewed by Barri J. Morrison, DVM)",
+"url": "https://www.petmd.com/dog/breeds/miniature-poodle"
+}
+],
+"lifespan": "10-18 years",
+"group": "Non-Sporting Group",
+"ratings": {
+"affectionate_with_family": {
+"score": 5,
+"label": "Affectionate With Family",
+"low": "Independent",
+"high": "Lovey-Dovey"
+},
+"barking_level": {
+"score": 4,
+"label": "Barking Level",
+"low": "Only To Alert",
+"high": "Very Vocal"
+},
+"energy_level": {
+"score": 4,
+"label": "Energy Level",
+"low": "Couch Potato",
+"high": "High Energy"
+},
+"shedding_level": {
+"score": 1,
+"label": "Shedding Level",
+"low": "No Shedding",
+"high": "Hair Everywhere"
+},
+"coat_grooming_frequency": {
+"score": 4,
+"label": "Coat Grooming Frequency",
+"low": "Monthly",
+"high": "Daily"
+},
+"good_with_other_dogs": {
+"score": 3,
+"label": "Good With Other Dogs",
+"low": "Not Recommended",
+"high": "Good With Other Dogs"
+},
+"trainability_level": {
+"score": 5,
+"label": "Trainability Level",
+"low": "Self-Willed",
+"high": "Eager to Please"
+},
+"good_with_young_children": {
+"score": 5,
+"label": "Good With Young Children",
+"low": "Not Recommended",
+"high": "Good With Children"
+},
+"openness_to_strangers": {
+"score": 5,
+"label": "Openness To Strangers",
+"low": "Reserved",
+"high": "Everyone Is My Best Friend"
+},
+"adaptability_level": {
+"score": 4,
+"label": "Adaptability Level",
+"low": "Lives For Routine",
+"high": "Highly Adaptable"
+},
+"playfulness_level": {
+"score": 5,
+"label": "Playfulness Level",
+"low": "Only When You Want To Play",
+"high": "Non-Stop"
+}
+},
+"coat": "Curly",
+"blurb": "Whether Standard, Miniature, or Toy, and either black, white, or apricot, the Poodle stands proudly among dogdom's true aristocrats. Beneath the curly, hypoallergenic coat is an elegant athlete and companion for all reasons and seasons.",
+"health": [
+"Most Poodles live long, happy, healthy lives thanks to the efforts of dedicated, responsible breeders who routinely test all breeding stock for health issues such as hip dysplasia, eye disorders, epilepsy, sebaceous adenitis, von Willebrand's disease, and immune-mediated disorders.",
+"Two orthopedic problems, Legg-Calve-Perthes and luxating patellas, are more likely to occur in Toy and Miniature Poodles than in Standards.",
+"The Standard variety is more at risk for gastric dilatation with volvulus (bloat) and sebaceous adenitis."
+],
+"size_sentence": "The Miniature Poodle size when full-grown is typically 10–15 pounds and 10–15 inches tall.",
+"health_issues": [
+"Mitral Valve Disease (MVD)",
+"Addison’s Disease",
+"Dyschondroplasia",
+"Legg-Calvé-Perthes",
+"Hypothyroidism",
+"Patellar Luxation"
+],
+"quotes": {
+"groom_cost": [
+"Unless you plan to keep your Poodle clipped in a short trim, you will need to learn how to brush him daily to keep his coat from matting.",
+"Some owners learn to do this clipping and trimming themselves, while others choose to take their dog to a professional dog groomer every four to six weeks for a bath, grooming, and nail trim."
+]
+}
+},
+"dachshund": {
+"key": "dachshund",
+"label": "Dachshund",
+"kind": "breed",
+"match": "dachshund|doxie",
+"sources": [
+{
+"name": "American Kennel Club",
+"url": "https://www.akc.org/dog-breeds/dachshund/"
+},
+{
+"name": "PetMD (reviewed by Jennifer Coates, DVM)",
+"url": "https://www.petmd.com/dog/breeds/dachshund"
+}
+],
+"lifespan": "12-16 years",
+"group": "Hound Group",
+"ratings": {
+"affectionate_with_family": {
+"score": 5,
+"label": "Affectionate With Family",
+"low": "Independent",
+"high": "Lovey-Dovey"
+},
+"barking_level": {
+"score": 5,
+"label": "Barking Level",
+"low": "Only To Alert",
+"high": "Very Vocal"
+},
+"energy_level": {
+"score": 3,
+"label": "Energy Level",
+"low": "Couch Potato",
+"high": "High Energy"
+},
+"shedding_level": {
+"score": 2,
+"label": "Shedding Level",
+"low": "No Shedding",
+"high": "Hair Everywhere"
+},
+"coat_grooming_frequency": {
+"score": 2,
+"label": "Coat Grooming Frequency",
+"low": "Monthly",
+"high": "Daily"
+},
+"good_with_other_dogs": {
+"score": 4,
+"label": "Good With Other Dogs",
+"low": "Not Recommended",
+"high": "Good With Other Dogs"
+},
+"trainability_level": {
+"score": 4,
+"label": "Trainability Level",
+"low": "Self-Willed",
+"high": "Eager to Please"
+},
+"good_with_young_children": {
+"score": 3,
+"label": "Good With Young Children",
+"low": "Not Recommended",
+"high": "Good With Children"
+},
+"openness_to_strangers": {
+"score": 4,
+"label": "Openness To Strangers",
+"low": "Reserved",
+"high": "Everyone Is My Best Friend"
+},
+"adaptability_level": {
+"score": 4,
+"label": "Adaptability Level",
+"low": "Lives For Routine",
+"high": "Highly Adaptable"
+},
+"playfulness_level": {
+"score": 4,
+"label": "Playfulness Level",
+"low": "Only When You Want To Play",
+"high": "Non-Stop"
+}
+},
+"coat": "Smooth",
+"blurb": "The famously long, low silhouette, ever-alert expression, and bold, vivacious personality of the Dachshund have made him a superstar of the canine kingdom. Dachshunds come in two sizes and in three coat types of various colors and patterns.",
+"health": [
+"Generally a healthy breed, the Dachshund can be expected to live 12 to 16 years with proper care, so long as he's kept on a good diet and has enough exercise to maintain good muscle tone.",
+"To prevent disc damage to the Dachshund's long back, be vigilant about keeping him from becoming overweight, and always monitor his activities to avoid back injury.",
+"Like most dogs with drop ears, Dachshunds can get ear infections if their ears aren't kept clean."
+],
+"life_sentence": "The typical Dachshund life expectancy is 12–16 years.",
+"health_issues": [
+"Intervertebral Disc Disease",
+"Obesity",
+"Luxating Patella",
+"Deafness",
+"Dental Disease",
+"Epilepsy"
+],
+"quotes": {
+"groom_cost": [
+"All Dachshunds should have their nails trimmed every month."
+],
+"dig_prey": [
+"Dachshunds have an excellent sense of smell as well as a strong prey drive.",
+"Thanks to their history as hunting dogs, Dachshunds have an excellent sense of smell and a strong prey drive ."
+],
+"barking": [
+"Smart and vigilant, with a big-dog bark, they make fine watchdogs.",
+"Dachshund Behavior Dachshunds are good dogs for apartments and small houses, but they do tend to bark a lot ."
+]
+}
+},
+"beagle": {
+"key": "beagle",
+"label": "Beagle",
+"kind": "breed",
+"match": "beagle",
+"sources": [
+{
+"name": "American Kennel Club",
+"url": "https://www.akc.org/dog-breeds/beagle/"
+},
+{
+"name": "PetMD (reviewed by Jennifer Coates, DVM)",
+"url": "https://www.petmd.com/dog/breeds/beagle"
+}
+],
+"lifespan": "10-15 years",
+"group": "Hound Group",
+"ratings": {
+"affectionate_with_family": {
+"score": 3,
+"label": "Affectionate With Family",
+"low": "Independent",
+"high": "Lovey-Dovey"
+},
+"barking_level": {
+"score": 4,
+"label": "Barking Level",
+"low": "Only To Alert",
+"high": "Very Vocal"
+},
+"energy_level": {
+"score": 4,
+"label": "Energy Level",
+"low": "Couch Potato",
+"high": "High Energy"
+},
+"shedding_level": {
+"score": 3,
+"label": "Shedding Level",
+"low": "No Shedding",
+"high": "Hair Everywhere"
+},
+"coat_grooming_frequency": {
+"score": 2,
+"label": "Coat Grooming Frequency",
+"low": "Monthly",
+"high": "Daily"
+},
+"good_with_other_dogs": {
+"score": 5,
+"label": "Good With Other Dogs",
+"low": "Not Recommended",
+"high": "Good With Other Dogs"
+},
+"trainability_level": {
+"score": 3,
+"label": "Trainability Level",
+"low": "Self-Willed",
+"high": "Eager to Please"
+},
+"good_with_young_children": {
+"score": 5,
+"label": "Good With Young Children",
+"low": "Not Recommended",
+"high": "Good With Children"
+},
+"openness_to_strangers": {
+"score": 3,
+"label": "Openness To Strangers",
+"low": "Reserved",
+"high": "Everyone Is My Best Friend"
+},
+"adaptability_level": {
+"score": 4,
+"label": "Adaptability Level",
+"low": "Lives For Routine",
+"high": "Highly Adaptable"
+},
+"playfulness_level": {
+"score": 4,
+"label": "Playfulness Level",
+"low": "Only When You Want To Play",
+"high": "Non-Stop"
+}
+},
+"coat": "Smooth",
+"blurb": "Not only is the Beagle an excellent hunting dog and loyal companion, it is also happy-go-lucky, funny, and'¿thanks to its pleading expression'¿cute. They were bred to hunt in packs, so they enjoy company and are generally easygoing.",
+"health": [
+"Responsible breeders will screen their breeding stock for health conditions such as hip dysplasia, hypothyroidism, epilepsy, luxating patella (a dislocated kneecap), and eye disorders.",
+"As with all breeds, a Beagle's ears should be checked weekly, and the teeth should be brushed regularly."
+],
+"life_sentence": "The average Beagle life expectancy is 10–15 years.",
+"quotes": {
+"alone": [
+"A Beagle who is left alone inside or outside for long periods of time will tend to become destructive."
+],
+"house": [
+"Potty training can be especially difficult with Beagles.",
+"Repetition, consistency, and positive reinforcement work best to help potty train Beagle puppies."
+],
+"cuddle": [
+"Beagles are easy-going and friendly comedians, but they're also quick to follow their noses, which can lead to mischief."
+],
+"dig_prey": [
+"Beagles are escape artists, so an exercise area must have a fence at least five feet tall that extends underground to prevent tunneling."
+],
+"barking": [
+"As hound dogs , Beagles are also known for their loud barking , baying, and howling.",
+"They will often bark when confronted with new people and strange noises."
+]
+}
+},
+"yorkshire-terrier": {
+"key": "yorkshire-terrier",
+"label": "Yorkshire Terrier (Yorkie)",
+"kind": "breed",
+"match": "yorkshire|yorkie",
+"sources": [
+{
+"name": "American Kennel Club",
+"url": "https://www.akc.org/dog-breeds/yorkshire-terrier/"
+},
+{
+"name": "PetMD (reviewed by Jennifer Coates, DVM)",
+"url": "https://www.petmd.com/dog/breeds/yorkshire-terrier"
+}
+],
+"lifespan": "11-15 years",
+"group": "Toy Group",
+"ratings": {
+"affectionate_with_family": {
+"score": 5,
+"label": "Affectionate With Family",
+"low": "Independent",
+"high": "Lovey-Dovey"
+},
+"barking_level": {
+"score": 4,
+"label": "Barking Level",
+"low": "Only To Alert",
+"high": "Very Vocal"
+},
+"energy_level": {
+"score": 4,
+"label": "Energy Level",
+"low": "Couch Potato",
+"high": "High Energy"
+},
+"shedding_level": {
+"score": 1,
+"label": "Shedding Level",
+"low": "No Shedding",
+"high": "Hair Everywhere"
+},
+"coat_grooming_frequency": {
+"score": 5,
+"label": "Coat Grooming Frequency",
+"low": "Monthly",
+"high": "Daily"
+},
+"good_with_other_dogs": {
+"score": 3,
+"label": "Good With Other Dogs",
+"low": "Not Recommended",
+"high": "Good With Other Dogs"
+},
+"trainability_level": {
+"score": 4,
+"label": "Trainability Level",
+"low": "Self-Willed",
+"high": "Eager to Please"
+},
+"good_with_young_children": {
+"score": 5,
+"label": "Good With Young Children",
+"low": "Not Recommended",
+"high": "Good With Children"
+},
+"openness_to_strangers": {
+"score": 5,
+"label": "Openness To Strangers",
+"low": "Reserved",
+"high": "Everyone Is My Best Friend"
+},
+"adaptability_level": {
+"score": 5,
+"label": "Adaptability Level",
+"low": "Lives For Routine",
+"high": "Highly Adaptable"
+},
+"playfulness_level": {
+"score": 4,
+"label": "Playfulness Level",
+"low": "Only When You Want To Play",
+"high": "Non-Stop"
+}
+},
+"coat": "Silky",
+"blurb": "Beneath the dainty, glossy, floor-length coat of a Yorkshire Terrier beats the heart of a feisty, old-time terrier. Yorkies earned their living as ratters in mines and mills long before they became the beribboned lapdogs of Victorian ladies.",
+"health": [
+"Yorkshire Terriers are generally healthy dogs, and responsible breeders screen their stock for health conditions such as eye anomalies and luxating patella, a dislocated kneecap once called a 'trick knee' in humans.",
+"To help avoid the latter, care should be taken to limit the Yorkie's jumping height, especially as a puppy."
+],
+"life_sentence": "The Yorkie lifespan is 11–15 years, on average.",
+"size_sentence": "Full-grown Yorkies usually reach a height of 7–8 inches and weigh up to 7 pounds.",
+"health_issues": [
+"Hypoglycemia",
+"Dental Disease",
+"Patellar Luxation",
+"Tracheal Collapse",
+"Liver Shunt (Portosystemic Shunt)"
+],
+"quotes": {
+"cuddle": [
+"Before the breed’s current role as a popular lapdog, Yorkies were thought to chase rodents in textile mills for Scottish weavers who migrated to England in the mid-1800s, according to the Yorkshire Terrier Club of America ."
+],
+"groom_cost": [
+"Perhaps the most notable physical characteristic is the Yorkie’s long, straight blue and tan hair that’s often trimmed short into a fashionable haircut.",
+"Yorkie Grooming Guide This breed has a long, silky coat that’s sometimes trimmed into a short Yorkie haircut."
+],
+"barking": [
+"Despite the Yorkie’s small stature, their oversized personality means they think of themselves as much larger than they are, and they can be excessive barkers .",
+"Considerations for Pet Parents Yorkies can make wonderful companions, even if they tend to be a little bossy and barky."
+]
+}
+},
+"maltese": {
+"key": "maltese",
+"label": "Maltese",
+"kind": "breed",
+"match": "maltese",
+"sources": [
+{
+"name": "American Kennel Club",
+"url": "https://www.akc.org/dog-breeds/maltese/"
+},
+{
+"name": "PetMD (reviewed by Teresa Manucy, DVM)",
+"url": "https://www.petmd.com/dog/breeds/maltese"
+}
+],
+"lifespan": "12-15 years",
+"group": "Toy Group",
+"ratings": {
+"affectionate_with_family": {
+"score": 5,
+"label": "Affectionate With Family",
+"low": "Independent",
+"high": "Lovey-Dovey"
+},
+"barking_level": {
+"score": 3,
+"label": "Barking Level",
+"low": "Only To Alert",
+"high": "Very Vocal"
+},
+"energy_level": {
+"score": 3,
+"label": "Energy Level",
+"low": "Couch Potato",
+"high": "High Energy"
+},
+"shedding_level": {
+"score": 1,
+"label": "Shedding Level",
+"low": "No Shedding",
+"high": "Hair Everywhere"
+},
+"coat_grooming_frequency": {
+"score": 4,
+"label": "Coat Grooming Frequency",
+"low": "Monthly",
+"high": "Daily"
+},
+"good_with_other_dogs": {
+"score": 3,
+"label": "Good With Other Dogs",
+"low": "Not Recommended",
+"high": "Good With Other Dogs"
+},
+"trainability_level": {
+"score": 3,
+"label": "Trainability Level",
+"low": "Self-Willed",
+"high": "Eager to Please"
+},
+"good_with_young_children": {
+"score": 3,
+"label": "Good With Young Children",
+"low": "Not Recommended",
+"high": "Good With Children"
+},
+"openness_to_strangers": {
+"score": 3,
+"label": "Openness To Strangers",
+"low": "Reserved",
+"high": "Everyone Is My Best Friend"
+},
+"adaptability_level": {
+"score": 4,
+"label": "Adaptability Level",
+"low": "Lives For Routine",
+"high": "Highly Adaptable"
+},
+"playfulness_level": {
+"score": 3,
+"label": "Playfulness Level",
+"low": "Only When You Want To Play",
+"high": "Non-Stop"
+}
+},
+"coat": "Silky",
+"blurb": "The tiny Maltese, 'Ye Ancient Dogge of Malta,' has been sitting in the lap of luxury since the Bible was a work in progress. Famous for their show-stopping, floor-length coat, Maltese are playful, charming, and adaptable toy companions.",
+"health": [
+"The Maltese is a healthy breed with few health issues, and will usually live well into the double digits.",
+"Responsible breeders screen their stock for health conditions such as luxating patella and heart anomalies such as PDA (patent ductus arteriosus).",
+"It is recommended that Maltese puppies be bile-acid tested to rule out congenital liver issues such as liver shunt and microvascular dysplasia (MVD)."
+],
+"life_sentence": "The typical Maltese lifespan is 12–15 years.",
+"size_sentence": "Maltese dogs weigh under 7 pounds and stand 7–9 inches tall.",
+"health_issues": [
+"Luxating Patella",
+"Patent Ductus Arteriosus (PDA)",
+"Liver Shunts",
+"Dental Disease"
+],
+"quotes": {
+"alone": [
+"This breed can develop separation anxiety when left alone for too long."
+],
+"cuddle": [
+"He's the perfect combination of lapdog and feisty, intelligent companion."
+],
+"groom_cost": [
+"If you want a lighter grooming regimen, there are many shorter Maltese haircuts you can choose from.",
+"If you keep your dog’s coat trimmed short, you need to have the budget for consistent groomer appointments."
+],
+"dig_prey": [
+"The Maltese is a healthy breed with few health issues, and will usually live well into the double digits.",
+"They do well with children who know how to interact properly with small animals, but they may be best suited for a family with older kids who are always gentle."
+],
+"barking": [
+"A Maltese that’s allowed to grow bored or become lonely may turn to unwanted behaviors such as excessive barking ."
+]
+}
+},
+"jack-russell-terrier": {
+"key": "jack-russell-terrier",
+"label": "Jack Russell / Parson Russell Terrier",
+"kind": "breed",
+"match": "jack russell|parson|russell terrier",
+"sources": [
+{
+"name": "American Kennel Club",
+"url": "https://www.akc.org/dog-breeds/parson-russell-terrier/"
+},
+{
+"name": "PetMD (reviewed by Barri J. Morrison, DVM)",
+"url": "https://www.petmd.com/dog/breeds/russell-terrier"
+}
+],
+"lifespan": "13-15 years",
+"group": "Terrier Group",
+"ratings": {
+"affectionate_with_family": {
+"score": 5,
+"label": "Affectionate With Family",
+"low": "Independent",
+"high": "Lovey-Dovey"
+},
+"barking_level": {
+"score": 3,
+"label": "Barking Level",
+"low": "Only To Alert",
+"high": "Very Vocal"
+},
+"energy_level": {
+"score": 5,
+"label": "Energy Level",
+"low": "Couch Potato",
+"high": "High Energy"
+},
+"shedding_level": {
+"score": 2,
+"label": "Shedding Level",
+"low": "No Shedding",
+"high": "Hair Everywhere"
+},
+"coat_grooming_frequency": {
+"score": 2,
+"label": "Coat Grooming Frequency",
+"low": "Monthly",
+"high": "Daily"
+},
+"good_with_other_dogs": {
+"score": 5,
+"label": "Good With Other Dogs",
+"low": "Not Recommended",
+"high": "Good With Other Dogs"
+},
+"trainability_level": {
+"score": 4,
+"label": "Trainability Level",
+"low": "Self-Willed",
+"high": "Eager to Please"
+},
+"good_with_young_children": {
+"score": 3,
+"label": "Good With Young Children",
+"low": "Not Recommended",
+"high": "Good With Children"
+},
+"openness_to_strangers": {
+"score": 3,
+"label": "Openness To Strangers",
+"low": "Reserved",
+"high": "Everyone Is My Best Friend"
+},
+"adaptability_level": {
+"score": 4,
+"label": "Adaptability Level",
+"low": "Lives For Routine",
+"high": "Highly Adaptable"
+},
+"playfulness_level": {
+"score": 4,
+"label": "Playfulness Level",
+"low": "Only When You Want To Play",
+"high": "Non-Stop"
+}
+},
+"coat": "Double, Smooth",
+"blurb": "The Parson Russell Terrier is a bold and clever terrier, swift enough to run with horses and fearless enough to dig in and flush a fox from his lair. Independent problem solvers, PRTs can have their own ideas on how to go about things.",
+"health": [
+"By far the majority of Parsons are very healthy dogs, and responsible breeders screen their stock for health conditions such as patellar luxation (loose kneecaps), congenital deafness, late onset ataxia, spinocerebellar ataxia, and certain eye disorders.",
+"Puppy buyers should always as for certification of screenings performed on a litter's sire and dam."
+],
+"health_issues": [
+"Patellar Luxation",
+"Congenital Deafness",
+"Primary Lens Luxation",
+"Periodontal Disease"
+],
+"quotes": {
+"alone": [
+"He will not be satisfied to lie alone in the corner for long periods of time."
+],
+"groom_cost": [
+"Rough coats will require plucking or clipping to avoid matting of the longer hairs."
+],
+"dig_prey": [
+"They're fast enough to follow the hounds and fearless enough to dig into the ground and flush a fox from his lair.",
+"A monthly bath should be sufficient, unless the Parson follows his nature and ends up digging in the mud."
+],
+"barking": [
+"Their talented noses would lead the way, and their boisterous bark would both alert their human companions and send their prey running into the open.",
+"Russell Terrier Behavior Some of the Russell Terrier’s field talents— digging , barking , and chasing small animals—can be problematic in the home environment."
+]
+}
+},
+"pit-bull": {
+"key": "pit-bull",
+"label": "American Pit Bull Terrier",
+"kind": "breed",
+"match": "pit ?bull|american bully",
+"sources": [
+{
+"name": "PetMD (reviewed by Barri J. Morrison, DVM)",
+"url": "https://www.petmd.com/dog/breeds/american-pit-bull-terrier"
+}
+],
+"size_sentence": "American Pit Bull Terriers typically weigh 30–75 pounds, with males typically weighing more than females. The weight of an individual dog can vary greatly depending on genetics, diet, and overall health.",
+"health_issues": [
+"Allergies",
+"Hip Dysplasia",
+"Cataracts",
+"Obesity"
+],
+"quotes": {
+"alone": [
+"Because this breed is so focused on their favorite people, time spent alone can lead to separation anxiety .",
+"They aren’t a breed that does well when left by themselves all day."
+],
+"cuddle": [
+"Pit Bulls are often described as “Velcro dogs” due to their strong bond with their pet parents and desire to always be near them.",
+"Use a cotton ball or soft cloth moistened with a gentle, vet-approved cleaning solution to wipe the inside of the ear flap."
+],
+"groom_cost": [
+"They are generally considered low maintenance when it comes to grooming, as their short hair does not require frequent trimming or professional grooming."
+],
+"dig_prey": [
+"Probiotics : These help support digestive health and improve gut health, which is important for overall wellness in Pit Bulls."
+]
+}
+},
+"american-staffordshire-terrier": {
+"key": "american-staffordshire-terrier",
+"label": "American Staffordshire Terrier",
+"kind": "breed",
+"match": "staffordshire",
+"sources": [
+{
+"name": "American Kennel Club",
+"url": "https://www.akc.org/dog-breeds/american-staffordshire-terrier/"
+},
+{
+"name": "PetMD",
+"url": "https://www.petmd.com/dog/breeds/american-staffordshire-terrier"
+}
+],
+"lifespan": "12-16 years",
+"group": "Terrier Group",
+"ratings": {
+"affectionate_with_family": {
+"score": 5,
+"label": "Affectionate With Family",
+"low": "Independent",
+"high": "Lovey-Dovey"
+},
+"barking_level": {
+"score": 3,
+"label": "Barking Level",
+"low": "Only To Alert",
+"high": "Very Vocal"
+},
+"energy_level": {
+"score": 3,
+"label": "Energy Level",
+"low": "Couch Potato",
+"high": "High Energy"
+},
+"shedding_level": {
+"score": 2,
+"label": "Shedding Level",
+"low": "No Shedding",
+"high": "Hair Everywhere"
+},
+"coat_grooming_frequency": {
+"score": 1,
+"label": "Coat Grooming Frequency",
+"low": "Monthly",
+"high": "Daily"
+},
+"good_with_other_dogs": {
+"score": 3,
+"label": "Good With Other Dogs",
+"low": "Not Recommended",
+"high": "Good With Other Dogs"
+},
+"trainability_level": {
+"score": 3,
+"label": "Trainability Level",
+"low": "Self-Willed",
+"high": "Eager to Please"
+},
+"good_with_young_children": {
+"score": 3,
+"label": "Good With Young Children",
+"low": "Not Recommended",
+"high": "Good With Children"
+},
+"openness_to_strangers": {
+"score": 4,
+"label": "Openness To Strangers",
+"low": "Reserved",
+"high": "Everyone Is My Best Friend"
+},
+"adaptability_level": {
+"score": 3,
+"label": "Adaptability Level",
+"low": "Lives For Routine",
+"high": "Highly Adaptable"
+},
+"playfulness_level": {
+"score": 3,
+"label": "Playfulness Level",
+"low": "Only When You Want To Play",
+"high": "Non-Stop"
+}
+},
+"coat": "Smooth",
+"blurb": "The American Staffordshire Terrier, known to their fans as AmStaffs, are smart, confident, good-natured companions. Their courage is proverbial. A responsibly bred, well-socialized AmStaff is a loyal, trustworthy friend to the end.",
+"health": [
+"The Am Staff is a robust, healthy breed, and a responsible breeder will screen breeding stock for these health conditions such as canine hip dysplasia, cardiac disease, and skin and coat allergies.",
+"A genetic test has recently been developed for cerebellar ataxia, which causes a progressive decline in muscle coordination, first appearing between ages 3 and 5 years; now, by identifying dogs with the mutation, breeders can avoid producing it in their bloodlines.",
+"As with all breeds, the ears should be checked regularly, and the dog's teeth should be brushed often."
+],
+"life_sentence": "A relatively healthy breed, AmStaffs can live long lives with most reaching 12-14 years. Regular veterinary care can often extend their lifespan even longer—close to 16 years.",
+"size_sentence": "American Staffordshire Terriers typically stand between 17-19 inches tall and weigh between 40-70 pounds.",
+"health_issues": [
+"Hip Dysplasia",
+"Elbow Dysplasia",
+"Progressive Retinal Atrophy (PRA)",
+"Hypothyroidism",
+"Cerebellar Ataxia",
+"Food and Skin Allergies"
+],
+"quotes": {
+"alone": [
+"It must be noted that dog aggression can develop even in well-socialized Am Staffs; an AmStaff should never under any circumstances be left alone with other dogs.",
+"American Staffordshire Terrier Behavior AmStaffs can be prone to anxiety, and that can often lead to separation anxiety ."
+],
+"cuddle": [
+"However, the modern AmStaff is a loving, cuddly, and loyal family dog known for their athleticism and eagerness to please their favorite people."
+],
+"dig_prey": [
+"Even so, certain behaviors, such as chewing and digging, may be hard to resolve.",
+"But pet parents should be aware that these dogs have a naturally strong prey drive, so living with smaller dogs or cats can be more difficult."
+],
+"barking": [
+"AmStaffs can be vocal in response to strange noises, but they are still generally quiet enough to be apartment-friendly dogs."
+]
+}
+},
+"french-bulldog": {
+"key": "french-bulldog",
+"label": "French Bulldog",
+"kind": "breed",
+"match": "french bull|frenchie|^french$",
+"sources": [
+{
+"name": "American Kennel Club",
+"url": "https://www.akc.org/dog-breeds/french-bulldog/"
+},
+{
+"name": "PetMD (reviewed by Barri J. Morrison, DVM)",
+"url": "https://www.petmd.com/dog/breeds/french-bulldog"
+}
+],
+"lifespan": "10-12 years",
+"group": "Non-Sporting Group",
+"ratings": {
+"affectionate_with_family": {
+"score": 5,
+"label": "Affectionate With Family",
+"low": "Independent",
+"high": "Lovey-Dovey"
+},
+"barking_level": {
+"score": 1,
+"label": "Barking Level",
+"low": "Only To Alert",
+"high": "Very Vocal"
+},
+"energy_level": {
+"score": 3,
+"label": "Energy Level",
+"low": "Couch Potato",
+"high": "High Energy"
+},
+"shedding_level": {
+"score": 3,
+"label": "Shedding Level",
+"low": "No Shedding",
+"high": "Hair Everywhere"
+},
+"coat_grooming_frequency": {
+"score": 1,
+"label": "Coat Grooming Frequency",
+"low": "Monthly",
+"high": "Daily"
+},
+"good_with_other_dogs": {
+"score": 4,
+"label": "Good With Other Dogs",
+"low": "Not Recommended",
+"high": "Good With Other Dogs"
+},
+"trainability_level": {
+"score": 4,
+"label": "Trainability Level",
+"low": "Self-Willed",
+"high": "Eager to Please"
+},
+"good_with_young_children": {
+"score": 5,
+"label": "Good With Young Children",
+"low": "Not Recommended",
+"high": "Good With Children"
+},
+"openness_to_strangers": {
+"score": 5,
+"label": "Openness To Strangers",
+"low": "Reserved",
+"high": "Everyone Is My Best Friend"
+},
+"adaptability_level": {
+"score": 5,
+"label": "Adaptability Level",
+"low": "Lives For Routine",
+"high": "Highly Adaptable"
+},
+"playfulness_level": {
+"score": 5,
+"label": "Playfulness Level",
+"low": "Only When You Want To Play",
+"high": "Non-Stop"
+}
+},
+"coat": "Smooth",
+"blurb": "The one-of-a-kind French Bulldog, with his large bat ears and even disposition, is one of the world's most popular small-dog breeds, especially among city dwellers. The Frenchie is playful, alert, adaptable, and completely irresistible.",
+"health": [
+"Because of their front-heavy structure, Frenchies cannot swim and should never be left unattended near a tub, pool, or body of water.",
+"Like all flat-faced breeds, Frenchies are prone to breathing problems and do poorly in hot or humid weather.",
+"Flat-faced breeds are also more sensitive to anesthesia."
+],
+"health_issues": [
+"Brachycephalic Airway Syndrome",
+"Sensitive Skin",
+"Ear Infections",
+"Back Injuries",
+"Birthing Issues"
+],
+"quotes": {
+"travel": [
+"French Bulldogs prefer to be indoors during hot weather where it is cool, preferably air-conditioned place.",
+"Like all flat-faced breeds, Frenchies are prone to breathing problems and do poorly in hot or humid weather."
+],
+"cuddle": [
+"His favorite perch is your lap, although he's up for a brisk walk twice a day."
+],
+"barking": [
+"Dogs of few words, Frenchies don't bark much, but their alertness makes them excellent watchdogs."
+]
+}
+},
+"pomeranian": {
+"key": "pomeranian",
+"label": "Pomeranian",
+"kind": "breed",
+"match": "pomeranian",
+"sources": [
+{
+"name": "American Kennel Club",
+"url": "https://www.akc.org/dog-breeds/pomeranian/"
+},
+{
+"name": "PetMD (reviewed by Jennifer Coates, DVM)",
+"url": "https://www.petmd.com/dog/breeds/pomeranian"
+}
+],
+"lifespan": "12-16 years",
+"group": "Toy Group",
+"ratings": {
+"affectionate_with_family": {
+"score": 5,
+"label": "Affectionate With Family",
+"low": "Independent",
+"high": "Lovey-Dovey"
+},
+"barking_level": {
+"score": 4,
+"label": "Barking Level",
+"low": "Only To Alert",
+"high": "Very Vocal"
+},
+"energy_level": {
+"score": 3,
+"label": "Energy Level",
+"low": "Couch Potato",
+"high": "High Energy"
+},
+"shedding_level": {
+"score": 2,
+"label": "Shedding Level",
+"low": "No Shedding",
+"high": "Hair Everywhere"
+},
+"coat_grooming_frequency": {
+"score": 3,
+"label": "Coat Grooming Frequency",
+"low": "Monthly",
+"high": "Daily"
+},
+"good_with_other_dogs": {
+"score": 3,
+"label": "Good With Other Dogs",
+"low": "Not Recommended",
+"high": "Good With Other Dogs"
+},
+"trainability_level": {
+"score": 3,
+"label": "Trainability Level",
+"low": "Self-Willed",
+"high": "Eager to Please"
+},
+"good_with_young_children": {
+"score": 3,
+"label": "Good With Young Children",
+"low": "Not Recommended",
+"high": "Good With Children"
+},
+"openness_to_strangers": {
+"score": 3,
+"label": "Openness To Strangers",
+"low": "Reserved",
+"high": "Everyone Is My Best Friend"
+},
+"adaptability_level": {
+"score": 4,
+"label": "Adaptability Level",
+"low": "Lives For Routine",
+"high": "Highly Adaptable"
+},
+"playfulness_level": {
+"score": 3,
+"label": "Playfulness Level",
+"low": "Only When You Want To Play",
+"high": "Non-Stop"
+}
+},
+"coat": "Double",
+"blurb": "The tiny Pomeranian, long a favorite of royals and commoners alike, has been called the ideal companion. The glorious coat, smiling, foxy face, and vivacious personality have helped make the Pom one of the world's most popular toy breeds.",
+"health": [
+"Pomeranians are generally healthy little dogs, and responsible breeders screen their stock for health conditions such as luxating patellas (kneecaps that slip out of place), hypothyroidism, collapsing tracheas, congestive heart failure, seizures, and alopecia X (black skin disease).",
+"The Orthopedic Foundation for Animals (OFA) is a registry that keeps health-screening information in a public database.",
+"Be sure to request to see copies of OFA results of the litter's parents from the breeder when considering a puppy."
+],
+"health_issues": [
+"Alopecia-X",
+"Hypoglycemia",
+"Eye Problems",
+"Collapsing Trachea",
+"Dental Disease",
+"Hip Dysplasia"
+],
+"quotes": {
+"alone": [
+"Without proper socialization and training, behaviors such as excessive barking , reactive behavior , separation anxiety , and hyperactivity can emerge."
+],
+"house": [
+"Housebreaking can be a challenge, so consistency and patience are key."
+],
+"cuddle": [
+"As much as Pomeranians enjoy being lapdogs and family companions, they do benefit from some exercise and enjoy the chance to run, play, and go for walks."
+],
+"groom_cost": [
+"It is highly recommended that you find a groomer to do a full groom'¿including bath, brushing, ears, nails, and anal glands'¿every four to six weeks, if you are not comfortable with doing this at home.",
+"To make brushing easier, you can give your Pomeranian haircuts to keep their fur short."
+],
+"dig_prey": [
+"Small breeds like Pomeranians can be mistaken for rabbits or squirrels by large, predatory birds such as hawks and owls, so it is vital to keep a Pom under cover or stay with them at all times."
+],
+"barking": [
+"Without proper socialization and training, behaviors such as excessive barking , reactive behavior , separation anxiety , and hyperactivity can emerge.",
+"They’re also known for being quite vocal, so you can expect some barking."
+]
+}
+},
+"rat-terrier": {
+"key": "rat-terrier",
+"label": "Rat Terrier",
+"kind": "breed",
+"match": "rat terrier",
+"sources": [
+{
+"name": "American Kennel Club",
+"url": "https://www.akc.org/dog-breeds/rat-terrier/"
+},
+{
+"name": "PetMD (reviewed by Barri J. Morrison, DVM)",
+"url": "https://www.petmd.com/dog/breeds/rat-terrier"
+}
+],
+"lifespan": "12-18 years",
+"group": "Terrier Group",
+"ratings": {
+"affectionate_with_family": {
+"score": 5,
+"label": "Affectionate With Family",
+"low": "Independent",
+"high": "Lovey-Dovey"
+},
+"barking_level": {
+"score": 3,
+"label": "Barking Level",
+"low": "Only To Alert",
+"high": "Very Vocal"
+},
+"energy_level": {
+"score": 4,
+"label": "Energy Level",
+"low": "Couch Potato",
+"high": "High Energy"
+},
+"shedding_level": {
+"score": 3,
+"label": "Shedding Level",
+"low": "No Shedding",
+"high": "Hair Everywhere"
+},
+"coat_grooming_frequency": {
+"score": 2,
+"label": "Coat Grooming Frequency",
+"low": "Monthly",
+"high": "Daily"
+},
+"good_with_other_dogs": {
+"score": 3,
+"label": "Good With Other Dogs",
+"low": "Not Recommended",
+"high": "Good With Other Dogs"
+},
+"trainability_level": {
+"score": 5,
+"label": "Trainability Level",
+"low": "Self-Willed",
+"high": "Eager to Please"
+},
+"good_with_young_children": {
+"score": 5,
+"label": "Good With Young Children",
+"low": "Not Recommended",
+"high": "Good With Children"
+},
+"openness_to_strangers": {
+"score": 5,
+"label": "Openness To Strangers",
+"low": "Reserved",
+"high": "Everyone Is My Best Friend"
+},
+"adaptability_level": {
+"score": 4,
+"label": "Adaptability Level",
+"low": "Lives For Routine",
+"high": "Highly Adaptable"
+},
+"playfulness_level": {
+"score": 5,
+"label": "Playfulness Level",
+"low": "Only When You Want To Play",
+"high": "Non-Stop"
+}
+},
+"coat": "Smooth",
+"blurb": "An American original, with a breed name said to be coined by Teddy Roosevelt, the Rat Terrier is a compact, tough, smooth-coated exterminator dog. RTs come in two size varieties and are happy-go-lucky, playful, and portable companions.",
+"health": [
+"Rat Terriers are generally very healthy dogs, and responsible breeders screen their stock for health conditions such as hip dysplasia, patellar luxation (loose kneecaps), Legg-Calve-Perthes disease, and cardiac and eye disorders.",
+"A conscientious breeder does genetic testing of all breeding stock with the aim of reducing the incidence of and ultimately eliminating health problems."
+],
+"life_sentence": "The lifespan of a Rat Terrier is impressively long at 12–18 years. Celebrating their 15th birthday is quite common for this hardy little breed.",
+"size_sentence": "This is a relatively small dog that reaches only 10–25 pounds, both in the standard and the miniature size. They tend to have a big personality in that small package, though!",
+"health_issues": [
+"Hip Dysplasia",
+"Patellar Luxation",
+"Legg-Calvé-Perthes Disease",
+"Cardiac Disease"
+],
+"quotes": {
+"alone": [
+"They also have a strong desire to be with their people; this is not a breed that enjoys being left alone for long periods.",
+"Paired with their insatiable curiosity and athletic nature, this can make them talented escape artists, so this is not a dog you should leave alone in your backyard."
+],
+"house": [
+"Introducing them to crate training early on is wise, because it will keep them (and anything they can get their teeth on) safe if you need to leave them alone for a bit."
+],
+"cuddle": [
+"Fun Activities for Rat Terriers Agility Obedience training Flyball Scent work/tracking Swimming Jogging Hiking Playing with toys Cuddling on the couch Being with their people Rat Terrier Grooming Guide With their short, dense coat, Rat Terriers are low maintenance in the grooming department."
+],
+"dig_prey": [
+"The Rat Terrier has a strong prey drive, and they should never be allowed off lead, as most will not be able to resist the urge to chase when faced with a strange cat or squirrel.",
+"As much as they love their family, this breed was bred to hunt vermin—and their natural prey drive reflects that, so early (and consistent!) socialization and training is a must."
+],
+"barking": [
+"They’re not generally nuisance barkers but, again, if they’re feeling bored or lonely, they may let you know.",
+"While a bored Rat Terrier might become a bit yappy, this is not a breed that barks much without reason."
+]
+}
+},
+"miniature-pinscher": {
+"key": "miniature-pinscher",
+"label": "Miniature Pinscher",
+"kind": "breed",
+"match": "miniature pinscher|min ?pin|^pinscher",
+"sources": [
+{
+"name": "American Kennel Club",
+"url": "https://www.akc.org/dog-breeds/miniature-pinscher/"
+},
+{
+"name": "PetMD (reviewed by Barri J. Morrison, DVM)",
+"url": "https://www.petmd.com/dog/breeds/miniature-pinscher"
+}
+],
+"lifespan": "12-16 years",
+"group": "Toy Group",
+"ratings": {
+"affectionate_with_family": {
+"score": 5,
+"label": "Affectionate With Family",
+"low": "Independent",
+"high": "Lovey-Dovey"
+},
+"barking_level": {
+"score": 5,
+"label": "Barking Level",
+"low": "Only To Alert",
+"high": "Very Vocal"
+},
+"energy_level": {
+"score": 5,
+"label": "Energy Level",
+"low": "Couch Potato",
+"high": "High Energy"
+},
+"shedding_level": {
+"score": 3,
+"label": "Shedding Level",
+"low": "No Shedding",
+"high": "Hair Everywhere"
+},
+"coat_grooming_frequency": {
+"score": 1,
+"label": "Coat Grooming Frequency",
+"low": "Monthly",
+"high": "Daily"
+},
+"good_with_other_dogs": {
+"score": 4,
+"label": "Good With Other Dogs",
+"low": "Not Recommended",
+"high": "Good With Other Dogs"
+},
+"trainability_level": {
+"score": 3,
+"label": "Trainability Level",
+"low": "Self-Willed",
+"high": "Eager to Please"
+},
+"good_with_young_children": {
+"score": 3,
+"label": "Good With Young Children",
+"low": "Not Recommended",
+"high": "Good With Children"
+},
+"openness_to_strangers": {
+"score": 3,
+"label": "Openness To Strangers",
+"low": "Reserved",
+"high": "Everyone Is My Best Friend"
+},
+"adaptability_level": {
+"score": 4,
+"label": "Adaptability Level",
+"low": "Lives For Routine",
+"high": "Highly Adaptable"
+},
+"playfulness_level": {
+"score": 4,
+"label": "Playfulness Level",
+"low": "Only When You Want To Play",
+"high": "Non-Stop"
+}
+},
+"coat": "Smooth",
+"blurb": "The leggy Miniature Pinscher is known to fans as the 'King of Toys.' This proud, fearless, fun-loving toy breed of lustrous coat and a compact, wedge-shaped physique is a true personality dog, known for a high-stepping 'hackney' gait.",
+"health": [
+"Miniature Pinschers are generally healthy dogs and responsible breeders test their stock for health conditions such as patellar luxation, cervical (dry) disc, Legg-Calve-Perthes disease, epilepsy, thyroid, heart defects, and eye problems.",
+"The MInPin's teeth should be brushed often, using a toothpaste designed for dogs.",
+"Regular visits to the vet for checkups and parasite control help to ensure your dog has a long, healthy life."
+],
+"life_sentence": "The lifespan of a Min Pin is 12–16 years. Featured Image: iStock/andrea-goitia",
+"health_issues": [
+"Patellar Luxation",
+"Legg-Calvé-Perthes Disease",
+"Epilepsy"
+],
+"quotes": {
+"cuddle": [
+"They can quickly pick up training cues, but they can also be independent-minded and choose to not follow your signals."
+],
+"dig_prey": [
+"According to the MPCA, Miniature Pinschers can be little escape artists, wiggling through fence posts and darting out the door."
+],
+"barking": [
+"Min Pins—and especially Min Pin puppies—can be vocal and learn to communicate early, Smith says.",
+"Early and consistent training can help your new family member learn when it isn’t appropriate to bark ."
+]
+}
+},
+"bichon-frise": {
+"key": "bichon-frise",
+"label": "Bichon Frise",
+"kind": "breed",
+"match": "bichon",
+"sources": [
+{
+"name": "American Kennel Club",
+"url": "https://www.akc.org/dog-breeds/bichon-frise/"
+},
+{
+"name": "PetMD (reviewed by Angela Beal, DVM, FFCP)",
+"url": "https://www.petmd.com/dog/breeds/bichon-frise"
+}
+],
+"lifespan": "14-15 years",
+"group": "Non-Sporting Group",
+"ratings": {
+"affectionate_with_family": {
+"score": 5,
+"label": "Affectionate With Family",
+"low": "Independent",
+"high": "Lovey-Dovey"
+},
+"barking_level": {
+"score": 3,
+"label": "Barking Level",
+"low": "Only To Alert",
+"high": "Very Vocal"
+},
+"energy_level": {
+"score": 4,
+"label": "Energy Level",
+"low": "Couch Potato",
+"high": "High Energy"
+},
+"shedding_level": {
+"score": 1,
+"label": "Shedding Level",
+"low": "No Shedding",
+"high": "Hair Everywhere"
+},
+"coat_grooming_frequency": {
+"score": 5,
+"label": "Coat Grooming Frequency",
+"low": "Monthly",
+"high": "Daily"
+},
+"good_with_other_dogs": {
+"score": 5,
+"label": "Good With Other Dogs",
+"low": "Not Recommended",
+"high": "Good With Other Dogs"
+},
+"trainability_level": {
+"score": 4,
+"label": "Trainability Level",
+"low": "Self-Willed",
+"high": "Eager to Please"
+},
+"good_with_young_children": {
+"score": 5,
+"label": "Good With Young Children",
+"low": "Not Recommended",
+"high": "Good With Children"
+},
+"openness_to_strangers": {
+"score": 5,
+"label": "Openness To Strangers",
+"low": "Reserved",
+"high": "Everyone Is My Best Friend"
+},
+"adaptability_level": {
+"score": 4,
+"label": "Adaptability Level",
+"low": "Lives For Routine",
+"high": "Highly Adaptable"
+},
+"playfulness_level": {
+"score": 4,
+"label": "Playfulness Level",
+"low": "Only When You Want To Play",
+"high": "Non-Stop"
+}
+},
+"coat": "Curly, Double",
+"blurb": "The small but sturdy and resilient Bichon Frise stands among the world's great 'personality dogs.' Since antiquity, these irresistible canine comedians have relied on charm, beauty, and intelligence to weather history's ups and downs.",
+"health": [
+"Bichons are generally healthy dogs, and a responsible breeder will screen breeding stock for health conditions such as allergies, bladder infections, luxating patella, and cataracts and other eye diseases.",
+"Bichons may experience early tooth loss or complications from gum infection if dental care and regular tooth brushing are not a priority.",
+"To avoid ear infections, regular ear cleaning is recommended."
+],
+"health_issues": [
+"Diabetes Mellitus",
+"Corneal Dystrophy",
+"Cataracts",
+"Bladder Stones",
+"Dental Disease"
+],
+"quotes": {
+"alone": [
+"A Bichon needs to be with his family, and undesirable behaviors are likely to result if he is regularly left alone for long periods of time."
+],
+"house": [
+"Bichons have a reputation for being difficult to housebreak.",
+"Potty training and simple cues such as “ sit ” and “ stay ” are typically mastered quickly due to their intelligence."
+],
+"cuddle": [
+"And when play time is over, he'll want nothing more than lots of cuddles and love.",
+"And because they are very social with humans and other pets, Bichons fit right into most families and make ideal lap dogs."
+],
+"groom_cost": [
+"They need a bath and a clipping at least once a month.",
+"Owners who show their Bichons learn to do this, but most pet owners take their Bichon to the groomer every four to six weeks."
+],
+"barking": [
+"While Bichons Frise tend to bark when alerted to foreign sounds, they are easily trainable because they’re so eager to please their humans.",
+"If they’re bored or lonely, Bichons may turn to undesirable behaviors like excessive barking or chewing in an effort to entertain themselves."
+]
+}
+},
+"pug": {
+"key": "pug",
+"label": "Pug",
+"kind": "breed",
+"match": "^pug$|\\bpug\\b(?!gle)",
+"sources": [
+{
+"name": "American Kennel Club",
+"url": "https://www.akc.org/dog-breeds/pug/"
+},
+{
+"name": "PetMD (reviewed by Teresa Manucy, DVM)",
+"url": "https://www.petmd.com/dog/breeds/pug"
+}
+],
+"lifespan": "13-15 years",
+"group": "Toy Group",
+"ratings": {
+"affectionate_with_family": {
+"score": 5,
+"label": "Affectionate With Family",
+"low": "Independent",
+"high": "Lovey-Dovey"
+},
+"barking_level": {
+"score": 1,
+"label": "Barking Level",
+"low": "Only To Alert",
+"high": "Very Vocal"
+},
+"energy_level": {
+"score": 3,
+"label": "Energy Level",
+"low": "Couch Potato",
+"high": "High Energy"
+},
+"shedding_level": {
+"score": 4,
+"label": "Shedding Level",
+"low": "No Shedding",
+"high": "Hair Everywhere"
+},
+"coat_grooming_frequency": {
+"score": 2,
+"label": "Coat Grooming Frequency",
+"low": "Monthly",
+"high": "Daily"
+},
+"good_with_other_dogs": {
+"score": 4,
+"label": "Good With Other Dogs",
+"low": "Not Recommended",
+"high": "Good With Other Dogs"
+},
+"trainability_level": {
+"score": 4,
+"label": "Trainability Level",
+"low": "Self-Willed",
+"high": "Eager to Please"
+},
+"good_with_young_children": {
+"score": 5,
+"label": "Good With Young Children",
+"low": "Not Recommended",
+"high": "Good With Children"
+},
+"openness_to_strangers": {
+"score": 5,
+"label": "Openness To Strangers",
+"low": "Reserved",
+"high": "Everyone Is My Best Friend"
+},
+"adaptability_level": {
+"score": 5,
+"label": "Adaptability Level",
+"low": "Lives For Routine",
+"high": "Highly Adaptable"
+},
+"playfulness_level": {
+"score": 5,
+"label": "Playfulness Level",
+"low": "Only When You Want To Play",
+"high": "Non-Stop"
+}
+},
+"coat": "Smooth",
+"blurb": "Once the mischievous companion of Chinese emperors, and later the mascot of Holland's royal House of Orange, the small but solid Pug is today adored by his millions of fans around the world. Pugs live to love and to be loved in return.",
+"health": [
+"The Pug's dark, appealing eyes are one of his main attractions, but also one of his vulnerable spots.",
+"Eye problems including corneal ulcers and dry eye have been known to occur.",
+"Like all flat-faced breeds, Pugs sometimes experience breathing problems and do poorly in sunny, hot, or humid weather."
+],
+"life_sentence": "The Pug life expectancy is 13–15 years.",
+"health_issues": [
+"Overheating",
+"Brachycephalic Airway Syndrome",
+"Obesity",
+"Allergies and Ear Infections",
+"Dental Disease",
+"Eye Injuries"
+],
+"quotes": {
+"alone": [
+"A Pug wants to be with his family and will be unhappy if he is regularly left alone for long periods of time."
+],
+"travel": [
+"Like all flat-faced breeds, Pugs sometimes experience breathing problems and do poorly in sunny, hot, or humid weather.",
+"It's vital to remember that as a short-faced breed Pugs aren't tolerant of hot weather, and they shouldn't do strenuous exercise when it's warm or humid out'¿better to be in air-conditioning."
+],
+"cuddle": [
+"Given the opportunity, a Pug will happily spend much of the day snuggling on the sofa'¿which, combined with the breed's fondness for eating, makes obesity a real possibility.",
+"They are a loving breed and enjoy cuddling and being close to their people."
+]
+}
+},
+"lhasa-apso": {
+"key": "lhasa-apso",
+"label": "Lhasa Apso",
+"kind": "breed",
+"match": "lhasa",
+"sources": [
+{
+"name": "American Kennel Club",
+"url": "https://www.akc.org/dog-breeds/lhasa-apso/"
+},
+{
+"name": "PetMD (reviewed by Jennifer Coates, DVM)",
+"url": "https://www.petmd.com/dog/breeds/lhasa-apso"
+}
+],
+"lifespan": "12-15 years",
+"group": "Non-Sporting Group",
+"ratings": {
+"affectionate_with_family": {
+"score": 5,
+"label": "Affectionate With Family",
+"low": "Independent",
+"high": "Lovey-Dovey"
+},
+"barking_level": {
+"score": 3,
+"label": "Barking Level",
+"low": "Only To Alert",
+"high": "Very Vocal"
+},
+"energy_level": {
+"score": 3,
+"label": "Energy Level",
+"low": "Couch Potato",
+"high": "High Energy"
+},
+"shedding_level": {
+"score": 1,
+"label": "Shedding Level",
+"low": "No Shedding",
+"high": "Hair Everywhere"
+},
+"coat_grooming_frequency": {
+"score": 3,
+"label": "Coat Grooming Frequency",
+"low": "Monthly",
+"high": "Daily"
+},
+"good_with_other_dogs": {
+"score": 3,
+"label": "Good With Other Dogs",
+"low": "Not Recommended",
+"high": "Good With Other Dogs"
+},
+"trainability_level": {
+"score": 3,
+"label": "Trainability Level",
+"low": "Self-Willed",
+"high": "Eager to Please"
+},
+"good_with_young_children": {
+"score": 3,
+"label": "Good With Young Children",
+"low": "Not Recommended",
+"high": "Good With Children"
+},
+"openness_to_strangers": {
+"score": 3,
+"label": "Openness To Strangers",
+"low": "Reserved",
+"high": "Everyone Is My Best Friend"
+},
+"adaptability_level": {
+"score": 5,
+"label": "Adaptability Level",
+"low": "Lives For Routine",
+"high": "Highly Adaptable"
+},
+"playfulness_level": {
+"score": 3,
+"label": "Playfulness Level",
+"low": "Only When You Want To Play",
+"high": "Non-Stop"
+}
+},
+"coat": "Silky",
+"blurb": "The lavishly coated Lhasa Apso is a thousand-year-old breed who served as sentinels at palaces and monasteries isolated high in the Himalayas. Smart, confident, and complex, Lhasas are family comedians but regally aloof with strangers.",
+"health": [
+"The Lhasa Apso is generally a robust, healthy dog.",
+"The most serious health problem in the breed is hereditary kidney dysfunction, which can be present in mild to severe form.",
+"There is no reliable test to detect carriers."
+],
+"health_issues": [
+"Eye Conditions",
+"Patellar Luxation",
+"Dental Disease",
+"Renal Dysplasia",
+"Brachycephalic Airway Syndrome"
+],
+"quotes": {
+"travel": [
+"There is no reliable test to detect carriers.",
+"Lhasa Apso Health Issues The Lhasa Apso is a brachycephalic breed, meaning they have a flat face , although their anatomy is not as extreme as some other breeds."
+],
+"cuddle": [
+"Most Lhasa Apsos enjoy being close to their pet parents, although they may prefer being nearby rather than cuddling."
+],
+"groom_cost": [
+"Lhasas in a puppy cut or other clip still should be brushed regularly and bathed between visits to the groomer.",
+"Freshly bathed long or clipped hair should be thoroughly dried and brushed, as damp hair, even when clean, will mat."
+],
+"barking": [
+"Because they were historically bred as monastery guardian dogs, they may bark excessively , especially to alert their family.",
+"This history also led to their frequent sharp, loud barks."
+]
+}
+},
+"havanese": {
+"key": "havanese",
+"label": "Havanese",
+"kind": "breed",
+"match": "havanese",
+"sources": [
+{
+"name": "American Kennel Club",
+"url": "https://www.akc.org/dog-breeds/havanese/"
+},
+{
+"name": "PetMD (reviewed by Teresa Manucy, DVM)",
+"url": "https://www.petmd.com/dog/breeds/havanese"
+}
+],
+"lifespan": "14-16 years",
+"group": "Toy Group",
+"ratings": {
+"affectionate_with_family": {
+"score": 5,
+"label": "Affectionate With Family",
+"low": "Independent",
+"high": "Lovey-Dovey"
+},
+"barking_level": {
+"score": 4,
+"label": "Barking Level",
+"low": "Only To Alert",
+"high": "Very Vocal"
+},
+"energy_level": {
+"score": 3,
+"label": "Energy Level",
+"low": "Couch Potato",
+"high": "High Energy"
+},
+"shedding_level": {
+"score": 2,
+"label": "Shedding Level",
+"low": "No Shedding",
+"high": "Hair Everywhere"
+},
+"coat_grooming_frequency": {
+"score": 3,
+"label": "Coat Grooming Frequency",
+"low": "Monthly",
+"high": "Daily"
+},
+"good_with_other_dogs": {
+"score": 5,
+"label": "Good With Other Dogs",
+"low": "Not Recommended",
+"high": "Good With Other Dogs"
+},
+"trainability_level": {
+"score": 4,
+"label": "Trainability Level",
+"low": "Self-Willed",
+"high": "Eager to Please"
+},
+"good_with_young_children": {
+"score": 5,
+"label": "Good With Young Children",
+"low": "Not Recommended",
+"high": "Good With Children"
+},
+"openness_to_strangers": {
+"score": 5,
+"label": "Openness To Strangers",
+"low": "Reserved",
+"high": "Everyone Is My Best Friend"
+},
+"adaptability_level": {
+"score": 5,
+"label": "Adaptability Level",
+"low": "Lives For Routine",
+"high": "Highly Adaptable"
+},
+"playfulness_level": {
+"score": 5,
+"label": "Playfulness Level",
+"low": "Only When You Want To Play",
+"high": "Non-Stop"
+}
+},
+"coat": "Silky, Double",
+"blurb": "Havanese, the only dog breed native to Cuba, are cheerful little dogs with a spring in their step and a gleam in their big, brown eyes. These vivacious and sociable companions are becoming especially popular with American city dwellers.",
+"health": [
+"Havanese are generally healthy and fairly long-lived.",
+"There are several conditions that the breed can be prone to, including eye disorders, chondrodysplasia, deafness, heart murmurs, Legg-Calve-Perthes disease (which affects the hip joint), and patellar luxation.",
+"A responsible breederdoes health clearances on all breeding stock."
+],
+"health_issues": [
+"Progressive Retinal Atrophy",
+"Legg-Calve-Perthes Disease",
+"Patellar Luxation",
+"Dental Disease"
+],
+"quotes": {
+"alone": [
+"Havanese do well in both houses and apartments, but they are not happy left alone for hours at a time.",
+"Havanese Behavior The Havanese bonds quickly with humans and dislikes being left alone, so pet parents can expect to be followed closely by this shiny-coated shadow."
+],
+"house": [
+"Crate training can help reduce the chance of separation anxiety in Havanese puppies."
+],
+"cuddle": [
+"This can be done by gently running a comb or soft brush over the dog while he is on your lap.",
+"Check the ears often to remove excess wax or accumulated debris, and wipe out the inside of the ear-flap with a slightly moistened gauze or paper towel."
+],
+"groom_cost": [
+"Pet owners often choose to have their dog's coat clipped to a short trim to reduce grooming time.",
+"Don’t bring home a Havanese puppy if you’re not ready to spend time every day on their grooming (though, shorter Havanese haircuts can make brushing more manageable)."
+],
+"barking": [
+"Havanese are also excellent watchdogs and take the job seriously, but will usually keep the barking to a minimum.",
+"They make good companion dogs but may bark excessively if not properly trained."
+]
+}
+},
+"miniature-schnauzer": {
+"key": "miniature-schnauzer",
+"label": "Miniature Schnauzer",
+"kind": "breed",
+"match": "schnauzer",
+"sources": [
+{
+"name": "American Kennel Club",
+"url": "https://www.akc.org/dog-breeds/miniature-schnauzer/"
+},
+{
+"name": "PetMD (reviewed by Barri J. Morrison, DVM)",
+"url": "https://www.petmd.com/dog/breeds/miniature-schnauzer"
+}
+],
+"lifespan": "12-15 years",
+"group": "Terrier Group",
+"ratings": {
+"affectionate_with_family": {
+"score": 5,
+"label": "Affectionate With Family",
+"low": "Independent",
+"high": "Lovey-Dovey"
+},
+"barking_level": {
+"score": 5,
+"label": "Barking Level",
+"low": "Only To Alert",
+"high": "Very Vocal"
+},
+"energy_level": {
+"score": 3,
+"label": "Energy Level",
+"low": "Couch Potato",
+"high": "High Energy"
+},
+"shedding_level": {
+"score": 3,
+"label": "Shedding Level",
+"low": "No Shedding",
+"high": "Hair Everywhere"
+},
+"coat_grooming_frequency": {
+"score": 4,
+"label": "Coat Grooming Frequency",
+"low": "Monthly",
+"high": "Daily"
+},
+"good_with_other_dogs": {
+"score": 3,
+"label": "Good With Other Dogs",
+"low": "Not Recommended",
+"high": "Good With Other Dogs"
+},
+"trainability_level": {
+"score": 5,
+"label": "Trainability Level",
+"low": "Self-Willed",
+"high": "Eager to Please"
+},
+"good_with_young_children": {
+"score": 5,
+"label": "Good With Young Children",
+"low": "Not Recommended",
+"high": "Good With Children"
+},
+"openness_to_strangers": {
+"score": 3,
+"label": "Openness To Strangers",
+"low": "Reserved",
+"high": "Everyone Is My Best Friend"
+},
+"adaptability_level": {
+"score": 5,
+"label": "Adaptability Level",
+"low": "Lives For Routine",
+"high": "Highly Adaptable"
+},
+"playfulness_level": {
+"score": 4,
+"label": "Playfulness Level",
+"low": "Only When You Want To Play",
+"high": "Non-Stop"
+}
+},
+"coat": "Double, Wiry",
+"blurb": "The Miniature Schnauzer, the smallest of the three Schnauzer breeds, is a generally healthy, long-lived, and low-shedding companion. Add an outgoing personality, a portable size, and sporty good looks, and you've got an ideal family dog.",
+"health": [
+"The Miniature Schnauzer is generally a healthy breed.",
+"There are a few conditions that the breed can be prone to, including cataracts, hyperlipidemia, pancreatitis, liver shunts, and urinary stones.",
+"Responsible breeders will have breeding stock tested for health issues that can affect the breed."
+],
+"life_sentence": "The typical Miniature Schnauzer lifespan is 12–15 years.",
+"size_sentence": "At 12–14 inches tall, Miniature Schnauzers are the smallest of the three Schnauzer dogs. Standard Schnauzers are larger, at 17–20 inches tall, while Giant Schnauzers are the biggest and stand 24–28 inches tall.",
+"health_issues": [
+"Cataracts",
+"High Cholesterol (Hyperlipidemia)",
+"Pancreatitis",
+"Liver Shunts",
+"Mycobacterium Avium Complex"
+],
+"quotes": {
+"alone": [
+"Considerations for Pet Parents Mini Schnauzers crave the attention and presence of their family, according to the AMSC, and shouldn’t be left alone to entertain themselves all day.",
+"Mini Schnauzers crave the attention and presence of their family and shouldn’t be left alone to entertain themselves all day."
+],
+"groom_cost": [
+"Most owners of pet Miniature Schnauzers choose to have the coat trimmed with clippers by a professional groomer.",
+"Miniature Schnauzers should see a professional groomer at least once every eight weeks."
+],
+"dig_prey": [
+"Miniature Schnauzers have a strong prey drive, so they should never be allowed off leash when not in a fenced area, as they might not resist the urge to chase after small animals.",
+"Miniature Schnauzer Behavior Mini Schnauzers are alert dogs, which means they can be especially vocal and bark at neighbors, delivery people, and neighborhood squirrels."
+],
+"barking": [
+"Miniature Schnauzer Behavior Mini Schnauzers are alert dogs, which means they can be especially vocal and bark at neighbors, delivery people, and neighborhood squirrels.",
+"Speaking of barking at neighborhood animals, spunky Miniature Schnauzers can sometimes think they’re much bigger than they actually are."
+]
+}
+},
+"papillon": {
+"key": "papillon",
+"label": "Papillon",
+"kind": "breed",
+"match": "papillon",
+"sources": [
+{
+"name": "American Kennel Club",
+"url": "https://www.akc.org/dog-breeds/papillon/"
+},
+{
+"name": "PetMD (reviewed by Jennifer Coates, DVM)",
+"url": "https://www.petmd.com/dog/breeds/papillon"
+}
+],
+"lifespan": "14-16 years",
+"group": "Toy Group",
+"ratings": {
+"affectionate_with_family": {
+"score": 5,
+"label": "Affectionate With Family",
+"low": "Independent",
+"high": "Lovey-Dovey"
+},
+"barking_level": {
+"score": 5,
+"label": "Barking Level",
+"low": "Only To Alert",
+"high": "Very Vocal"
+},
+"energy_level": {
+"score": 4,
+"label": "Energy Level",
+"low": "Couch Potato",
+"high": "High Energy"
+},
+"shedding_level": {
+"score": 3,
+"label": "Shedding Level",
+"low": "No Shedding",
+"high": "Hair Everywhere"
+},
+"coat_grooming_frequency": {
+"score": 2,
+"label": "Coat Grooming Frequency",
+"low": "Monthly",
+"high": "Daily"
+},
+"good_with_other_dogs": {
+"score": 3,
+"label": "Good With Other Dogs",
+"low": "Not Recommended",
+"high": "Good With Other Dogs"
+},
+"trainability_level": {
+"score": 5,
+"label": "Trainability Level",
+"low": "Self-Willed",
+"high": "Eager to Please"
+},
+"good_with_young_children": {
+"score": 5,
+"label": "Good With Young Children",
+"low": "Not Recommended",
+"high": "Good With Children"
+},
+"openness_to_strangers": {
+"score": 5,
+"label": "Openness To Strangers",
+"low": "Reserved",
+"high": "Everyone Is My Best Friend"
+},
+"adaptability_level": {
+"score": 5,
+"label": "Adaptability Level",
+"low": "Lives For Routine",
+"high": "Highly Adaptable"
+},
+"playfulness_level": {
+"score": 5,
+"label": "Playfulness Level",
+"low": "Only When You Want To Play",
+"high": "Non-Stop"
+}
+},
+"coat": "Silky",
+"blurb": "The quick, curious Papillon is a toy dog of singular beauty and upbeat athleticism. Despite his refined appearance, the Pap is truly a 'doggy dog' blessed with a hardy constitution. Papillon fanciers describe their breed as happy, alert, and friendly.",
+"health": [
+"Papillons are tough and gutsy, but they are very small.",
+"Owners need to be careful with them, especially when they are puppies, around stairs, furniture, and other, larger animals.",
+"A small child can accidentally hurt his puppy friend very easily."
+],
+"health_issues": [
+"Open Fontanelle",
+"Luxating Patella",
+"Dental Disease",
+"Collapsing Trachea",
+"Progressive Retinal Atrophy (PRA)"
+],
+"quotes": {
+"alone": [
+"And remember that the Papillon is a companion dog at heart; they may be unhappy and develop undesirable behaviors if left left alone for long periods of time.",
+"However, some Papillons may develop separation anxiety ."
+],
+"house": [
+"Generally speaking, some small breeds can take a little longer to housetrain than large breeds do, but Papillons make the process easier.",
+"Crate training your dog can help with mild separation anxiety, as can leaving your pup with enrichment toys whenever you’re away from home."
+],
+"cuddle": [
+"While every pup is an individual, many Papillons are friendly, adaptable dogs who love being in your lap or curled up next to you on the couch after they've had a chance to burn off some of their boundless energy.",
+"It’s important to follow your vet’s advice when figuring out how much to feed your dog ."
+],
+"groom_cost": [
+"Nail Care Many Papillons need to have their nails trimmed every four to six weeks.",
+"Using a nail clipper designed for small dogs or an adjustable nail grinder helps make the task easier."
+],
+"dig_prey": [
+"Outdoors, true to their spaniel heritage, Papillons will happily run in the yard to chase after squirrels, chipmunks, and even insects."
+],
+"barking": [
+"This can result in undesired behaviors, such as excessive barking or destructive activities, like chewing your furniture .",
+"All dogs bark, and Papillons do have a reputation for barking often."
+]
+}
+},
+"boston-terrier": {
+"key": "boston-terrier",
+"label": "Boston Terrier",
+"kind": "breed",
+"match": "boston",
+"sources": [
+{
+"name": "American Kennel Club",
+"url": "https://www.akc.org/dog-breeds/boston-terrier/"
+},
+{
+"name": "PetMD (reviewed by Barri J. Morrison, DVM)",
+"url": "https://www.petmd.com/dog/breeds/boston-terrier"
+}
+],
+"lifespan": "11-13 years",
+"group": "Non-Sporting Group",
+"ratings": {
+"affectionate_with_family": {
+"score": 5,
+"label": "Affectionate With Family",
+"low": "Independent",
+"high": "Lovey-Dovey"
+},
+"barking_level": {
+"score": 2,
+"label": "Barking Level",
+"low": "Only To Alert",
+"high": "Very Vocal"
+},
+"energy_level": {
+"score": 4,
+"label": "Energy Level",
+"low": "Couch Potato",
+"high": "High Energy"
+},
+"shedding_level": {
+"score": 2,
+"label": "Shedding Level",
+"low": "No Shedding",
+"high": "Hair Everywhere"
+},
+"coat_grooming_frequency": {
+"score": 2,
+"label": "Coat Grooming Frequency",
+"low": "Monthly",
+"high": "Daily"
+},
+"good_with_other_dogs": {
+"score": 4,
+"label": "Good With Other Dogs",
+"low": "Not Recommended",
+"high": "Good With Other Dogs"
+},
+"trainability_level": {
+"score": 4,
+"label": "Trainability Level",
+"low": "Self-Willed",
+"high": "Eager to Please"
+},
+"good_with_young_children": {
+"score": 5,
+"label": "Good With Young Children",
+"low": "Not Recommended",
+"high": "Good With Children"
+},
+"openness_to_strangers": {
+"score": 5,
+"label": "Openness To Strangers",
+"low": "Reserved",
+"high": "Everyone Is My Best Friend"
+},
+"adaptability_level": {
+"score": 3,
+"label": "Adaptability Level",
+"low": "Lives For Routine",
+"high": "Highly Adaptable"
+},
+"playfulness_level": {
+"score": 5,
+"label": "Playfulness Level",
+"low": "Only When You Want To Play",
+"high": "Non-Stop"
+}
+},
+"coat": "Smooth",
+"blurb": "The Boston Terrier is a lively little companion recognized by his tight tuxedo jacket, sporty but compact body, and the friendly glow in his big, round eyes. His impeccable manners have earned him the nickname 'The American Gentleman.'",
+"health": [
+"Protecting the Boston Terrier's beautiful but prominent eyes is of special importance.",
+"The eyes should be checked daily for redness or irritation.",
+"Some owners carry saline eye drops to flush out dust or debris."
+],
+"life_sentence": "The typical average lifespan of Boston Terrier dogs is between 11–13 years.",
+"health_issues": [
+"Brachycephalic Syndrome",
+"Patellar Luxation",
+"Eye Problems"
+],
+"quotes": {
+"alone": [
+"Left alone for long periods of time, a Boston will tend to become frustrated and develop undesirable behaviors."
+],
+"travel": [
+"Like all flat-faced breeds, Bostons can experience difficulty breathing when not given adequate shelter from excessive heat or humidity.",
+"Caring for a Boston Terrier All Boston Terriers are brachycephalic dogs, meaning they have a flat nose, long palate, and narrow airway."
+],
+"barking": [
+"Without enough exercise, attention, and mental stimulation, Boston Terriers can resort to undesirable behaviors such as excessive barking and chewing to keep themselves entertained."
+]
+}
+},
+"cairn-terrier": {
+"key": "cairn-terrier",
+"label": "Cairn Terrier",
+"kind": "breed",
+"match": "cairn",
+"sources": [
+{
+"name": "American Kennel Club",
+"url": "https://www.akc.org/dog-breeds/cairn-terrier/"
+},
+{
+"name": "PetMD (reviewed by Barri J. Morrison, DVM)",
+"url": "https://www.petmd.com/dog/breeds/cairn-terrier"
+}
+],
+"lifespan": "13-15 years",
+"group": "Terrier Group",
+"ratings": {
+"affectionate_with_family": {
+"score": 4,
+"label": "Affectionate With Family",
+"low": "Independent",
+"high": "Lovey-Dovey"
+},
+"barking_level": {
+"score": 4,
+"label": "Barking Level",
+"low": "Only To Alert",
+"high": "Very Vocal"
+},
+"energy_level": {
+"score": 3,
+"label": "Energy Level",
+"low": "Couch Potato",
+"high": "High Energy"
+},
+"shedding_level": {
+"score": 2,
+"label": "Shedding Level",
+"low": "No Shedding",
+"high": "Hair Everywhere"
+},
+"coat_grooming_frequency": {
+"score": 2,
+"label": "Coat Grooming Frequency",
+"low": "Monthly",
+"high": "Daily"
+},
+"good_with_other_dogs": {
+"score": 3,
+"label": "Good With Other Dogs",
+"low": "Not Recommended",
+"high": "Good With Other Dogs"
+},
+"trainability_level": {
+"score": 3,
+"label": "Trainability Level",
+"low": "Self-Willed",
+"high": "Eager to Please"
+},
+"good_with_young_children": {
+"score": 3,
+"label": "Good With Young Children",
+"low": "Not Recommended",
+"high": "Good With Children"
+},
+"openness_to_strangers": {
+"score": 3,
+"label": "Openness To Strangers",
+"low": "Reserved",
+"high": "Everyone Is My Best Friend"
+},
+"adaptability_level": {
+"score": 3,
+"label": "Adaptability Level",
+"low": "Lives For Routine",
+"high": "Highly Adaptable"
+},
+"playfulness_level": {
+"score": 4,
+"label": "Playfulness Level",
+"low": "Only When You Want To Play",
+"high": "Non-Stop"
+}
+},
+"coat": "Double, Wiry",
+"blurb": "Cairn Terriers are happy, busy little earthdogs originally bred to fearlessly root out foxes and other small, furred prey in the rocky Scottish countryside. Curious and alert, Cairns like having a place where they can explore and dig.",
+"health": [
+"Cairn Terriers are generally healthy dogs, and responsible breeders test their stock for health disorders and communicate with other dedicated breeders regularly, working together for breed health and preservation of the breed's unique qualities."
+],
+"life_sentence": "Cairn Terriers have a lifespan averaging 13-15 years, consistent with other small dog breeds. Featured Image: iStock/Sima_ha",
+"health_issues": [
+"Eye Problems",
+"Cushing’s Disease",
+"Hypothyroidism",
+"Liver Shunts",
+"Patellar Luxation"
+],
+"quotes": {
+"cuddle": [
+"A British breed club promotes Cairns as the 'best little pal in the world.' Cairns are small enough for a lap-top snuggle and sturdy enough for a good romp on the lawn.",
+"Cairn Terriers are affectionate and do like to cuddle—once all their energy is worked out."
+],
+"groom_cost": [
+"While you don’t need to take regular trips to the groomer, consistently brushing your Cairn Terrier is essential for keeping this breed looking their best and preventing matting.",
+"Coat Care Though you don’t need to schedule regular trips to the groomer, the CTCA recommends occasional hand-stripping appointments."
+],
+"dig_prey": [
+"Although they learn quickly, the Cairn may always have the instinct to dig and chase small animals, so new owners should be prepared for these behaviors.",
+"They also need lots of exercise and mental stimulation or they can turn to unwanted behaviors (like digging up your backyard) to entertain themselves."
+],
+"barking": [
+"Cairn Terriers can become barky and destructive if they are bored, which is why providing enough exercise and stimulation is so important with these smart dogs."
+]
+}
+},
+"border-terrier": {
+"key": "border-terrier",
+"label": "Border Terrier",
+"kind": "breed",
+"match": "border terrier",
+"sources": [
+{
+"name": "American Kennel Club",
+"url": "https://www.akc.org/dog-breeds/border-terrier/"
+},
+{
+"name": "PetMD (reviewed by Barri J. Morrison, DVM)",
+"url": "https://www.petmd.com/dog/breeds/border-terrier"
+}
+],
+"lifespan": "12-15 years",
+"group": "Terrier Group",
+"ratings": {
+"affectionate_with_family": {
+"score": 4,
+"label": "Affectionate With Family",
+"low": "Independent",
+"high": "Lovey-Dovey"
+},
+"barking_level": {
+"score": 3,
+"label": "Barking Level",
+"low": "Only To Alert",
+"high": "Very Vocal"
+},
+"energy_level": {
+"score": 3,
+"label": "Energy Level",
+"low": "Couch Potato",
+"high": "High Energy"
+},
+"shedding_level": {
+"score": 2,
+"label": "Shedding Level",
+"low": "No Shedding",
+"high": "Hair Everywhere"
+},
+"coat_grooming_frequency": {
+"score": 2,
+"label": "Coat Grooming Frequency",
+"low": "Monthly",
+"high": "Daily"
+},
+"good_with_other_dogs": {
+"score": 3,
+"label": "Good With Other Dogs",
+"low": "Not Recommended",
+"high": "Good With Other Dogs"
+},
+"trainability_level": {
+"score": 4,
+"label": "Trainability Level",
+"low": "Self-Willed",
+"high": "Eager to Please"
+},
+"good_with_young_children": {
+"score": 5,
+"label": "Good With Young Children",
+"low": "Not Recommended",
+"high": "Good With Children"
+},
+"openness_to_strangers": {
+"score": 4,
+"label": "Openness To Strangers",
+"low": "Reserved",
+"high": "Everyone Is My Best Friend"
+},
+"adaptability_level": {
+"score": 4,
+"label": "Adaptability Level",
+"low": "Lives For Routine",
+"high": "Highly Adaptable"
+},
+"playfulness_level": {
+"score": 4,
+"label": "Playfulness Level",
+"low": "Only When You Want To Play",
+"high": "Non-Stop"
+}
+},
+"coat": "Wiry",
+"blurb": "Admirers of the upbeat and agile Border Terrier cherish their breed's reputation as a tough, no-frills working terrier. These plucky, happy, and affectionate dogs are popular pets in town and country. The wiry coat is an easy keeper.",
+"health": [
+"The Border Terrier is generally a healthy breed, and and a responsible breeder will screen breeding stock for health conditions such as hip dysplasia, progressive retinal atrophy, juvenile cataracts, seizures, heart problems, and allergies.",
+"Some Borders seem less tolerant of hot weather, so outdoor exercise should be kept to a minimum when the temperature gets above 85 degrees F."
+],
+"health_issues": [
+"Gallbladder Mucocele (GBM)",
+"Cushing’s Disease",
+"Canine Epileptoid Cramping Syndrome",
+"Cataracts"
+],
+"quotes": {
+"travel": [
+"Some Borders seem less tolerant of hot weather, so outdoor exercise should be kept to a minimum when the temperature gets above 85 degrees F."
+],
+"cuddle": [
+"After they’ve worked out their energy, Border Terriers are cuddle bugs that love affection and curling up with you on the couch.",
+"As long as they get enough exercise and mental stimulation, Border Terriers love cuddling with their family members at the end of the day."
+],
+"groom_cost": [
+"The terriers require robust exercise and mental stimulation as outlets for their boundless energy, and their wiry fur needs a professional groomer to keep it in top shape.",
+"Fun Activities for Border Terriers Playing fetch Digging Running agility courses Hiking Neighborhood walks Border Terrier Grooming Guide The Border Terrier breed has a hard, wiry coat that requires special care from a professional dog groomer."
+],
+"dig_prey": [
+"Borders tend to get along with other dogs, but their hunting instincts can be aroused when cats or squirrels cross their path.",
+"Because of their instinct to chase small animals, a Border Terrier must always be walked on a leash, and play sessions must take place inside a fenced-in yard or other secure area."
+],
+"barking": [
+"Border Terrier Behavior Border Terriers have a reverberating bark and are known to be independent—with a penchant for getting in trouble if they are bored, especially through chewing and digging.",
+"Border Terriers have a loud bark and may use it to alert their family, but they aren’t known to be overly talkative or yappy."
+]
+}
+},
+"west-highland-white-terrier": {
+"key": "west-highland-white-terrier",
+"label": "West Highland White Terrier (Westie)",
+"kind": "breed",
+"match": "westie|west highland",
+"sources": [
+{
+"name": "American Kennel Club",
+"url": "https://www.akc.org/dog-breeds/west-highland-white-terrier/"
+},
+{
+"name": "PetMD",
+"url": "https://www.petmd.com/dog/breeds/west-highland-white-terrier"
+}
+],
+"lifespan": "13-15 years",
+"group": "Terrier Group",
+"ratings": {
+"affectionate_with_family": {
+"score": 5,
+"label": "Affectionate With Family",
+"low": "Independent",
+"high": "Lovey-Dovey"
+},
+"barking_level": {
+"score": 5,
+"label": "Barking Level",
+"low": "Only To Alert",
+"high": "Very Vocal"
+},
+"energy_level": {
+"score": 4,
+"label": "Energy Level",
+"low": "Couch Potato",
+"high": "High Energy"
+},
+"shedding_level": {
+"score": 3,
+"label": "Shedding Level",
+"low": "No Shedding",
+"high": "Hair Everywhere"
+},
+"coat_grooming_frequency": {
+"score": 3,
+"label": "Coat Grooming Frequency",
+"low": "Monthly",
+"high": "Daily"
+},
+"good_with_other_dogs": {
+"score": 3,
+"label": "Good With Other Dogs",
+"low": "Not Recommended",
+"high": "Good With Other Dogs"
+},
+"trainability_level": {
+"score": 3,
+"label": "Trainability Level",
+"low": "Self-Willed",
+"high": "Eager to Please"
+},
+"good_with_young_children": {
+"score": 5,
+"label": "Good With Young Children",
+"low": "Not Recommended",
+"high": "Good With Children"
+},
+"openness_to_strangers": {
+"score": 4,
+"label": "Openness To Strangers",
+"low": "Reserved",
+"high": "Everyone Is My Best Friend"
+},
+"adaptability_level": {
+"score": 4,
+"label": "Adaptability Level",
+"low": "Lives For Routine",
+"high": "Highly Adaptable"
+},
+"playfulness_level": {
+"score": 5,
+"label": "Playfulness Level",
+"low": "Only When You Want To Play",
+"high": "Non-Stop"
+}
+},
+"coat": "Double",
+"blurb": "Smart, confident, and always entertaining at play, the adorable West Highland White Terrier (Westie, for short) has charmed owners for over 300 years. This diminutive but sturdy earthdog is among the most popular of the small terriers.",
+"health": [
+"West Highland White Terriers are generally healthy dogs, and responsible breeders screen their stock for health conditions such as cardiac disease and patellar luxation.",
+"A Westie's teeth should be brushed often, using a toothpaste formulated for dogs.",
+"Regular visits to the vet for checkups and parasite control help to ensure the dog a long, healthy life."
+],
+"health_issues": [
+"Bladder Cancer",
+"Dental Disease",
+"Dry Eye",
+"Lion Jaw",
+"Patellar Luxation"
+],
+"quotes": {
+"alone": [
+"Like all terriers, Westies were bred to work alone."
+],
+"house": [
+"Will you dedicate time to socializing and crate training your new puppy or dog ?"
+],
+"travel": [
+"As a family pet, he's affectionate, playful, endlessly entertaining and a wonderful portable travel companion."
+],
+"cuddle": [
+"Caring for a Westie The Westie dog is energetic and always ready to play or cuddle with his family.",
+"While many Westies like to be lap dogs, the West Highland White Terrier Club of America says that they might prefer to be near their people instead of in a lap."
+],
+"groom_cost": [
+"Pet owners often have their dogs' coats clipped for neatness.",
+"Most people find a professional groomer who will help keep that beautiful Westie look."
+],
+"dig_prey": [
+"Because of his background as a rodent hunter, the Westie often has a strong prey drive and will chase nearly any small animal he sees if he’s not on a leash.",
+"Westie Behavior Westies often have a strong prey drive due to their history as hunting dogs ."
+],
+"barking": [
+"If this smart dog is not mentally stimulated enough , he can be an excessive barker in an attempt to entertain himself.",
+"They may also bark to excess or dig up your yard if they do not get enough exercise or mental stimulation."
+]
+}
+},
+"scottish-terrier": {
+"key": "scottish-terrier",
+"label": "Scottish Terrier (Scottie)",
+"kind": "breed",
+"match": "scottish|scottie",
+"sources": [
+{
+"name": "American Kennel Club",
+"url": "https://www.akc.org/dog-breeds/scottish-terrier/"
+},
+{
+"name": "PetMD (reviewed by Barri J. Morrison, DVM)",
+"url": "https://www.petmd.com/dog/breeds/scottish-terrier"
+}
+],
+"lifespan": "12 years",
+"group": "Terrier Group",
+"ratings": {
+"affectionate_with_family": {
+"score": 5,
+"label": "Affectionate With Family",
+"low": "Independent",
+"high": "Lovey-Dovey"
+},
+"barking_level": {
+"score": 4,
+"label": "Barking Level",
+"low": "Only To Alert",
+"high": "Very Vocal"
+},
+"energy_level": {
+"score": 3,
+"label": "Energy Level",
+"low": "Couch Potato",
+"high": "High Energy"
+},
+"shedding_level": {
+"score": 2,
+"label": "Shedding Level",
+"low": "No Shedding",
+"high": "Hair Everywhere"
+},
+"coat_grooming_frequency": {
+"score": 3,
+"label": "Coat Grooming Frequency",
+"low": "Monthly",
+"high": "Daily"
+},
+"good_with_other_dogs": {
+"score": 2,
+"label": "Good With Other Dogs",
+"low": "Not Recommended",
+"high": "Good With Other Dogs"
+},
+"trainability_level": {
+"score": 3,
+"label": "Trainability Level",
+"low": "Self-Willed",
+"high": "Eager to Please"
+},
+"good_with_young_children": {
+"score": 3,
+"label": "Good With Young Children",
+"low": "Not Recommended",
+"high": "Good With Children"
+},
+"openness_to_strangers": {
+"score": 3,
+"label": "Openness To Strangers",
+"low": "Reserved",
+"high": "Everyone Is My Best Friend"
+},
+"adaptability_level": {
+"score": 4,
+"label": "Adaptability Level",
+"low": "Lives For Routine",
+"high": "Highly Adaptable"
+},
+"playfulness_level": {
+"score": 4,
+"label": "Playfulness Level",
+"low": "Only When You Want To Play",
+"high": "Non-Stop"
+}
+},
+"coat": "Double, Wiry",
+"blurb": "A solidly compact dog of vivid personality, the Scottish Terrier is an independent, confident companion of high spirits. Scotties have a dignified, almost-human character. Their terrier persistence has earned the breed the nickname 'the Diehard.'",
+"health": [
+"The breed's national parent club, the Scottish Terrier Club of America, provides excellent information regarding breed health issues on the club website.",
+"A good breeder will discuss with you what they have encountered in their lines.",
+"There is also some excellent research being done, much of which is supported by the club, to help breeders identify health conditions and make better decisions when choosing to breed."
+],
+"health_issues": [
+"Scottie Cramp",
+"Von Willebrand Disease (vWD)",
+"Liver Shunt",
+"Cerebellar Abiotrophy (CA)",
+"Hypothyroidism"
+],
+"quotes": {
+"alone": [
+"Many will want to lie beside you rather than cuddle in your lap, and Scotties can do OK when home alone.",
+"However, you shouldn’t leave your dog alone for extended periods (more than four hours at once, according to the STCA)."
+],
+"cuddle": [
+"Many will want to lie beside you rather than cuddle in your lap, and Scotties can do OK when home alone.",
+"Scottish Terriers love being around their family and form close bonds with their humans, but they don’t have a reputation for being cuddly."
+],
+"groom_cost": [
+"If you are not doing it yourself, it may be hard to find a groomer who will do this for a pet.",
+"In that case it is acceptable to clipper the coat."
+],
+"dig_prey": [
+"Bred to hunt vermin, the breed shares a lot of traits with other terriers, including a love of digging and the chase.",
+"Scottish Terrier Behavior Scotties are incredibly curious and, thanks to their terrier genes , natural-born hunters with a strong prey drive ."
+],
+"barking": [
+"They respond greatly to vocal tones and know why you are displeased by your voice."
+]
+}
+},
+"silky-terrier": {
+"key": "silky-terrier",
+"label": "Silky Terrier",
+"kind": "breed",
+"match": "silky",
+"sources": [
+{
+"name": "American Kennel Club",
+"url": "https://www.akc.org/dog-breeds/silky-terrier/"
+},
+{
+"name": "PetMD",
+"url": "https://www.petmd.com/dog/breeds/silky-terrier"
+}
+],
+"lifespan": "13-15 years",
+"group": "Toy Group",
+"ratings": {
+"affectionate_with_family": {
+"score": 5,
+"label": "Affectionate With Family",
+"low": "Independent",
+"high": "Lovey-Dovey"
+},
+"barking_level": {
+"score": 4,
+"label": "Barking Level",
+"low": "Only To Alert",
+"high": "Very Vocal"
+},
+"energy_level": {
+"score": 3,
+"label": "Energy Level",
+"low": "Couch Potato",
+"high": "High Energy"
+},
+"shedding_level": {
+"score": 2,
+"label": "Shedding Level",
+"low": "No Shedding",
+"high": "Hair Everywhere"
+},
+"coat_grooming_frequency": {
+"score": 3,
+"label": "Coat Grooming Frequency",
+"low": "Monthly",
+"high": "Daily"
+},
+"good_with_other_dogs": {
+"score": 3,
+"label": "Good With Other Dogs",
+"low": "Not Recommended",
+"high": "Good With Other Dogs"
+},
+"trainability_level": {
+"score": 4,
+"label": "Trainability Level",
+"low": "Self-Willed",
+"high": "Eager to Please"
+},
+"good_with_young_children": {
+"score": 3,
+"label": "Good With Young Children",
+"low": "Not Recommended",
+"high": "Good With Children"
+},
+"openness_to_strangers": {
+"score": 4,
+"label": "Openness To Strangers",
+"low": "Reserved",
+"high": "Everyone Is My Best Friend"
+},
+"adaptability_level": {
+"score": 4,
+"label": "Adaptability Level",
+"low": "Lives For Routine",
+"high": "Highly Adaptable"
+},
+"playfulness_level": {
+"score": 4,
+"label": "Playfulness Level",
+"low": "Only When You Want To Play",
+"high": "Non-Stop"
+}
+},
+"coat": "Silky",
+"blurb": "A charming member of the AKC Toy Group, the compact, glossy-coated Silky Terrier is nonetheless a true terrier of energetic high spirits. The Silky, a native of Sydney, Australia, is larger than his close cousin, the Yorkshire Terrier.",
+"health": [
+"While Silky Terriers are generally healthy dogs, there are several health and genetic screening considerations specific to the breed.",
+"Responsible breeders test their stock for conditions the breed can be prone to, including patellar luxation and eye disease.",
+"A Silky Terrier's ears should be checked regularly for signs of infection, and the teeth should be brushed often, using a toothpaste designed for dogs."
+],
+"health_issues": [
+"Cataracts",
+"Progressive Retinal Atrophy",
+"Dental Disease",
+"Liver Shunt",
+"Patellar Luxation",
+"Legg-Calve-Perthes Disease"
+],
+"quotes": {
+"cuddle": [
+"Although a member of the Toy group, the Silky Terrier is no lapdog.",
+"More a terrier than a lapdog, the Silky Terrier requires more exercise than most Toy Group breeds."
+],
+"groom_cost": [
+"Because their hair grows continuously, professional grooming appointments are often needed to keep their hair trimmed to an appropriate length.",
+"A professional grooming appointment for a trim every four to six weeks will help their coat and skin stay healthy."
+],
+"dig_prey": [
+"The breed has a strong prey drive, and a leash is essential when walking outside.",
+"Though they’re small and silky dogs, this breed has a typical terrier tendency to chase small animals (such as neighborhood squirrels or rabbits) thanks to the prey drive inherited from their parent breeds."
+],
+"barking": [
+"Small but not fragile, feisty but not yappy, pretty but not sculpted, Silkys are 10-inch-tall dynamos animated by curiosity and high spirits.",
+"It can also minimize their desire to bark if they meet a new person or dog as they grow older."
+]
+}
+},
+"toy-fox-terrier": {
+"key": "toy-fox-terrier",
+"label": "Toy Fox Terrier",
+"kind": "breed",
+"match": "toy fox|fox terrier",
+"sources": [
+{
+"name": "American Kennel Club",
+"url": "https://www.akc.org/dog-breeds/toy-fox-terrier/"
+},
+{
+"name": "PetMD (reviewed by Barri J. Morrison, DVM)",
+"url": "https://www.petmd.com/dog/breeds/toy-fox-terrier"
+}
+],
+"lifespan": "13-15 years",
+"group": "Toy Group",
+"ratings": {
+"affectionate_with_family": {
+"score": 5,
+"label": "Affectionate With Family",
+"low": "Independent",
+"high": "Lovey-Dovey"
+},
+"barking_level": {
+"score": 4,
+"label": "Barking Level",
+"low": "Only To Alert",
+"high": "Very Vocal"
+},
+"energy_level": {
+"score": 4,
+"label": "Energy Level",
+"low": "Couch Potato",
+"high": "High Energy"
+},
+"shedding_level": {
+"score": 3,
+"label": "Shedding Level",
+"low": "No Shedding",
+"high": "Hair Everywhere"
+},
+"coat_grooming_frequency": {
+"score": 2,
+"label": "Coat Grooming Frequency",
+"low": "Monthly",
+"high": "Daily"
+},
+"good_with_other_dogs": {
+"score": 3,
+"label": "Good With Other Dogs",
+"low": "Not Recommended",
+"high": "Good With Other Dogs"
+},
+"trainability_level": {
+"score": 5,
+"label": "Trainability Level",
+"low": "Self-Willed",
+"high": "Eager to Please"
+},
+"good_with_young_children": {
+"score": 3,
+"label": "Good With Young Children",
+"low": "Not Recommended",
+"high": "Good With Children"
+},
+"openness_to_strangers": {
+"score": 5,
+"label": "Openness To Strangers",
+"low": "Reserved",
+"high": "Everyone Is My Best Friend"
+},
+"adaptability_level": {
+"score": 4,
+"label": "Adaptability Level",
+"low": "Lives For Routine",
+"high": "Highly Adaptable"
+},
+"playfulness_level": {
+"score": 4,
+"label": "Playfulness Level",
+"low": "Only When You Want To Play",
+"high": "Non-Stop"
+}
+},
+"coat": "Smooth",
+"blurb": "A diminutive satin-coated terrier with an amusing toy-dog personality, the Toy Fox Terrier is, as breed fanciers say, 'truly a toy and a terrier.' They began as barnyard ratters but are today beguiling companions with a big personality.",
+"health": [
+"Obesity is a serious issue for Toy Fox Terriers.",
+"Healthy diet and exercise are a must.",
+"Responsible breeders will screen their stock for health conditions such as patellar luxation and eye disease."
+],
+"size_sentence": "The Toy Fox Terrier is a small dog that usually stands 8.5–11.5 inches tall and weighs 4–9 pounds.",
+"health_issues": [
+"Patellar Luxation",
+"Legg-Calve-Perthes Disease",
+"Demodectic Mange",
+"Von Willebrand Disease (vWD)"
+],
+"quotes": {
+"house": [
+"Housebreaking can involve just training the puppy to go outside, or it can include training him the use of a potty pad indoors, which can be very helpful for travel or during inclement weather conditions.",
+"They are naturally extroverted and highly intelligent, which makes training, including housetraining, a breeze."
+],
+"travel": [
+"Housebreaking can involve just training the puppy to go outside, or it can include training him the use of a potty pad indoors, which can be very helpful for travel or during inclement weather conditions."
+],
+"cuddle": [
+"A surefire recipe for fun: Take the lovability of a lapdog.",
+"Yes, Toy Fox Terriers are known for their affectionate nature, and many of this breed enjoy cuddling with their pet parents—as long as their exercise needs are met first."
+],
+"dig_prey": [
+"Small breeds like Toy Fox Terriers may benefit from more frequent, smaller meals to maintain energy levels throughout the day and help with digestion.",
+"Like many terrier breeds , Toy Fox Terriers were historically used as hunters and still maintain a strong prey drive today, according to the NTFTA."
+],
+"barking": [
+"This means they may be prone to barking at and chasing smaller animals.",
+"Early and consistent training can help manage excessive barking , and pet parents must keep these pups on a leash or inside a fenced yard whenever their dog is outside."
+]
+}
+},
+"cavalier": {
+"key": "cavalier",
+"label": "Cavalier King Charles Spaniel",
+"kind": "breed",
+"match": "cavalier|king charles",
+"sources": [
+{
+"name": "American Kennel Club",
+"url": "https://www.akc.org/dog-breeds/cavalier-king-charles-spaniel/"
+},
+{
+"name": "PetMD (reviewed by Sarah Wooten, DVM)",
+"url": "https://www.petmd.com/dog/breeds/cavalier-king-charles-spaniel"
+}
+],
+"lifespan": "12-15 years",
+"group": "Toy Group",
+"ratings": {
+"affectionate_with_family": {
+"score": 5,
+"label": "Affectionate With Family",
+"low": "Independent",
+"high": "Lovey-Dovey"
+},
+"barking_level": {
+"score": 3,
+"label": "Barking Level",
+"low": "Only To Alert",
+"high": "Very Vocal"
+},
+"energy_level": {
+"score": 3,
+"label": "Energy Level",
+"low": "Couch Potato",
+"high": "High Energy"
+},
+"shedding_level": {
+"score": 2,
+"label": "Shedding Level",
+"low": "No Shedding",
+"high": "Hair Everywhere"
+},
+"coat_grooming_frequency": {
+"score": 2,
+"label": "Coat Grooming Frequency",
+"low": "Monthly",
+"high": "Daily"
+},
+"good_with_other_dogs": {
+"score": 5,
+"label": "Good With Other Dogs",
+"low": "Not Recommended",
+"high": "Good With Other Dogs"
+},
+"trainability_level": {
+"score": 4,
+"label": "Trainability Level",
+"low": "Self-Willed",
+"high": "Eager to Please"
+},
+"good_with_young_children": {
+"score": 5,
+"label": "Good With Young Children",
+"low": "Not Recommended",
+"high": "Good With Children"
+},
+"openness_to_strangers": {
+"score": 4,
+"label": "Openness To Strangers",
+"low": "Reserved",
+"high": "Everyone Is My Best Friend"
+},
+"adaptability_level": {
+"score": 3,
+"label": "Adaptability Level",
+"low": "Lives For Routine",
+"high": "Highly Adaptable"
+},
+"playfulness_level": {
+"score": 3,
+"label": "Playfulness Level",
+"low": "Only When You Want To Play",
+"high": "Non-Stop"
+}
+},
+"coat": "Silky, Wavy",
+"blurb": "The Cavalier King Charles Spaniel wears his connection to British history in his breed's name. Cavaliers are the best of two worlds, combining the gentle attentiveness of a toy breed with the verve and athleticism of a sporting spaniel.",
+"health": [
+"There are several health issues that Cavaliers are prone to.",
+"These include certain eye conditions (including retinal problems and cataracts), patella luxation, hip dysplasia, middle ear infections, mitral valve heart disease, and a neurological condition called syringomyelia.",
+"Cavaliers can be screened for all these conditions, and most live comfortably into old age."
+],
+"size_sentence": "A full-grown Cavalier King Charles Spaniel is 12–13 inches tall and weighs 13–18 pounds.",
+"health_issues": [
+"Eye Conditions",
+"Patellar Luxation",
+"Hip Dysplasia",
+"Mitral Valve Heart Disease",
+"Syringomyelia"
+],
+"quotes": {
+"alone": [
+"Cavalier King Charles Spaniels need human interaction and companionship to thrive and should not be left alone for long periods."
+],
+"cuddle": [
+"The breed is irresistible, a tiny bundle of happiness with large sparkling eyes, who's as happy on brisk walk or with some play time as he is on your lap.",
+"Although the Cavalier was bred to be a beloved lap dog, he is descended from sporting dogs and does enjoy moderate exercise and outdoor activities."
+],
+"groom_cost": [
+"Professional grooming can help reduce the amount of upkeep you need to do at home.",
+"Professional grooming can help reduce the upkeep you need to do at home."
+],
+"dig_prey": [
+"It’s also important that their food is specifically formulated for a small or toy breed , as the kibble size is a bit smaller and aids in digestion.",
+"This food is often leaner, supports healthy digestion, and can contain added supplements, such as glucosamine for joint health."
+]
+}
+},
+"cocker-spaniel": {
+"key": "cocker-spaniel",
+"label": "Cocker Spaniel",
+"kind": "breed",
+"match": "cocker",
+"sources": [
+{
+"name": "American Kennel Club",
+"url": "https://www.akc.org/dog-breeds/cocker-spaniel/"
+},
+{
+"name": "PetMD (reviewed by Tara Hansen, DVM)",
+"url": "https://www.petmd.com/dog/breeds/cocker-spaniel"
+}
+],
+"lifespan": "10-14 years",
+"group": "Sporting Group",
+"ratings": {
+"affectionate_with_family": {
+"score": 4,
+"label": "Affectionate With Family",
+"low": "Independent",
+"high": "Lovey-Dovey"
+},
+"barking_level": {
+"score": 3,
+"label": "Barking Level",
+"low": "Only To Alert",
+"high": "Very Vocal"
+},
+"energy_level": {
+"score": 4,
+"label": "Energy Level",
+"low": "Couch Potato",
+"high": "High Energy"
+},
+"shedding_level": {
+"score": 3,
+"label": "Shedding Level",
+"low": "No Shedding",
+"high": "Hair Everywhere"
+},
+"coat_grooming_frequency": {
+"score": 4,
+"label": "Coat Grooming Frequency",
+"low": "Monthly",
+"high": "Daily"
+},
+"good_with_other_dogs": {
+"score": 5,
+"label": "Good With Other Dogs",
+"low": "Not Recommended",
+"high": "Good With Other Dogs"
+},
+"trainability_level": {
+"score": 4,
+"label": "Trainability Level",
+"low": "Self-Willed",
+"high": "Eager to Please"
+},
+"good_with_young_children": {
+"score": 5,
+"label": "Good With Young Children",
+"low": "Not Recommended",
+"high": "Good With Children"
+},
+"openness_to_strangers": {
+"score": 4,
+"label": "Openness To Strangers",
+"low": "Reserved",
+"high": "Everyone Is My Best Friend"
+},
+"adaptability_level": {
+"score": 4,
+"label": "Adaptability Level",
+"low": "Lives For Routine",
+"high": "Highly Adaptable"
+},
+"playfulness_level": {
+"score": 3,
+"label": "Playfulness Level",
+"low": "Only When You Want To Play",
+"high": "Non-Stop"
+}
+},
+"coat": "Silky, Double",
+"blurb": "The merry and frolicsome Cocker Spaniel, with his big, dreamy eyes and impish personality, is one of the world's best-loved breeds. They were developed as hunting dogs, but Cockers gained their wide popularity as all-around companions.",
+"health": [
+"The Cocker Spaniel's national parent club, the American Spaniel Club, has a health committee that looks at breed health issues and makes recommendations to breeders for required health testing.The Cocker Spaniel has good longevity.",
+"A conscientious breeder can furnish records of the sire's and dam's health testing, for example for hips, patellas, and eyes.",
+"Breeders often have years of data regarding testing done in these health areas."
+],
+"life_sentence": "The average Cocker Spaniel life expectancy is 10–14 years.",
+"health_issues": [
+"Ear Infections",
+"Skin Infections",
+"Hip Dysplasia",
+"Von Willebrand Disease (vWD)"
+],
+"quotes": {
+"travel": [
+"American Cocker Spaniels were bred to be hunting dogs and have the size to keep up in the field, but they’re also small enough to travel well and cuddle on the couch."
+],
+"cuddle": [
+"American Cocker Spaniels were bred to be hunting dogs and have the size to keep up in the field, but they’re also small enough to travel well and cuddle on the couch.",
+"Cockers love to be close to their people, and they are known to follow their pet parents around the house ."
+],
+"groom_cost": [
+"It is key to learn grooming procedures yourself and/or enlist the services of a professional groomer who likes and is experienced in grooming the breed.",
+"Cocker Spaniels also benefit from regular professional grooming."
+]
+}
+},
+"brussels-griffon": {
+"key": "brussels-griffon",
+"label": "Brussels Griffon",
+"kind": "breed",
+"match": "griffon",
+"sources": [
+{
+"name": "American Kennel Club",
+"url": "https://www.akc.org/dog-breeds/brussels-griffon/"
+},
+{
+"name": "PetMD (reviewed by Barri J. Morrison, DVM)",
+"url": "https://www.petmd.com/dog/breeds/brussels-griffon"
+}
+],
+"lifespan": "12-15 years",
+"group": "Toy Group",
+"ratings": {
+"affectionate_with_family": {
+"score": 4,
+"label": "Affectionate With Family",
+"low": "Independent",
+"high": "Lovey-Dovey"
+},
+"barking_level": {
+"score": 4,
+"label": "Barking Level",
+"low": "Only To Alert",
+"high": "Very Vocal"
+},
+"energy_level": {
+"score": 3,
+"label": "Energy Level",
+"low": "Couch Potato",
+"high": "High Energy"
+},
+"shedding_level": {
+"score": 3,
+"label": "Shedding Level",
+"low": "No Shedding",
+"high": "Hair Everywhere"
+},
+"coat_grooming_frequency": {
+"score": 3,
+"label": "Coat Grooming Frequency",
+"low": "Monthly",
+"high": "Daily"
+},
+"good_with_other_dogs": {
+"score": 3,
+"label": "Good With Other Dogs",
+"low": "Not Recommended",
+"high": "Good With Other Dogs"
+},
+"trainability_level": {
+"score": 4,
+"label": "Trainability Level",
+"low": "Self-Willed",
+"high": "Eager to Please"
+},
+"good_with_young_children": {
+"score": 3,
+"label": "Good With Young Children",
+"low": "Not Recommended",
+"high": "Good With Children"
+},
+"openness_to_strangers": {
+"score": 4,
+"label": "Openness To Strangers",
+"low": "Reserved",
+"high": "Everyone Is My Best Friend"
+},
+"adaptability_level": {
+"score": 4,
+"label": "Adaptability Level",
+"low": "Lives For Routine",
+"high": "Highly Adaptable"
+},
+"playfulness_level": {
+"score": 4,
+"label": "Playfulness Level",
+"low": "Only When You Want To Play",
+"high": "Non-Stop"
+}
+},
+"coat": "Double, Smooth, Wiry",
+"blurb": "Tipping the scales at no more than 12 pounds, this humanlike toy of complex character has enough personality for 10 ordinary dogs. A sensitive companion for discerning grownups, the Brussels Griffon is smart, devoted, and comically self-important.",
+"health": [
+"Griffs are generally healthy dogs, and responsible breeders screen their stock for health conditions such as heart problems, eye defects such as cataracts, and orthopedic problems such as patella luxation and hip dysplasia.",
+"Like all flat-faced breeds, Brussels Griffons can experience breathing problems in sunny, hot, or humid weather, and usually snore.",
+"As with all breeds, a Griffon's ears should be checked regularly for signs of infection, and the teeth should be brushed often, using a toothpaste designed for dogs."
+],
+"health_issues": [
+"Hip Dysplasia",
+"Patella Luxation",
+"Eye Issues",
+"Dental Disease"
+],
+"quotes": {
+"alone": [
+"A Griffon wants to be with his family, often following his person from room to room, and undesirable behaviors can result if he is regularly left alone for long periods of time.",
+"They are considered “Velcro dogs” and don’t like to be left alone for extended periods of time."
+],
+"house": [
+"As with many toy breeds, though, housebreaking may take some extra time and effort.",
+"As with many toy breeds, Brussels Griffons can take some extra time with potty training and patience is the key."
+],
+"travel": [
+"Like all flat-faced breeds, Brussels Griffons can experience breathing problems in sunny, hot, or humid weather, and usually snore.",
+"Because of their unique physical characteristics, the Brussels Griffon dog breed is often compared to the Ewoks from “Return of the Jedi.” Caring for a Brussels Griffon Brussels Griffons belong to a class of dogs called brachycephalic dogs , which means they have a short snout and flat-faced appearance."
+],
+"cuddle": [
+"If you think that toy dog breeds are docile, pampered lap dogs, you haven't met the Brussels Griffon.",
+"They also love companionship and are known as “Velcro” dogs to their adoring humans."
+],
+"groom_cost": [
+"Many have their hair'¿except for the distinctive beard'¿clipped short, either by their owner or a professional groomer.",
+"Rough-coated Brussels Griffons will have moderate grooming demands, requiring professional grooming every four to eight weeks in addition to occasional baths and weekly brushing."
+],
+"barking": [
+"But expect them to bark when someone knocks at the door ."
+]
+}
+},
+"japanese-chin": {
+"key": "japanese-chin",
+"label": "Japanese Chin",
+"kind": "breed",
+"match": "japanese chin",
+"sources": [
+{
+"name": "American Kennel Club",
+"url": "https://www.akc.org/dog-breeds/japanese-chin/"
+},
+{
+"name": "PetMD",
+"url": "https://www.petmd.com/dog/breeds/japanese-chin"
+}
+],
+"lifespan": "10-12 years",
+"group": "Toy Group",
+"ratings": {
+"affectionate_with_family": {
+"score": 5,
+"label": "Affectionate With Family",
+"low": "Independent",
+"high": "Lovey-Dovey"
+},
+"barking_level": {
+"score": 2,
+"label": "Barking Level",
+"low": "Only To Alert",
+"high": "Very Vocal"
+},
+"energy_level": {
+"score": 3,
+"label": "Energy Level",
+"low": "Couch Potato",
+"high": "High Energy"
+},
+"shedding_level": {
+"score": 3,
+"label": "Shedding Level",
+"low": "No Shedding",
+"high": "Hair Everywhere"
+},
+"coat_grooming_frequency": {
+"score": 2,
+"label": "Coat Grooming Frequency",
+"low": "Monthly",
+"high": "Daily"
+},
+"good_with_other_dogs": {
+"score": 5,
+"label": "Good With Other Dogs",
+"low": "Not Recommended",
+"high": "Good With Other Dogs"
+},
+"trainability_level": {
+"score": 3,
+"label": "Trainability Level",
+"low": "Self-Willed",
+"high": "Eager to Please"
+},
+"good_with_young_children": {
+"score": 3,
+"label": "Good With Young Children",
+"low": "Not Recommended",
+"high": "Good With Children"
+},
+"openness_to_strangers": {
+"score": 3,
+"label": "Openness To Strangers",
+"low": "Reserved",
+"high": "Everyone Is My Best Friend"
+},
+"adaptability_level": {
+"score": 4,
+"label": "Adaptability Level",
+"low": "Lives For Routine",
+"high": "Highly Adaptable"
+},
+"playfulness_level": {
+"score": 3,
+"label": "Playfulness Level",
+"low": "Only When You Want To Play",
+"high": "Non-Stop"
+}
+},
+"coat": "Silky",
+"blurb": "The Japanese Chin is a charming toy companion of silky, profuse coat and an unmistakably aristocratic bearing. Often described as a distinctly 'feline' breed, this bright and amusing lapdog is fastidious, graceful, and generally quiet.",
+"health": [
+"The Japanese Chin is a generally healthy breed, and responsible breeders screen for health concerns such as luxating patellas (slipping kneecaps), cataracts, epilepsy, and early-onset heart murmurs.",
+"Japanese Chin can be affected by a fatal neurological condition called GM2 gangliosidosis, or Tay-Sachs disease; using a DNA test, breeders can identify carriers and plan breedings to prevent the disease from manifesting in their puppies."
+],
+"health_issues": [
+"Brachycephalic Airway Syndrome (BAS)",
+"GM2 Gangliosidosis",
+"Luxating Patella",
+"Cataracts",
+"Entropion",
+"Distichiasis"
+],
+"quotes": {
+"alone": [
+"Japanese Chin Behavior Japanese Chin can display separation anxiety , as these people-oriented pups prefer to be around their family members.",
+"It’s important to train them at an early age so they are not anxious when left alone."
+],
+"house": [
+"This can be done through crate training .",
+"But once you have their attention, Japanese Chin are easy to house train and can learn fun tricks."
+],
+"travel": [
+"Japanese Chin can be affected by a fatal neurological condition called GM2 gangliosidosis, or Tay-Sachs disease; using a DNA test, breeders can identify carriers and plan breedings to prevent the disease from manifesting in their puppies.",
+"Brachycephalic Airway Syndrome (BAS) Japanese Chin are flat-faced (brachycephalic) dogs ."
+],
+"cuddle": [
+"The head is large, the muzzle short, and the round, dark eyes convey, as Chin fans like to say, a 'look of astonishment.' The profuse mane around the neck and shoulders, the plumed tail arching over the back, and the pants or 'culottes' on the hind legs project the elegant, exotic appearance so typical of Asia's royal line of laptop cuddle bugs.",
+"Standing only 8–11 inches tall and weighing no more than 11 pounds, Japanese Chin are the perfect lap dogs."
+],
+"dig_prey": [
+"They also don’t tend to dig."
+],
+"barking": [
+"Chin are not known to bark a lot, but they will let their family know when there’s a stranger nearby or if they hear an unknown sound."
+]
+}
+},
+"italian-greyhound": {
+"key": "italian-greyhound",
+"label": "Italian Greyhound",
+"kind": "breed",
+"match": "italian greyhound",
+"sources": [
+{
+"name": "American Kennel Club",
+"url": "https://www.akc.org/dog-breeds/italian-greyhound/"
+},
+{
+"name": "PetMD",
+"url": "https://www.petmd.com/dog/breeds/italian-greyhound"
+}
+],
+"lifespan": "14-15 years",
+"group": "Toy Group",
+"ratings": {
+"affectionate_with_family": {
+"score": 5,
+"label": "Affectionate With Family",
+"low": "Independent",
+"high": "Lovey-Dovey"
+},
+"barking_level": {
+"score": 3,
+"label": "Barking Level",
+"low": "Only To Alert",
+"high": "Very Vocal"
+},
+"energy_level": {
+"score": 3,
+"label": "Energy Level",
+"low": "Couch Potato",
+"high": "High Energy"
+},
+"shedding_level": {
+"score": 3,
+"label": "Shedding Level",
+"low": "No Shedding",
+"high": "Hair Everywhere"
+},
+"coat_grooming_frequency": {
+"score": 1,
+"label": "Coat Grooming Frequency",
+"low": "Monthly",
+"high": "Daily"
+},
+"good_with_other_dogs": {
+"score": 5,
+"label": "Good With Other Dogs",
+"low": "Not Recommended",
+"high": "Good With Other Dogs"
+},
+"trainability_level": {
+"score": 4,
+"label": "Trainability Level",
+"low": "Self-Willed",
+"high": "Eager to Please"
+},
+"good_with_young_children": {
+"score": 3,
+"label": "Good With Young Children",
+"low": "Not Recommended",
+"high": "Good With Children"
+},
+"openness_to_strangers": {
+"score": 5,
+"label": "Openness To Strangers",
+"low": "Reserved",
+"high": "Everyone Is My Best Friend"
+},
+"adaptability_level": {
+"score": 4,
+"label": "Adaptability Level",
+"low": "Lives For Routine",
+"high": "Highly Adaptable"
+},
+"playfulness_level": {
+"score": 4,
+"label": "Playfulness Level",
+"low": "Only When You Want To Play",
+"high": "Non-Stop"
+}
+},
+"coat": "Smooth",
+"blurb": "A true Greyhound in miniature, the elegant Italian Greyhound is an alert, playful, and highly affectionate toy companion. IGs make decorative couch dogs, but at heart they are flash-and-dash coursing hounds with an instinct for pursuit.",
+"health": [
+"Italian Greyhounds are generally long lived, with a normal lifespan of 13 to 15 years.",
+"Responsible breeders screen for health conditions such as PRA, autoimmune problems, Legg-Calve-Perthes disease and hypothyroidism.",
+"Although the IG is not as delicate as he looks, care must be take to avoid hazardous situations that might result in a broken leg."
+],
+"life_sentence": "The average Italian Greyhound lifespan is 14-15 years. Featured Image: Adobe/Dogs",
+"size_sentence": "Adult Italian Greyhounds stand 13-15 inches tall and weigh 7-14 pounds.",
+"health_issues": [
+"Progressive Retinal Atrophy",
+"Autoimmune Disorders",
+"Legg-Calvé-Perthes Disease",
+"Hypothyroidism"
+],
+"quotes": {
+"travel": [
+"While this disease cannot be prevented or treated, reputable Italian Greyhound breeders will conduct a DNA test to screen for the defective gene in potential carriers."
+],
+"cuddle": [
+"IGs combine the attentiveness of lapdogs with the complexity of ancient, aristocratic hounds.",
+"Bred for centuries to be doting companions and jesters, these high-stepping charmers refuse to be ignored. 'On the whole,' writes an IG expert, 'the breed would much rather be in your lap or bed than on the floor.' They are, though, true sighthounds and will bolt after quick-moving prey at the drop of a cat."
+],
+"dig_prey": [
+"It’s also important to note that Italian Greyhounds have a prey drive, thanks to their history as hunters.",
+"This can be triggered by small, fast-moving animals such as cats, rabbits, or squirrels."
+]
+}
+},
+"coton-de-tulear": {
+"key": "coton-de-tulear",
+"label": "Coton de Tulear",
+"kind": "breed",
+"match": "coton",
+"sources": [
+{
+"name": "American Kennel Club",
+"url": "https://www.akc.org/dog-breeds/coton-de-tulear/"
+},
+{
+"name": "PetMD (reviewed by Barri J. Morrison, DVM)",
+"url": "https://www.petmd.com/dog/breeds/coton-de-tulear"
+}
+],
+"lifespan": "15-19 years",
+"group": "Non-Sporting Group",
+"ratings": {
+"affectionate_with_family": {
+"score": 5,
+"label": "Affectionate With Family",
+"low": "Independent",
+"high": "Lovey-Dovey"
+},
+"barking_level": {
+"score": 1,
+"label": "Barking Level",
+"low": "Only To Alert",
+"high": "Very Vocal"
+},
+"energy_level": {
+"score": 3,
+"label": "Energy Level",
+"low": "Couch Potato",
+"high": "High Energy"
+},
+"shedding_level": {
+"score": 2,
+"label": "Shedding Level",
+"low": "No Shedding",
+"high": "Hair Everywhere"
+},
+"coat_grooming_frequency": {
+"score": 4,
+"label": "Coat Grooming Frequency",
+"low": "Monthly",
+"high": "Daily"
+},
+"good_with_other_dogs": {
+"score": 5,
+"label": "Good With Other Dogs",
+"low": "Not Recommended",
+"high": "Good With Other Dogs"
+},
+"trainability_level": {
+"score": 4,
+"label": "Trainability Level",
+"low": "Self-Willed",
+"high": "Eager to Please"
+},
+"good_with_young_children": {
+"score": 5,
+"label": "Good With Young Children",
+"low": "Not Recommended",
+"high": "Good With Children"
+},
+"openness_to_strangers": {
+"score": 5,
+"label": "Openness To Strangers",
+"low": "Reserved",
+"high": "Everyone Is My Best Friend"
+},
+"adaptability_level": {
+"score": 4,
+"label": "Adaptability Level",
+"low": "Lives For Routine",
+"high": "Highly Adaptable"
+},
+"playfulness_level": {
+"score": 4,
+"label": "Playfulness Level",
+"low": "Only When You Want To Play",
+"high": "Non-Stop"
+}
+},
+"coat": "Wavy, Double",
+"blurb": "The Coton de Tulear, 'Royal Dog of Madagascar,' is a bright, happy-go-lucky companion dog whose favorite activities include clowning, cavorting, and following their special human around the house. The Coton is small but robustly sturdy.",
+"health": [
+"The Coton de Tulear has remained fairly free of genetic health issues.",
+"That is not to say that they do not exist, but that any incidences are of an extremely low percentage.",
+"In the Coton, known incidences are usually in the one- to five-percent range."
+],
+"health_issues": [
+"Luxating Patella",
+"Progressive Retinal Atrophy",
+"Canine Degenerative Myelopathy"
+],
+"quotes": {
+"alone": [
+"They do, however, adore their humans and do best in homes where they are not left alone for long stretches of time.",
+"In fact, a Coton de Tulear can develop separation anxiety if her pet parents leave her alone for more than a few hours at a time."
+],
+"house": [
+"Although their history is somewhat spotty, the dogs likely arrived on the island by ship in the 15th century and bred with local wild dogs."
+],
+"travel": [
+"Cotons also make excellent family pets and travel buddies."
+],
+"cuddle": [
+"Fun Activities for Cotons de Tulear Agility Swimming Fetch Obedience training Cuddling with their pet parents Coton de Tulear Grooming Guide The Coton de Tulear’s fluffy coat is one of the breed’s hallmarks, which is why they’re sometimes called the “cotton ball dog.” But that fluff requires a lot of maintenance to stay soft and free of tangles.",
+"But as long as you have the time to keep up with their grooming—and schedule daily one-on-one playtime and snuggles—your Coton will be happy."
+],
+"dig_prey": [
+"The American Coton Club recommends probiotics and enzymes to help the Coton’s digestive system, as well as fish oil to help maintain that soft, cotton ball-like coat."
+],
+"barking": [
+"Coton fanciers describe them as 'witty' companions 'at times boisterous but never demanding' and 'naturally clownish and lighthearted,' who possess a 'remarkably gentle, sympathetic awareness.' Amusing traits of these long-lived jesters include unique vocalizations and a knack for walking on their hind legs.",
+"These little Madagascan dogs are friendly and adaptable, but they do tend to bark at strange noises or surprising movements."
+]
+}
+},
+"pekingese": {
+"key": "pekingese",
+"label": "Pekingese",
+"kind": "breed",
+"match": "pekingese",
+"sources": [
+{
+"name": "American Kennel Club",
+"url": "https://www.akc.org/dog-breeds/pekingese/"
+},
+{
+"name": "PetMD",
+"url": "https://www.petmd.com/dog/breeds/pekingese"
+}
+],
+"lifespan": "12-14 years",
+"group": "Toy Group",
+"ratings": {
+"affectionate_with_family": {
+"score": 5,
+"label": "Affectionate With Family",
+"low": "Independent",
+"high": "Lovey-Dovey"
+},
+"barking_level": {
+"score": 1,
+"label": "Barking Level",
+"low": "Only To Alert",
+"high": "Very Vocal"
+},
+"energy_level": {
+"score": 3,
+"label": "Energy Level",
+"low": "Couch Potato",
+"high": "High Energy"
+},
+"shedding_level": {
+"score": 3,
+"label": "Shedding Level",
+"low": "No Shedding",
+"high": "Hair Everywhere"
+},
+"coat_grooming_frequency": {
+"score": 3,
+"label": "Coat Grooming Frequency",
+"low": "Monthly",
+"high": "Daily"
+},
+"good_with_other_dogs": {
+"score": 3,
+"label": "Good With Other Dogs",
+"low": "Not Recommended",
+"high": "Good With Other Dogs"
+},
+"trainability_level": {
+"score": 3,
+"label": "Trainability Level",
+"low": "Self-Willed",
+"high": "Eager to Please"
+},
+"good_with_young_children": {
+"score": 3,
+"label": "Good With Young Children",
+"low": "Not Recommended",
+"high": "Good With Children"
+},
+"openness_to_strangers": {
+"score": 3,
+"label": "Openness To Strangers",
+"low": "Reserved",
+"high": "Everyone Is My Best Friend"
+},
+"adaptability_level": {
+"score": 4,
+"label": "Adaptability Level",
+"low": "Lives For Routine",
+"high": "Highly Adaptable"
+},
+"playfulness_level": {
+"score": 4,
+"label": "Playfulness Level",
+"low": "Only When You Want To Play",
+"high": "Non-Stop"
+}
+},
+"coat": "Double",
+"blurb": "The Pekingese, a compact toy companion of regal bearing and a distinctive rolling gait, is one of several breeds created for the ruling classes of ancient China. These are sophisticated dogs of undying loyalty and many subtle delights.",
+"health": [
+"As with all short-faced breeds, it is important to choose a Pekingese with wide-open nostrils on a moderate-sized nose.",
+"Because Pekingese don't have a long muzzle to act as a natural barrier of protection for the eyes, it is important to ensure that your environment is safe for your Peke and that nothing can jab or irritate his eyes.",
+"Pekingese appreciate cold temperatures, and therefore some owners travel with their Pekes on frozen ice packs, or an ice pillow, even for rides in the car, which provides a level of comfort that Pekingese thoroughly enjoy."
+],
+"life_sentence": "The Pekingese lifespan is usually 12–14 years.",
+"health_issues": [
+"Brachycephalic Airway Syndrome",
+"Dry Eye",
+"Progressive Retinal Atrophy",
+"Patellar Luxation",
+"Dental Disease"
+],
+"quotes": {
+"alone": [
+"But because they’re so loving toward their family, some Pekingese can develop separation anxiety when their favorite humans aren’t around."
+],
+"travel": [
+"The large, short-muzzled head is a wider-than-long 'envelope shaped' rectangle, and the eyes are large, dark, and sparkly.",
+"Pekingese appreciate cold temperatures, and therefore some owners travel with their Pekes on frozen ice packs, or an ice pillow, even for rides in the car, which provides a level of comfort that Pekingese thoroughly enjoy."
+],
+"groom_cost": [
+"Most Pekingese with a long coat require professional grooming every six to eight weeks.",
+"To maintain their beautiful, shiny coat, frequent at-home brushing and trips to the groomer are necessary."
+],
+"barking": [
+"Pekingese Behavior Pekingese are alert dogs and have a strong bark for such a small pup.",
+"They might use this insistent bark when they think something is a threat—even if it’s just a neighbor grabbing their mail."
+]
+}
+},
+"corgi": {
+"key": "corgi",
+"label": "Pembroke Welsh Corgi",
+"kind": "breed",
+"match": "corgi|pembroke|cardigan",
+"sources": [
+{
+"name": "American Kennel Club",
+"url": "https://www.akc.org/dog-breeds/pembroke-welsh-corgi/"
+},
+{
+"name": "PetMD (reviewed by Jo Cornett, DVM.)",
+"url": "https://www.petmd.com/dog/breeds/pembroke-welsh-corgi"
+}
+],
+"lifespan": "12-13 years",
+"group": "Herding Group",
+"ratings": {
+"affectionate_with_family": {
+"score": 5,
+"label": "Affectionate With Family",
+"low": "Independent",
+"high": "Lovey-Dovey"
+},
+"barking_level": {
+"score": 4,
+"label": "Barking Level",
+"low": "Only To Alert",
+"high": "Very Vocal"
+},
+"energy_level": {
+"score": 4,
+"label": "Energy Level",
+"low": "Couch Potato",
+"high": "High Energy"
+},
+"shedding_level": {
+"score": 4,
+"label": "Shedding Level",
+"low": "No Shedding",
+"high": "Hair Everywhere"
+},
+"coat_grooming_frequency": {
+"score": 2,
+"label": "Coat Grooming Frequency",
+"low": "Monthly",
+"high": "Daily"
+},
+"good_with_other_dogs": {
+"score": 4,
+"label": "Good With Other Dogs",
+"low": "Not Recommended",
+"high": "Good With Other Dogs"
+},
+"trainability_level": {
+"score": 4,
+"label": "Trainability Level",
+"low": "Self-Willed",
+"high": "Eager to Please"
+},
+"good_with_young_children": {
+"score": 3,
+"label": "Good With Young Children",
+"low": "Not Recommended",
+"high": "Good With Children"
+},
+"openness_to_strangers": {
+"score": 4,
+"label": "Openness To Strangers",
+"low": "Reserved",
+"high": "Everyone Is My Best Friend"
+},
+"adaptability_level": {
+"score": 4,
+"label": "Adaptability Level",
+"low": "Lives For Routine",
+"high": "Highly Adaptable"
+},
+"playfulness_level": {
+"score": 4,
+"label": "Playfulness Level",
+"low": "Only When You Want To Play",
+"high": "Non-Stop"
+}
+},
+"coat": "Double",
+"blurb": "Among the most agreeable of all small housedogs, the Pembroke Welsh Corgi is a strong, athletic, and lively little herder who is affectionate and companionable without being needy. They are one the world's most popular herding breeds.",
+"health": [
+"The Pembroke is typically a healthy breed, and responsible breeders screen their stock for health conditions such as elbow and hip dysplasia, eye disorders, cardiac issues, degenerative myelopathy, and von Willebrand's disease, a bleeding disorder.",
+"As with all breeds, a Pembroke's ears should be checked weekly for signs of infection, and the teeth should be brushed regularly."
+],
+"life_sentence": "The average Pembroke Welsh Corgi lifespan is 12–13 years.",
+"health_issues": [
+"Elbow and Hip Dysplasia",
+"Cataracts",
+"Patent Ductus Arteriosus",
+"Degenerative Myelopathy",
+"Von Willebrand Disease"
+],
+"quotes": {
+"alone": [
+"Exercise and stimulation will also help decrease their tendency to dig and chew if they’re left alone too long or get bored."
+],
+"groom_cost": [
+"Whenever you hear their nails click against the floor when your Corgi walks by, it’s time to grab the nail clippers ."
+],
+"dig_prey": [
+"Probiotics : These are used to improve digestive health, strengthen a dog’s immunity, improve ability to fight disease, help with urinary tract infections, and reduce allergic reactions by decreasing the ability of allergens to absorb into the intestines/bloodstream.",
+"Exercise and stimulation will also help decrease their tendency to dig and chew if they’re left alone too long or get bored."
+],
+"barking": [
+"They are vigilant watchdogs, with acute senses and a 'big dog' bark.",
+"Training can also help reduce your Corgi’s barking habits , which can be a bit excessive."
+]
+}
+},
+"shetland-sheepdog": {
+"key": "shetland-sheepdog",
+"label": "Shetland Sheepdog (Sheltie)",
+"kind": "breed",
+"match": "shetland|sheltie",
+"sources": [
+{
+"name": "American Kennel Club",
+"url": "https://www.akc.org/dog-breeds/shetland-sheepdog/"
+},
+{
+"name": "PetMD",
+"url": "https://www.petmd.com/dog/breeds/shetland-sheepdog"
+}
+],
+"lifespan": "12-14 years",
+"group": "Herding Group",
+"ratings": {
+"affectionate_with_family": {
+"score": 5,
+"label": "Affectionate With Family",
+"low": "Independent",
+"high": "Lovey-Dovey"
+},
+"barking_level": {
+"score": 5,
+"label": "Barking Level",
+"low": "Only To Alert",
+"high": "Very Vocal"
+},
+"energy_level": {
+"score": 4,
+"label": "Energy Level",
+"low": "Couch Potato",
+"high": "High Energy"
+},
+"shedding_level": {
+"score": 3,
+"label": "Shedding Level",
+"low": "No Shedding",
+"high": "Hair Everywhere"
+},
+"coat_grooming_frequency": {
+"score": 3,
+"label": "Coat Grooming Frequency",
+"low": "Monthly",
+"high": "Daily"
+},
+"good_with_other_dogs": {
+"score": 5,
+"label": "Good With Other Dogs",
+"low": "Not Recommended",
+"high": "Good With Other Dogs"
+},
+"trainability_level": {
+"score": 5,
+"label": "Trainability Level",
+"low": "Self-Willed",
+"high": "Eager to Please"
+},
+"good_with_young_children": {
+"score": 5,
+"label": "Good With Young Children",
+"low": "Not Recommended",
+"high": "Good With Children"
+},
+"openness_to_strangers": {
+"score": 2,
+"label": "Openness To Strangers",
+"low": "Reserved",
+"high": "Everyone Is My Best Friend"
+},
+"adaptability_level": {
+"score": 5,
+"label": "Adaptability Level",
+"low": "Lives For Routine",
+"high": "Highly Adaptable"
+},
+"playfulness_level": {
+"score": 5,
+"label": "Playfulness Level",
+"low": "Only When You Want To Play",
+"high": "Non-Stop"
+}
+},
+"coat": "Double",
+"blurb": "The Shetland Sheepdog, also known as the Sheltie, is an extremely intelligent, quick, and obedient herder from Scotland's remote and rugged Shetland Islands. Shelties bear a strong family resemblance to their bigger cousin, the Collie.",
+"health": [
+"Shetland Sheepdogs are generally healthy dogs, and responsible breeders screen their stock for health conditions such as hip dysplasia, thyroid disease, eye diseases, dermatomyositis (Sheltie skin syndrome), von Willebrand's disease (vWD), gallbladder mucoceles, and epilepsy.",
+"Tests are available for many potentially heritable disorders, and minimum health testing of breeding stock is recommended by the breed's national parent club, the American Shetland Sheepdog Association (ASSA)."
+],
+"life_sentence": "The average Sheltie life span is 12–14 years.",
+"health_issues": [
+"Hip Dysplasia",
+"Collie Eye Anomaly",
+"Sheltie Skin Syndrome",
+"Thyroid Disease",
+"Von Willebrand’s Disease",
+"Epilepsy"
+],
+"quotes": {
+"groom_cost": [
+"Bathing is only needed occasionally and may best be done by a professional groomer who can trim out mats, which often form behind ears or under legs."
+],
+"dig_prey": [
+"Keeping them on a leash or inside a fenced yard is crucial with this breed, which will dart after squirrels, rabbits, and even cars."
+],
+"barking": [
+"They like to bark and tend to be reserved toward strangers'¿two qualifications of an excellent watchdog.",
+"They'll let you know someone's at the door by barking, and barking some more. give your shetland sheepdog puppy obedience training and lots of exercise, both physical and mental, keeping in mind that he loves the chase. you'll be rewarded with a smart, playful and loving companion."
+]
+}
+},
+"australian-cattle-dog": {
+"key": "australian-cattle-dog",
+"label": "Australian Cattle Dog (Heeler)",
+"kind": "breed",
+"match": "cattle dog|heeler",
+"sources": [
+{
+"name": "American Kennel Club",
+"url": "https://www.akc.org/dog-breeds/australian-cattle-dog/"
+},
+{
+"name": "PetMD",
+"url": "https://www.petmd.com/dog/breeds/australian-cattle-dog"
+}
+],
+"lifespan": "12-16 years",
+"group": "Herding Group",
+"ratings": {
+"affectionate_with_family": {
+"score": 3,
+"label": "Affectionate With Family",
+"low": "Independent",
+"high": "Lovey-Dovey"
+},
+"barking_level": {
+"score": 1,
+"label": "Barking Level",
+"low": "Only To Alert",
+"high": "Very Vocal"
+},
+"energy_level": {
+"score": 5,
+"label": "Energy Level",
+"low": "Couch Potato",
+"high": "High Energy"
+},
+"shedding_level": {
+"score": 3,
+"label": "Shedding Level",
+"low": "No Shedding",
+"high": "Hair Everywhere"
+},
+"coat_grooming_frequency": {
+"score": 1,
+"label": "Coat Grooming Frequency",
+"low": "Monthly",
+"high": "Daily"
+},
+"good_with_other_dogs": {
+"score": 3,
+"label": "Good With Other Dogs",
+"low": "Not Recommended",
+"high": "Good With Other Dogs"
+},
+"trainability_level": {
+"score": 4,
+"label": "Trainability Level",
+"low": "Self-Willed",
+"high": "Eager to Please"
+},
+"good_with_young_children": {
+"score": 3,
+"label": "Good With Young Children",
+"low": "Not Recommended",
+"high": "Good With Children"
+},
+"openness_to_strangers": {
+"score": 3,
+"label": "Openness To Strangers",
+"low": "Reserved",
+"high": "Everyone Is My Best Friend"
+},
+"adaptability_level": {
+"score": 3,
+"label": "Adaptability Level",
+"low": "Lives For Routine",
+"high": "Highly Adaptable"
+},
+"playfulness_level": {
+"score": 3,
+"label": "Playfulness Level",
+"low": "Only When You Want To Play",
+"high": "Non-Stop"
+}
+},
+"coat": "Double, Smooth",
+"blurb": "The compact but muscular Australian Cattle Dog, also called Blue or Red Heeler or Queensland Heeler, is related to Australia's famous wild dog, the Dingo. These resilient herders are intelligent enough to routinely outsmart their owners. Standing between 17 to 20 inches at the shoulder, the Australian Cattle Dog is a sturdy, hard-muscled herder of strength and agility. The ACD is born with a white coat that turns either blue-gray or red. Both coat colors may feature distinctive mottling or speckling patterns. ACDs have immense work drive and excel at controlling and, of course, moving livestock. Their boundless energy and supple gait make them excellent running partners. ACDs are true-blue loyal, famously smart, tenacious, ever alert, and may be wary of strangers. If an ACD isn't challenged, it easily becomes bored and may get into mischief. It is recommended that ACD owners participate with these versatile dogs in some work, sport, or regular exercise to keep them mentally and physically fit.",
+"health": [
+"A responsible breeder will screen breeding stock for health conditions such as deafness; progressive retinal atrophy, or PRA, which causes vision loss; and hip dysplasia.",
+"An ACD's ears should be checked regularly to remove foreign matter and avoid a buildup of wax, and his teeth should be brushed regularly."
+],
+"health_issues": [
+"Eye Issues",
+"Deafness",
+"Orthopedic Issues"
+],
+"quotes": {
+"alone": [
+"When not properly stimulated mentally or physically, Australian Cattle Dogs can act out with destructive behaviors, or they may develop conditions like separation anxiety .",
+"This can progress to severe separation anxiety that impacts the lives of both the dog and pet parent."
+],
+"groom_cost": [
+"Twice per year, they will shed their dense undercoats and can benefit from blowout by a professional groomer or bather."
+]
+}
+},
+"australian-shepherd": {
+"key": "australian-shepherd",
+"label": "Australian Shepherd",
+"kind": "breed",
+"match": "australian shepherd|aussie",
+"sources": [
+{
+"name": "American Kennel Club",
+"url": "https://www.akc.org/dog-breeds/australian-shepherd/"
+},
+{
+"name": "PetMD (reviewed by Jennifer Coates, DVM)",
+"url": "https://www.petmd.com/dog/breeds/australian-shepherd"
+}
+],
+"lifespan": "12-15 years",
+"group": "Herding Group",
+"ratings": {
+"affectionate_with_family": {
+"score": 3,
+"label": "Affectionate With Family",
+"low": "Independent",
+"high": "Lovey-Dovey"
+},
+"barking_level": {
+"score": 3,
+"label": "Barking Level",
+"low": "Only To Alert",
+"high": "Very Vocal"
+},
+"energy_level": {
+"score": 5,
+"label": "Energy Level",
+"low": "Couch Potato",
+"high": "High Energy"
+},
+"shedding_level": {
+"score": 3,
+"label": "Shedding Level",
+"low": "No Shedding",
+"high": "Hair Everywhere"
+},
+"coat_grooming_frequency": {
+"score": 2,
+"label": "Coat Grooming Frequency",
+"low": "Monthly",
+"high": "Daily"
+},
+"good_with_other_dogs": {
+"score": 3,
+"label": "Good With Other Dogs",
+"low": "Not Recommended",
+"high": "Good With Other Dogs"
+},
+"trainability_level": {
+"score": 5,
+"label": "Trainability Level",
+"low": "Self-Willed",
+"high": "Eager to Please"
+},
+"good_with_young_children": {
+"score": 5,
+"label": "Good With Young Children",
+"low": "Not Recommended",
+"high": "Good With Children"
+},
+"openness_to_strangers": {
+"score": 3,
+"label": "Openness To Strangers",
+"low": "Reserved",
+"high": "Everyone Is My Best Friend"
+},
+"adaptability_level": {
+"score": 3,
+"label": "Adaptability Level",
+"low": "Lives For Routine",
+"high": "Highly Adaptable"
+},
+"playfulness_level": {
+"score": 4,
+"label": "Playfulness Level",
+"low": "Only When You Want To Play",
+"high": "Non-Stop"
+}
+},
+"coat": "Double",
+"blurb": "The Australian Shepherd, a lean, tough ranch dog, is one of those 'only in America' stories: a European breed perfected in California by way of Australia. Fixtures on the rodeo circuit, they are closely associated with the cowboy life.",
+"health": [
+"Aussies are generally healthy dogs, and a responsible breeder will test breeding stock for health concerns such as hip dysplasia, epilepsy, cataracts and certain forms of cancer.",
+"An Aussie's ears should be checked regularly to remove foreign matter and avoid a buildup of wax, and his teeth should be brushed regularly."
+],
+"life_sentence": "The average Australian Shepherd lifespan is 12–15 years.",
+"size_sentence": "Australian Shepherds are medium-sized dogs, standing 18–24 inches tall and weighing between 40 and 65 pounds. There are also Miniature American Shepherds, a breed that looks like mini Australian Shepherds. These dogs don’t grow larger than 18 inches tall and weigh 20–40 pounds.",
+"health_issues": [
+"Hip and Elbow Dysplasia",
+"Progressive Retinal Atrophy",
+"Collie Eye Anomaly",
+"Hereditary Cataracts",
+"Iris Coloboma",
+"Epilepsy"
+],
+"quotes": {
+"alone": [
+"In some cases, this attachment to their favorite humans can develop into separation anxiety ."
+],
+"cuddle": [
+"While some dogs want nothing more than to curl up in your lap, the Australian Shepherd is ready to get to work.",
+"They are also very loyal and attentive to their family, so it’s not uncommon for them to become a shadow and follow their pet parents around as much as possible."
+],
+"dig_prey": [
+"Due to their herding background, Australian Shepherds can have a strong prey drive and love games like fetch .",
+"But know that their innate herding tendencies may still result in their attempting to herd other small animals and children if this behavior is not redirected."
+]
+}
+},
+"jindo": {
+"key": "jindo",
+"label": "Korean Jindo",
+"kind": "breed",
+"match": "jindo",
+"sources": [
+{
+"name": "PetMD (reviewed by Tiffany Tupler, DVM, CBCC-KA)",
+"url": "https://www.petmd.com/dog/breeds/jindo"
+}
+],
+"health_issues": [
+"Discoid Lupus Erythematosus",
+"Hypothyroidism"
+],
+"quotes": {
+"alone": [
+"Jindo Behavior Because they are highly intelligent, Jindos are highly susceptible to anxiety—especially separation anxiety.",
+"Jindos should not be left alone for long periods."
+],
+"travel": [
+"The Jindo’s temperament makes them prone to anxiety, which can make traveling and meeting new people stressful for them."
+],
+"cuddle": [
+"Jindos love their humans and enjoy being active with them, but they aren’t known for being particularly cuddly and affectionate."
+],
+"dig_prey": [
+"All dogs are treasures, but the loyal and dignified Korean Jindo is a designated national treasure in its country of origin.",
+"Caring for a Jindo Hunting and sporting breeds, such as the Jindo, have strong prey drives that can go beyond play."
+],
+"barking": [
+"Bored, anxious Jindo dogs may use their smarts to escape or may exhibit unwanted behaviors like barking and chewing .",
+"Any dog can bark a lot—more than breed, training and socialization affect how much a dog barks."
+]
+}
+},
+"labrador-retriever": {
+"key": "labrador-retriever",
+"label": "Labrador Retriever",
+"kind": "breed",
+"match": "labrador|\\blab\\b",
+"sources": [
+{
+"name": "American Kennel Club",
+"url": "https://www.akc.org/dog-breeds/labrador-retriever/"
+},
+{
+"name": "PetMD (reviewed by Jennifer Coates, DVM)",
+"url": "https://www.petmd.com/dog/breeds/labrador-retriever"
+}
+],
+"lifespan": "11-13 years",
+"group": "Sporting Group",
+"ratings": {
+"affectionate_with_family": {
+"score": 5,
+"label": "Affectionate With Family",
+"low": "Independent",
+"high": "Lovey-Dovey"
+},
+"barking_level": {
+"score": 3,
+"label": "Barking Level",
+"low": "Only To Alert",
+"high": "Very Vocal"
+},
+"energy_level": {
+"score": 5,
+"label": "Energy Level",
+"low": "Couch Potato",
+"high": "High Energy"
+},
+"shedding_level": {
+"score": 4,
+"label": "Shedding Level",
+"low": "No Shedding",
+"high": "Hair Everywhere"
+},
+"coat_grooming_frequency": {
+"score": 2,
+"label": "Coat Grooming Frequency",
+"low": "Monthly",
+"high": "Daily"
+},
+"good_with_other_dogs": {
+"score": 5,
+"label": "Good With Other Dogs",
+"low": "Not Recommended",
+"high": "Good With Other Dogs"
+},
+"trainability_level": {
+"score": 5,
+"label": "Trainability Level",
+"low": "Self-Willed",
+"high": "Eager to Please"
+},
+"good_with_young_children": {
+"score": 5,
+"label": "Good With Young Children",
+"low": "Not Recommended",
+"high": "Good With Children"
+},
+"openness_to_strangers": {
+"score": 5,
+"label": "Openness To Strangers",
+"low": "Reserved",
+"high": "Everyone Is My Best Friend"
+},
+"adaptability_level": {
+"score": 5,
+"label": "Adaptability Level",
+"low": "Lives For Routine",
+"high": "Highly Adaptable"
+},
+"playfulness_level": {
+"score": 5,
+"label": "Playfulness Level",
+"low": "Only When You Want To Play",
+"high": "Non-Stop"
+}
+},
+"coat": "Double",
+"blurb": "The sweet-faced, lovable Labrador Retriever is one of America's most popular dog breeds, year after year. Labs are friendly, outgoing, and high-spirited companions who have more than enough affection to go around for a family looking for a medium-to-large dog.",
+"health": [
+"Labs are healthy dogs overall, and a responsible breeder screens breeding stock for conditions such as elbow and hip dysplasia, heart disorders, hereditary myopathy (muscle weakness), and eye conditions, including progressive retinal atrophy.",
+"A condition called exercise induced collapse (EIC) can occur in some young adult Labs; a DNA test allows breeders to identify carriers and plan breedings to avoid producing the disease.",
+"Like other large, deep-chested dogs, Labs can develop a life-threatening stomach condition called bloat."
+],
+"life_sentence": "The typical Labrador Retriever lifespan is 11–13 years.",
+"health_issues": [
+"Ear Infections",
+"Tricuspid Valve Dysplasia",
+"Elbow Dysplasia",
+"Hip Dysplasia",
+"Centronuclear Myopathy",
+"Exercise-Induced Collapse"
+],
+"quotes": {
+"travel": [
+"A condition called exercise induced collapse (EIC) can occur in some young adult Labs; a DNA test allows breeders to identify carriers and plan breedings to avoid producing the disease."
+]
+}
+},
+"border-collie": {
+"key": "border-collie",
+"label": "Border Collie",
+"kind": "breed",
+"match": "border collie",
+"sources": [
+{
+"name": "American Kennel Club",
+"url": "https://www.akc.org/dog-breeds/border-collie/"
+},
+{
+"name": "PetMD (reviewed by Barri J. Morrison, DVM)",
+"url": "https://www.petmd.com/dog/breeds/border-collie"
+}
+],
+"lifespan": "12-15 years",
+"group": "Herding Group",
+"ratings": {
+"affectionate_with_family": {
+"score": 5,
+"label": "Affectionate With Family",
+"low": "Independent",
+"high": "Lovey-Dovey"
+},
+"barking_level": {
+"score": 4,
+"label": "Barking Level",
+"low": "Only To Alert",
+"high": "Very Vocal"
+},
+"energy_level": {
+"score": 5,
+"label": "Energy Level",
+"low": "Couch Potato",
+"high": "High Energy"
+},
+"shedding_level": {
+"score": 3,
+"label": "Shedding Level",
+"low": "No Shedding",
+"high": "Hair Everywhere"
+},
+"coat_grooming_frequency": {
+"score": 3,
+"label": "Coat Grooming Frequency",
+"low": "Monthly",
+"high": "Daily"
+},
+"good_with_other_dogs": {
+"score": 3,
+"label": "Good With Other Dogs",
+"low": "Not Recommended",
+"high": "Good With Other Dogs"
+},
+"trainability_level": {
+"score": 5,
+"label": "Trainability Level",
+"low": "Self-Willed",
+"high": "Eager to Please"
+},
+"good_with_young_children": {
+"score": 3,
+"label": "Good With Young Children",
+"low": "Not Recommended",
+"high": "Good With Children"
+},
+"openness_to_strangers": {
+"score": 4,
+"label": "Openness To Strangers",
+"low": "Reserved",
+"high": "Everyone Is My Best Friend"
+},
+"adaptability_level": {
+"score": 5,
+"label": "Adaptability Level",
+"low": "Lives For Routine",
+"high": "Highly Adaptable"
+},
+"playfulness_level": {
+"score": 5,
+"label": "Playfulness Level",
+"low": "Only When You Want To Play",
+"high": "Non-Stop"
+}
+},
+"coat": "Wavy, Double",
+"blurb": "A remarkably bright workaholic, the Border Collie is an amazing dog'¿maybe a bit too amazing for owners without the time, energy, or means to keep it occupied. These energetic dogs will settle down for cuddle time when the workday is done.",
+"health": [
+"The Border Collie is generally a very hardy and healthy breed, and a responsible breeder will screen breeding stock for health conditions such as hip dysplasia, progressive renal atrophy, deafness, epilepsy, collie eye anomaly, neuronal ceroid lipofuscinosis, and trapped neutrophil syndrome.",
+"A BC's ears should be checked regularly for signs of infection, and the teeth should be brushed regularly."
+],
+"life_sentence": "The average Border Collie lifespan is 12–15 years.",
+"health_issues": [
+"Hip Dysplasia",
+"Epilepsy",
+"Collie Eye Anomaly",
+"Multidrug Resistance Mutation (MDR1)",
+"Trapped Neutrophil Syndrome (TNS)",
+"Neuronal Ceroid Lipofuscinosis (CL)"
+],
+"quotes": {
+"travel": [
+"Clearly, this is a breed for an active owner, and not for someone who prefers to stay indoors or who travels away from home frequently."
+],
+"dig_prey": [
+"If you don’t provide a Border Collie with something productive to do, they may turn to more destructive forms of entertainment, like chewing your furniture or digging in your yard .",
+"Without proper training or consistent mental stimulation, Border Collies can develop behavioral issues such as trying to herd children, chewing, or digging."
+],
+"barking": [
+"Border Collies may also bark excessively when bored or frustrated, so be prepared to always have an appropriate activity ready to keep them entertained."
+]
+}
+},
+"husky": {
+"key": "husky",
+"label": "Siberian Husky",
+"kind": "breed",
+"match": "husky",
+"sources": [
+{
+"name": "American Kennel Club",
+"url": "https://www.akc.org/dog-breeds/siberian-husky/"
+},
+{
+"name": "PetMD (reviewed by Jo Cornett, DVM.)",
+"url": "https://www.petmd.com/dog/breeds/siberian-husky"
+}
+],
+"lifespan": "12-14 years",
+"group": "Working Group",
+"ratings": {
+"affectionate_with_family": {
+"score": 5,
+"label": "Affectionate With Family",
+"low": "Independent",
+"high": "Lovey-Dovey"
+},
+"barking_level": {
+"score": 5,
+"label": "Barking Level",
+"low": "Only To Alert",
+"high": "Very Vocal"
+},
+"energy_level": {
+"score": 5,
+"label": "Energy Level",
+"low": "Couch Potato",
+"high": "High Energy"
+},
+"shedding_level": {
+"score": 4,
+"label": "Shedding Level",
+"low": "No Shedding",
+"high": "Hair Everywhere"
+},
+"coat_grooming_frequency": {
+"score": 2,
+"label": "Coat Grooming Frequency",
+"low": "Monthly",
+"high": "Daily"
+},
+"good_with_other_dogs": {
+"score": 5,
+"label": "Good With Other Dogs",
+"low": "Not Recommended",
+"high": "Good With Other Dogs"
+},
+"trainability_level": {
+"score": 3,
+"label": "Trainability Level",
+"low": "Self-Willed",
+"high": "Eager to Please"
+},
+"good_with_young_children": {
+"score": 5,
+"label": "Good With Young Children",
+"low": "Not Recommended",
+"high": "Good With Children"
+},
+"openness_to_strangers": {
+"score": 5,
+"label": "Openness To Strangers",
+"low": "Reserved",
+"high": "Everyone Is My Best Friend"
+},
+"adaptability_level": {
+"score": 4,
+"label": "Adaptability Level",
+"low": "Lives For Routine",
+"high": "Highly Adaptable"
+},
+"playfulness_level": {
+"score": 5,
+"label": "Playfulness Level",
+"low": "Only When You Want To Play",
+"high": "Non-Stop"
+}
+},
+"coat": "Double",
+"blurb": "Siberian Husky, a thickly coated, compact sled dog of medium size and great endurance, was developed to work in packs, pulling light loads at moderate speeds over vast frozen expanses. Sibes are friendly, fastidious, and dignified.",
+"health": [
+"Siberian Huskies are generally a healthy, relatively long-lived breed and can still be quite active into its senior years.",
+"While as in all breeds there are some health issues, such as cancer and arthritis, the majority of Siberian Huskies are healthy dogs.",
+"The incidence of hip dysplasia and eye disease is relatively low as is the incidence of two newly discovered neurologic diseases."
+],
+"life_sentence": "The typical lifespan of a Husky is 12–14 years.",
+"health_issues": [
+"Cataracts",
+"Progressive Retinal Atrophy (PRA)",
+"Corneal Dystrophy",
+"Hypothyroidism",
+"Hip Dysplasia"
+],
+"quotes": {
+"alone": [
+"Siberians are very social, and regularly need the company of their people or other dogs; they are not suited to being left alone all day."
+],
+"dig_prey": [
+"These are energetic dogs who can't resist chasing small animals, so secure running room is a must.",
+"Bored Siberian Huskies have a reputation for being destructive indoors, digging holes outside , and escaping yards to run freely."
+],
+"barking": [
+"They are very vocal dogs and can be expected to howl , sing, and bark .",
+"They’re smart, outgoing, and tend to be independent thinkers, which can easily lead to behavior problems—such as excessive barking and chewing up your furniture —if not corrected early as a puppy."
+]
+}
+},
+"maltipoo": {
+"key": "maltipoo",
+"label": "Maltipoo (Maltese x Poodle)",
+"kind": "cross",
+"match": "maltipoo|malti-poo",
+"sources": [
+{
+"name": "PetMD (reviewed by Jennifer Coates, DVM)",
+"url": "https://www.petmd.com/dog/breeds/maltipoo"
+}
+],
+"life_sentence": "The average Maltipoo lifespan is 13–16 years. This is the typical lifespan for small dogs .",
+"size_sentence": "Maltipoos are small dogs that only grow to stand 8-14 inches tall and weigh about 10–20 pounds.",
+"health_issues": [
+"Patellar Luxation",
+"Dental Disease",
+"Legg-Calve-Perthes Disease",
+"Epilepsy"
+],
+"quotes": {
+"alone": [
+"While Maltipoos make great companions for single people or families, they can experience separation anxiety if left alone for too long.",
+"They do best in homes where they are surrounded by their families most of the day and, if they must be left alone for a bit, they should be crate-trained to help them feel safe."
+],
+"house": [
+"They do best in homes where they are surrounded by their families most of the day and, if they must be left alone for a bit, they should be crate-trained to help them feel safe."
+],
+"travel": [
+"These little Maltese-Poodle mixes can be particularly barky and will let you know when there is anything outside, from the mail carrier to a neighborhood squirrel."
+],
+"groom_cost": [
+"Skin Care To ensure that your Maltipoo’s skin remains healthy, get them professionally groomed every four to six weeks.",
+"Pet parents who want a lighter routine can enlist a groomer to give their dog a cute Maltipoo haircut like the short, so-called “puppy cut.” This makes their coat easier to maintain, but they will still need regular trips to the groomer for face framing, nail trims , and other upkeep."
+],
+"barking": [
+"But they also don’t know just how small and cute they really are: Maltipoos often try to act like a watchdog, barking to alert their family if they see or hear something unfamiliar.",
+"These little Maltese-Poodle mixes can be particularly barky and will let you know when there is anything outside, from the mail carrier to a neighborhood squirrel."
+]
+}
+},
+"yorkipoo": {
+"key": "yorkipoo",
+"label": "Yorkipoo (Yorkie x Poodle)",
+"kind": "cross",
+"match": "yorki?e? ?-?poo",
+"sources": [
+{
+"name": "PetMD (reviewed by Jennifer Coates, DVM)",
+"url": "https://www.petmd.com/dog/breeds/yorkiepoo"
+}
+],
+"life_sentence": "The average Yorkiepoo lifespan is 10–15 years. Pet parents can help their Yorkiepoo enjoy a long, healthy life by providing plenty of affection and playtime, a nutritious and balanced diet, and daily exercise.",
+"health_issues": [
+"Dental Issues",
+"Luxating Patella",
+"Tracheal Collapse",
+"Endocrine Diseases",
+"Eye Problems"
+],
+"quotes": {
+"alone": [
+"However, those who welcome a Yorkie-Poodle mix into their family should be prepared to provide their canine with early positive reinforcement training , and regular mental and physical stimulation to minimize behavioral issues that can pop up, such as excessive barking and separation anxiety .",
+"“A Yorkiepoo just might be slightly more complicated, and you might have to be extraordinarily consistent.” Yorkiepoos can be independent but usually adore spending time with their families, so it’s best not to leave them home alone for too long."
+],
+"cuddle": [
+"These canines quickly won the hearts of pet parents for their sassy personalities, affectionate natures, and cuddle-friendly appearances.",
+"“Socialization and obedience training are also crucial to help them develop into well-behaved and self-assured canines.” Fun Activities for Yorkiepoos Walking Playing fetch Going to the dog park Tug-of-war Games of chase Obedience training Puzzle games Cuddle time Yorkiepoo Grooming Guide Regular brushing, washing, and hair trimming are all essential parts of a Yorkiepoo’s grooming regimen."
+],
+"groom_cost": [
+"Yorkiepoos also require a routine hair care regimen, including consistent brushing and visits to the professional groomer .",
+"Nichols urges pet parents to brush their pups daily (something they can even be trained to enjoy, especially if you start when your Yorkiepoo is a puppy) and take them to the groomer every four to six weeks."
+],
+"barking": [
+"However, those who welcome a Yorkie-Poodle mix into their family should be prepared to provide their canine with early positive reinforcement training , and regular mental and physical stimulation to minimize behavioral issues that can pop up, such as excessive barking and separation anxiety .",
+"To prevent excess barking, Dr."
+]
+}
+},
+"cockapoo": {
+"key": "cockapoo",
+"label": "Cockapoo (Cocker Spaniel x Poodle)",
+"kind": "cross",
+"match": "cockapoo|cockerpoo",
+"sources": [
+{
+"name": "PetMD (reviewed by Barri J. Morrison, DVM)",
+"url": "https://www.petmd.com/dog/breeds/cockapoo"
+}
+],
+"life_sentence": "Cockapoos live 12-15 years. Though they can have a long lifespan , the exact length of their life depends on factors including their overall health, care, and lifestyle.",
+"size_sentence": "Typically, Cockapoos weigh between 15-22 pounds and stand 10-18 inches. Of course, the specific size of a Cockapoo depends on their type. Toy Cockapoos (who have a Toy Poodle parent) stand 10 inches or less and weigh less than 12 pounds. Miniature Cockapoos (with a Miniature Poodle parent) generally stand around 10 inches or more and weigh about 12 pounds. Standard Cockapoos (bred from a Standard Poodle parent) stand 15 inches or higher and weigh over 20 pounds.",
+"health_issues": [
+"Cataracts",
+"Glaucoma",
+"Progressive Retinal Atrophy (PRA)",
+"Hip dysplasia",
+"Obesity"
+],
+"quotes": {
+"alone": [
+"Cockapoos are known to be quiet dogs and do not bark often, but they can be a bit anxious and develop separation anxiety .",
+"Some may bark in reaction to something (like the mail carrier approaching the house) or when they’re left alone for a long time."
+],
+"travel": [
+"Some may bark in reaction to something (like the mail carrier approaching the house) or when they’re left alone for a long time."
+],
+"groom_cost": [
+"Cockapoos also need their nails clipped about every six weeks—or whenever you hear their nails hitting the ground.",
+"No matter their color or fur texture, Cockapoos will likely need to see a professional groomer every 4-6 weeks to keep their hair tidy and free of matting."
+],
+"barking": [
+"Cockapoos are known to be quiet dogs and do not bark often, but they can be a bit anxious and develop separation anxiety .",
+"Some may bark in reaction to something (like the mail carrier approaching the house) or when they’re left alone for a long time."
+]
+}
+},
+"cavapoo": {
+"key": "cavapoo",
+"label": "Cavapoo (Cavalier x Poodle)",
+"kind": "cross",
+"match": "cavapoo|cavoodle",
+"sources": [
+{
+"name": "PetMD (reviewed by Jennifer Coates, DVM)",
+"url": "https://www.petmd.com/dog/breeds/cavapoo"
+}
+],
+"life_sentence": "This little dog has an impressive lifespan that typically ranges 12–15 years.",
+"size_sentence": "The Cavapoo is a relatively small breed that’s usually 8–25 pounds and 9–14 inches tall. The Poodle side of this mix can be a Miniature Poodle or Toy Poodle, which can affect the size of your full-grown Cavapoo.",
+"health_issues": [
+"Hip Dysplasia",
+"Patellar Luxation",
+"Eye Conditions",
+"Syringomyelia and Chiari-like Malformation (CLM)",
+"Dental Problems",
+"Heart Disease"
+],
+"quotes": {
+"alone": [
+"And because they love being with their people so much, separation anxiety can be an issue if not addressed early on.",
+"However, many Cavapoos will receive all necessary nutrients from their food alone."
+],
+"house": [
+"Increasing exercise and crate training your Cavapoo puppy can also help dogs with mild anxiety."
+],
+"cuddle": [
+"Equal parts cute, cuddly, and clever, the Cavapoo is a small (8–25 pound) crossbreed between the Cavalier King Charles Spaniel and a Miniature Poodle or Toy Poodle .",
+"Fun Activities for Cavapoos Learning tricks Obedience training Therapy dog work Neighborhood walks Food puzzles Fetch Cuddling at home Cavapoo Grooming Guide “Cavapoos have a low-shedding coat that requires regular grooming to prevent matting and tangling ,” Kong says."
+],
+"groom_cost": [
+"Nail Care Many Cavapoos will need to have their nails trimmed every four to six weeks.",
+"Using a nail clipper designed for small dogs or an adjustable nail grinder helps make the task easier."
+],
+"barking": [
+"Cavapoo Behavior The potential for separation anxiety—which can lead to undesirable behaviors such as chewing or barking —is the biggest consideration with this breed."
+]
+}
+},
+"shih-poo": {
+"key": "shih-poo",
+"label": "Shih-Poo (Shih Tzu x Poodle)",
+"kind": "cross",
+"match": "shih-?poo|shihpoo",
+"sources": [
+{
+"name": "PetMD (reviewed by Veronica Higgs, DVM)",
+"url": "https://www.petmd.com/dog/breeds/shih-poo"
+}
+],
+"life_sentence": "The average Shih-poo lifespan is anywhere between 10 and 18 years. Featured Image: iStock/Roon Z/Wirestock",
+"health_issues": [
+"Hip Dysplasia",
+"Patellar Luxation",
+"Periodontal Disease",
+"Eye Problems",
+"Von Willebrand Disease",
+"Legg-Calvé-Perthes Disease"
+],
+"quotes": {
+"alone": [
+"You’re not going to do that alone."
+],
+"groom_cost": [
+"Coat Care Expect your pup to require daily brushing and a trip to the groomer every one to two months.",
+"Shorter haircuts can make your brushing duties easier."
+],
+"barking": [
+"Boredom can lead to unwanted behaviors like barking and chewing ."
+]
+}
+},
+"labradoodle": {
+"key": "labradoodle",
+"label": "Labradoodle (Lab x Poodle)",
+"kind": "cross",
+"match": "labradoodle",
+"sources": [
+{
+"name": "PetMD (reviewed by Jo Cornett, DVM.)",
+"url": "https://www.petmd.com/dog/breeds/labradoodle"
+}
+],
+"life_sentence": "The typical lifespan of a Labradoodle is 12–15 years. But for the pups to live long, healthy, and happy lives, you must be dedicated to supplying the best care, including a nutritious and balanced diet, plenty of time and attention, and daily exercise.",
+"size_sentence": "The average Labradoodle size is 50–75 pounds and 24 inches tall. Mini Labradoodles weigh 30 pounds, max.",
+"health_issues": [
+"Eye Issues",
+"Hip Dysplasia",
+"Heart Disease"
+],
+"quotes": {
+"alone": [
+"“Rushed introductions can lead to issues, so work with a trainer if you have any questions to make sure it goes as smoothly as possible.” Labradoodle Behavior Labradoodles adore company and relish time spent with their humans, but hate being left alone for long periods of time.",
+"Crate training your puppy and giving them interactive toys when you’re gone may prevent a Labradoodle from developing separation anxiety ."
+],
+"house": [
+"Crate training your puppy and giving them interactive toys when you’re gone may prevent a Labradoodle from developing separation anxiety ."
+],
+"groom_cost": [
+"“Some have tight curls while some have loose, flowing locks of hair,” says Katlin Primrose, CAPG, CSP, a groomer and veterinary technician in Calgary, Canada.",
+"While the breed is favored for having low-shedding levels, the dogs’ coats require a high-maintenance care routine that involves regular brushing and visits to a professional groomer."
+],
+"barking": [
+"These dogs are not known to be excessive barkers , but the right amount of training and exercise is required to ensure they learn to behave appropriately."
+]
+}
+},
+"goldendoodle": {
+"key": "goldendoodle",
+"label": "Goldendoodle (Golden x Poodle)",
+"kind": "cross",
+"match": "goldendoodle",
+"sources": [
+{
+"name": "PetMD (reviewed by Jo Cornett, DVM.)",
+"url": "https://www.petmd.com/dog/breeds/goldendoodle"
+}
+],
+"life_sentence": "On average, the lifespan of a Goldendoodle is 10–15 years. Because small dog breeds tend to live longer than bigger dogs , Miniature Goldendoodles typically live longer than big Goldendoodles.",
+"health_issues": [
+"Hip Dysplasia",
+"Heart Disease",
+"Eye Issues",
+"Gastric Dilatation-Volvulus (GDV)"
+],
+"quotes": {
+"alone": [
+"While they can live happily with other dogs, cats, and children, the pups can also be prone to separation anxiety .",
+"That’s why pet parents must make sure their Goldendoodle gets plenty of social activity every day and avoid leaving them alone at home for long periods of time (more than eight hours)."
+],
+"house": [
+"Crate training and hiring a pet sitter or dog walker can help with separation anxiety."
+],
+"cuddle": [
+"Fun Activities for Goldendoodles Walking Obedience Running Hiking Fetch Swimming Dock diving Tug-of-war Agility training Rally Hunting Cuddling with family Goldendoodle Grooming Guide Because they’re a mix of Golden Retriever and Poodle, Goldendoodles are known for their beautiful curly (or wavy!) coat that sheds minimally."
+],
+"groom_cost": [
+"But Goldendoodle pups require a high-maintenance hair care routine, including regular brushing and appointments with a professional groomer."
+],
+"barking": [
+"While these laid-back canines aren’t big barkers, they can become vocal to alert their humans ."
+]
+}
+},
+"puggle": {
+"key": "puggle",
+"label": "Puggle (Pug x Beagle)",
+"kind": "cross",
+"match": "puggle",
+"sources": [
+{
+"name": "PetMD (reviewed by Barri J. Morrison, DVM)",
+"url": "https://www.petmd.com/dog/breeds/puggle"
+}
+],
+"life_sentence": "Pugs have a lifespan of 13–15 years, and Beagles have a lifespan of 10–15 years. Thus, we can reasonably expect the lifespan of a Puggle to be 10–15 years.",
+"health_issues": [
+"Hip Dysplasia",
+"Necrotizing Meningoencephalitis",
+"Musladin-Lueke Syndrome",
+"Patellar Luxation",
+"Autoimmune Thyroiditis",
+"Eye Problems"
+],
+"quotes": {
+"alone": [
+"Neither dog is well suited to long stretches of alone time.",
+"When left alone for long periods, Puggles can become bored and lonely and may act out."
+],
+"travel": [
+"Brachycephaly “Brachycephalic” refers to breeds, such as Pugs, that have a flattened face.",
+"This unique facial structure can predispose brachycephalic dogs to a wide range of issues, including breathing problems , digestive issues, eye diseases, birthing issues, spinal malformations, exercise and heat intolerance, sleeping problems, skin and ear diseases, and dental disease."
+],
+"cuddle": [
+"Generally speaking, Puggles are small enough to be lap dogs (14–30 pounds) but are far too full of energy and intelligence to spend their days lounging.",
+"While it wouldn’t be accurate to call this Pug-Beagle mix a couch potato because they need to work their mind and body each day, they make an excellent cuddling companion after playtime."
+],
+"dig_prey": [
+"Despite their rather dignified look and regal history as the companions of Chinese emperors, these squishy-faced dogs are known for having a sense of humor.",
+"This unique facial structure can predispose brachycephalic dogs to a wide range of issues, including breathing problems , digestive issues, eye diseases, birthing issues, spinal malformations, exercise and heat intolerance, sleeping problems, skin and ear diseases, and dental disease."
+],
+"barking": [
+"Unwanted behaviors such as excessive barking , chewing , and house soiling can be a sign of unmet needs.",
+"Both Pugs and Beagles are talkative breeds, with the latter being especially vocal."
+]
+}
+},
+"morkie": {
+"key": "morkie",
+"label": "Morkie (Maltese x Yorkie)",
+"kind": "cross",
+"match": "morkie",
+"sources": [
+{
+"name": "PetMD (reviewed by Sarah Wooten, DVM)",
+"url": "https://www.petmd.com/dog/breeds/morkie"
+}
+],
+"life_sentence": "As is the case with most small dogs, the typical Morkie lifespan is long. These dogs generally live 11–15 years.",
+"size_sentence": "Adult, full-grown Morkies are nonetheless tiny. These compact companions max out at 7 pounds and are about 9 inches tall.",
+"health_issues": [
+"Patellar Luxation",
+"Periodontal Disease",
+"Portosystemic Shunts",
+"Patent Ductus Arteriosus",
+"Tracheal Collapse"
+],
+"quotes": {
+"alone": [
+"They can get bored, stressed, and anxious when left alone for long periods , resulting in unwanted behaviors like barking and house-soiling . (You’ll want to have some cleaning supplies on hand if this happens.) Morkie Training All dogs go through a critical development period from birth to around 16 weeks old."
+],
+"cuddle": [
+"While their dainty appearance may lead you to believe that Morkies are decorative lap dogs, they love playing and need daily opportunities to move their energetic bodies and challenge their impressive wits —their Yorkie parent was bred to hunt rodents, after all!"
+],
+"groom_cost": [
+"But if caring for long locks feels a bit too daunting, you can give your pup a short haircut that’s easier to manage.",
+"Professional grooming can help."
+],
+"dig_prey": [
+"A liver shunt is an abnormal blood vessel that connects blood from the digestive tract directly to the circulatory system, without properly going through the liver first."
+],
+"barking": [
+"Morkie Behavior The Morkie’s confidence, vigilance, and family attachment can sometimes lead to barking that outsizes their 7-pound frame, but training can help keep the peace .",
+"They can get bored, stressed, and anxious when left alone for long periods , resulting in unwanted behaviors like barking and house-soiling . (You’ll want to have some cleaning supplies on hand if this happens.) Morkie Training All dogs go through a critical development period from birth to around 16 weeks old."
+]
+}
+},
+"group-terrier": {
+"key": "group-terrier",
+"label": "Terrier mix (Terrier group, in general)",
+"kind": "group",
+"match": "\\bterrier\\b",
+"sources": [
+{
+"name": "American Kennel Club",
+"url": "https://www.akc.org/dog-breeds/groups/terrier/"
+}
+],
+"about": [
+"Feisty and energetic are two of the primary traits that come to mind for those who have experience with Terriers.",
+"In fact, many describe their distinct personalities as “eager for a spirited argument.” Bred to hunt, kill vermin and to guard their families home or barn; sizes range from fairly small, as in the Norfolk, Cairn or West Highland White Terrier, to the larger and grand Airedale Terrier.",
+"Prospective owners should know that terriers make great pets, but they do require determination on the part of the owner because they can be stubborn; have high energy levels, and require special grooming (known as “stripping”) to maintain a characteristic appearance."
+],
+"quotes": {}
+},
+"group-hound": {
+"key": "group-hound",
+"label": "Hound mix (Hound group, in general)",
+"kind": "group",
+"match": "\\bhound|coonhound|plott",
+"sources": [
+{
+"name": "American Kennel Club",
+"url": "https://www.akc.org/dog-breeds/groups/hound/"
+}
+],
+"about": [
+"Most hounds share the common ancestral trait of being used for hunting.",
+"Some use acute scenting powers to follow a trail.",
+"Others demonstrate a phenomenal gift of stamina as they relentlessly run down quarry.",
+"Beyond this, however, generalizations about hounds are hard to come by, since the Group encompasses quite a diverse lot.",
+"There are Pharaoh Hounds, Norwegian Elkhounds, Afghans and Beagles, among others.",
+"Some hounds share the distinct ability to produce a unique sound known as baying.",
+"You'd best sample this sound before you decide to get a hound of your own to be sure it's your cup of tea."
+],
+"quotes": {}
+},
+"group-herding": {
+"key": "group-herding",
+"label": "Shepherd or herding mix (Herding group, in general)",
+"kind": "group",
+"match": "shepherd|collie|herding",
+"sources": [
+{
+"name": "American Kennel Club",
+"url": "https://www.akc.org/dog-breeds/groups/herding/"
+}
+],
+"about": [
+"Up until 1983, the breeds in the Herding Group were part of the Working Group.",
+"All Herding breeds share an instinctual ability to control the movement of other animals.",
+"These breeds were developed to gather, herd and protect livestock.",
+"Today, some like the Belgian Malinois and the German Shepherd Dog are commonly used for police and protection work.",
+"The herding instinct in these breeds is so strong that Herding breeds have been known to gently herd their owners, especially the children of the family.",
+"In general, these intelligent dogs make excellent companions and respond beautifully to training exercises."
+],
+"quotes": {}
+},
+"group-sporting": {
+"key": "group-sporting",
+"label": "Retriever or spaniel mix (Sporting group, in general)",
+"kind": "group",
+"match": "retriever|spaniel|pointer|setter",
+"sources": [
+{
+"name": "American Kennel Club",
+"url": "https://www.akc.org/dog-breeds/groups/sporting/"
+}
+],
+"about": [
+"Naturally active and alert, Sporting dogs make likeable, well-rounded companions.",
+"First developed to work closely with hunters to locate and/or retrieve quarry.",
+"There are four basic types of Sporting dogs; spaniels, pointers, retrievers and setters.",
+"Known for their superior instincts in water and woods, many of these breeds enjoy hunting and other field activities.",
+"Many of them, especially the water-retrieving breeds, have well –insulated water repellant coats, which are quite resilient to the elements.",
+"Just realize that most require regular, invigorating exercise."
+],
+"quotes": {}
+},
+"group-toy": {
+"key": "group-toy",
+"label": "Toy breed mix (Toy group, in general)",
+"kind": "group",
+"match": "^toy$",
+"sources": [
+{
+"name": "American Kennel Club",
+"url": "https://www.akc.org/dog-breeds/groups/toy/"
+}
+],
+"about": [
+"Toy breeds might be short on size, but they are definitely not short on personality!",
+"Breeds in the Toy group are affectionate, sociable and adaptable to a wide range of lifestyles.",
+"Just don't let their size and winsome expressions fool you: they are smart full of energy and many have strong protective instincts.",
+"Toy dogs are popular with city dwellers because they make ideal apartment dogs and terrific lap warmers on nippy nights."
+],
+"quotes": {
+"cuddle": [
+"Toy dogs are popular with city dwellers because they make ideal apartment dogs and terrific lap warmers on nippy nights."
+]
+}
+}
+}
+}

@@ -1,0 +1,862 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Small Dog Finder (classic)</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: a filter bar over a grid of dog cards; each card opens to the full 20 answers. */
+:root {
+  --bg: #f5f7f6; --surface: #ffffff; --fg: #1d2523; --muted: #5d6b67; --line: #dbe2df;
+  --accent: #1f6b64; --accent-soft: #dcefeb; --pair: #8a5a00; --pair-soft: #fbefd6;
+  --good: #23704a; --good-soft: #dff1e6; --warn: #8f4a00; --warn-soft: #fdebd7; --bad: #a3322a; --bad-soft: #f8e0dd;
+  --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #121816; --surface: #1a2220; --fg: #e6ecea; --muted: #9aa8a4; --line: #2c3734;
+  --accent: #6cc4b8; --accent-soft: #1d3632; --pair: #f0c068; --pair-soft: #3a2e15;
+  --good: #7fd3a2; --good-soft: #193326; --warn: #f2b066; --warn-soft: #3a2a17; --bad: #f19a92; --bad-soft: #3c1f1c; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #121816; --surface: #1a2220; --fg: #e6ecea; --muted: #9aa8a4; --line: #2c3734;
+  --accent: #6cc4b8; --accent-soft: #1d3632; --pair: #f0c068; --pair-soft: #3a2e15;
+  --good: #7fd3a2; --good-soft: #193326; --warn: #f2b066; --warn-soft: #3a2a17; --bad: #f19a92; --bad-soft: #3c1f1c; color-scheme: dark }
+body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 15px; line-height: 1.5; }
+.wrap { max-width: 1180px; margin: 0 auto; padding-block: 28px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 22px; }
+h1 { font-family: var(--display); font-size: clamp(1.8rem, 4vw, 2.5rem); line-height: 1.1; margin: 0; text-wrap: balance; }
+.sub { color: var(--muted); margin: 6px 0 0; max-width: 68ch; }
+.summary { display: flex; flex-wrap: wrap; gap: 10px 26px; font-size: 14px; }
+.summary b { font-family: var(--display); font-size: 1.35rem; display: block; font-variant-numeric: tabular-nums; }
+.summary span { color: var(--muted); }
+.sources { display: flex; flex-wrap: wrap; gap: 8px; font-size: 13px; }
+.src { border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; background: var(--surface); }
+.src.off { color: var(--muted); border-style: dashed; }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+.filters .lab { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin-right: 2px; }
+.chip { font: inherit; font-size: 14px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); border-radius: 999px; padding: 5px 12px; cursor: pointer; }
+.chip[aria-pressed="true"] { background: var(--accent); color: var(--surface); border-color: var(--accent); }
+.chip:focus-visible, summary:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+#q { font: inherit; font-size: 14px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--fg); min-width: 0; flex: 1 1 180px; }
+.inbox { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+.inbox > summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 10px; }
+.inbox > summary::-webkit-details-marker { display: none; }
+.inbox-t { font-family: var(--display); font-size: 1.1rem; font-weight: 700; }
+.inbox-t::before { content: "+ "; color: var(--accent); }
+.inbox[open] .inbox-t::before { content: "− "; }
+.inbox-ct { font-size: 13px; color: var(--muted); }
+.inbox-body { display: grid; gap: 12px; padding-top: 10px; max-width: 640px; }
+.inbox-help { margin: 0; color: var(--muted); font-size: 14px; }
+#req-form { display: grid; gap: 6px; }
+#req-form label { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); font-weight: 600; }
+#req-form input, #req-form textarea { font: inherit; font-size: 14px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--fg); width: 100%; box-sizing: border-box; }
+#req-form textarea { min-height: 56px; resize: vertical; }
+#req-form textarea.links { min-height: 110px; }
+#req-form .found { font-size: 13px; color: var(--muted); }
+#req-form .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+#req-form button { font: inherit; font-size: 14px; font-weight: 600; border: 0; border-radius: 8px; padding: 7px 16px; background: var(--accent); color: var(--surface); cursor: pointer; }
+#req-form button:disabled { opacity: .5; cursor: default; }
+#req-st { font-size: 13px; color: var(--muted); }
+#file-st { font-size: 13px; color: var(--muted); }
+.reqs { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.reqs li { border-top: 1px solid var(--line); padding-top: 8px; display: grid; gap: 3px; font-size: 14px; min-width: 0; }
+.reqs .u { overflow-wrap: anywhere; color: var(--accent); }
+.reqs .meta { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-size: 12px; color: var(--muted); }
+.reqs .reply { color: var(--fg); }
+.reqs .rm { font: inherit; font-size: 12px; background: none; border: 0; color: var(--muted); text-decoration: underline; cursor: pointer; padding: 0; }
+.pill { font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 6px; }
+.pill.waiting { background: var(--warn-soft); color: var(--warn); }
+.pill.added { background: var(--good-soft); color: var(--good); }
+.pill.failed { background: var(--bad-soft); color: var(--bad); }
+.frow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; width: 100%; }
+.dd { position: relative; }
+.dd > summary { list-style: none; cursor: pointer; font-size: 14px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); border-radius: 999px; padding: 5px 12px; user-select: none; }
+.dd > summary::-webkit-details-marker { display: none; }
+.dd > summary::after { content: " ▾"; color: var(--muted); }
+.dd[open] > summary::after { content: " ▴"; }
+.dd.on > summary { background: var(--accent); color: var(--surface); border-color: var(--accent); }
+.dd.on > summary::after { color: var(--surface); }
+.dd-panel { position: absolute; z-index: 20; top: calc(100% + 6px); left: 0; width: min(320px, calc(100vw - 40px)); max-height: 340px; overflow: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,.14); padding: 10px; display: grid; gap: 4px; }
+.dd-panel input[type="search"] { font: inherit; font-size: 14px; padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--fg); margin-bottom: 4px; }
+.dd-panel label { display: flex; align-items: center; gap: 8px; font-size: 14px; padding: 3px 2px; cursor: pointer; }
+.dd-panel label .n { margin-left: auto; color: var(--muted); font-variant-numeric: tabular-nums; font-size: 12px; }
+.dd-panel input[type="checkbox"] { accent-color: var(--accent); width: 16px; height: 16px; }
+.dd-actions { display: flex; gap: 10px; font-size: 13px; padding-bottom: 4px; border-bottom: 1px solid var(--line); margin-bottom: 4px; }
+.dd-actions button { font: inherit; font-size: 13px; background: none; border: 0; color: var(--accent); cursor: pointer; padding: 0; font-weight: 600; }
+.dd-panel label[hidden] { display: none; }
+@media (max-width: 640px) {
+  .dd[open] { flex-basis: 100%; }
+  .dd-panel { position: static; width: auto; max-height: 300px; margin-top: 6px; box-shadow: none; }
+}
+.sortby { display: flex; align-items: center; gap: 6px; font-size: 14px; color: var(--muted); }
+.sortby select { font: inherit; font-size: 14px; padding: 5px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--fg); }
+.clear { font: inherit; font-size: 14px; background: none; border: 0; color: var(--accent); font-weight: 600; cursor: pointer; }
+.t-mid { background: var(--warn-soft); color: var(--warn); }
+.sep { width: 1px; align-self: stretch; background: var(--line); margin: 0 4px; }
+.shown { color: var(--muted); font-size: 14px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; align-items: start; }
+.sections { display: grid; gap: 30px; }
+.sec { display: grid; gap: 12px; }
+.sec-h { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.sec-h h2 { font-family: var(--display); font-size: 1.35rem; margin: 0; }
+.sec-h .ct { color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; }
+.sec-h p { margin: 0; color: var(--muted); font-size: 13px; flex-basis: 100%; }
+details.sec-no > summary { list-style: none; cursor: pointer; }
+details.sec-no > summary::-webkit-details-marker { display: none; }
+details.sec-no > summary h2::after { content: " ▸"; color: var(--muted); }
+details.sec-no[open] > summary h2::after { content: " ▾"; }
+.sort { display: flex; flex-wrap: wrap; gap: 6px; }
+.sort button { font: inherit; font-size: 13px; font-weight: 600; border: 1px solid var(--line); background: var(--bg); color: var(--fg); border-radius: 8px; padding: 4px 10px; cursor: pointer; }
+.sort button[aria-pressed="true"] { background: var(--fg); color: var(--surface); border-color: var(--fg); }
+.sort button.star[aria-pressed="true"] { background: var(--pair); border-color: var(--pair); color: var(--surface); }
+.sort button:disabled { opacity: .45; cursor: default; }
+.sort .mv { margin-left: auto; display: flex; gap: 6px; }
+.vids { display: flex; flex-wrap: wrap; gap: 8px; }
+.vid { display: inline-flex; align-items: center; gap: 4px; font-size: 14px; font-weight: 600; text-decoration: none; color: var(--surface); background: var(--accent); border-radius: 8px; padding: 5px 12px; }
+.vid:hover { filter: brightness(1.1); }
+.t-new { background: var(--accent); color: var(--surface); }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; display: grid; min-width: 0; }
+.card img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block; background: var(--line); max-width: 100%; }
+.noimg { aspect-ratio: 1/1; display: grid; place-items: center; color: var(--muted); background: var(--bg); }
+.body { padding: 14px 16px 16px; display: grid; gap: 8px; min-width: 0; }
+.name { font-family: var(--display); font-size: 1.3rem; margin: 0; line-height: 1.15; }
+.name .breed { font-family: var(--body); font-size: .95rem; font-weight: 500; color: var(--muted); }
+.where { color: var(--muted); font-size: 13px; margin: 0; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag { font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 6px; }
+.t-ok { background: var(--good-soft); color: var(--good); }
+.t-unk { background: var(--warn-soft); color: var(--warn); }
+.t-over { background: var(--bad-soft); color: var(--bad); }
+.t-pair { background: var(--pair-soft); color: var(--pair); }
+.t-ht { background: var(--accent-soft); color: var(--accent); }
+.t-na { background: var(--bg); color: var(--muted); border: 1px solid var(--line); }
+.dupnote { font-size: 13px; margin: 0; padding: 6px 8px; border-radius: 6px; background: var(--warn-soft); color: var(--warn); }
+.alert { font-size: 13px; font-weight: 600; color: var(--bad); }
+.open { display: inline-block; justify-self: start; color: var(--accent); font-weight: 600; text-decoration: none; font-size: 14px; }
+.open:hover { text-decoration: underline; }
+details { border-top: 1px solid var(--line); padding-top: 8px; }
+summary { cursor: pointer; font-weight: 600; font-size: 14px; color: var(--accent); }
+dl { margin: 10px 0 0; display: grid; gap: 10px; font-size: 13.5px; }
+dt { font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+dd { margin: 2px 0 0; overflow-wrap: anywhere; }
+dd ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
+dd .ns { color: var(--muted); font-style: italic; }
+.notes { display: grid; gap: 6px; border-top: 1px solid var(--line); padding-top: 10px; }
+.notes label { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); font-weight: 600; }
+.notes textarea { font: inherit; font-size: 14px; width: 100%; min-height: 64px; resize: vertical; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--fg); box-sizing: border-box; }
+.notes textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.notes .row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.notes button { font: inherit; font-size: 14px; font-weight: 600; border: 0; border-radius: 8px; padding: 6px 14px; background: var(--accent); color: var(--surface); cursor: pointer; }
+.notes button:disabled { opacity: .5; cursor: default; }
+.notes .st { font-size: 13px; color: var(--muted); }
+.t-note { background: var(--pair-soft); color: var(--pair); }
+.notes-off { font-size: 13px; color: var(--muted); }
+.foot { color: var(--muted); font-size: 13px; max-width: 75ch; display: grid; gap: 6px; }
+.empty { color: var(--muted); padding: 30px 0; }
+@media (prefers-reduced-motion: no-preference) { .card { transition: border-color .15s; } .card:hover { border-color: var(--accent); } }
+.bbtn { justify-self: start; font: 600 14px var(--body); color: var(--accent); background: var(--accent-soft); border: 0; border-radius: 8px; padding: 5px 12px; cursor: pointer; text-align: left; }
+dialog.bd { border: 1px solid var(--line); border-radius: 14px; padding: 0; width: min(680px, calc(100vw - 24px)); max-height: 88vh; background: var(--surface); color: var(--fg); }
+dialog.bd::backdrop { background: rgb(0 0 0 / .45); }
+.bd-head { position: sticky; top: 0; background: var(--surface); display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 18px; border-bottom: 1px solid var(--line); }
+.bd-head h2 { font-family: var(--display); font-size: 1.3rem; margin: 0; }
+.bd-head button { font: 600 15px var(--body); background: var(--accent); color: var(--surface); border: 0; border-radius: 8px; padding: 8px 14px; cursor: pointer; }
+.bd-body { padding: 4px 18px 18px; }
+.bp { border-top: 1px solid var(--line); padding-top: 14px; margin-top: 14px; }
+.bp:first-child { border-top: 0; margin-top: 0; }
+.bp h3 { font-family: var(--display); font-size: 1.2rem; margin: 0 0 4px; }
+.bp .kind { font-size: 13px; color: var(--muted); margin: 0 0 10px; }
+.bp .life { display: flex; gap: 18px; flex-wrap: wrap; background: var(--accent-soft); border-radius: 10px; padding: 10px 14px; margin-bottom: 12px; }
+.bp .life b { display: block; font-family: var(--display); font-size: 1.25rem; }
+.bp .life span { font-size: 13px; color: var(--muted); }
+.rt { display: grid; grid-template-columns: minmax(0, 11em) minmax(0, 1fr); gap: 4px 12px; align-items: center; font-size: 14px; margin-bottom: 12px; }
+.rt .bar { display: flex; gap: 3px; } .rt .bar i { flex: 1; height: 9px; border-radius: 3px; background: var(--line); } .rt .bar i.on { background: var(--accent); }
+.rt small { grid-column: 2; color: var(--muted); font-size: 12px; margin-top: -2px; }
+.bq dt { font-weight: 700; font-size: 14px; margin-top: 8px; } .bq dd { margin: 2px 0 0; font-size: 14px; }
+.bq dd q { quotes: "“" "”"; }
+.bsrc { font-size: 13px; color: var(--muted); margin-top: 10px; } .bsrc a { color: var(--accent); }
+.gl { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15em), 1fr)); gap: 6px; }
+.gl button { text-align: left; font: 14px var(--body); background: var(--surface); color: var(--fg); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; cursor: pointer; }
+.gl button b { display: block; } .gl button span { color: var(--muted); font-size: 12px; }
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Small dogs near Wheaton, MD</h1>
+    <p class="sub" id="sub">Every dog listed by the rescues this tool can read. Facts are copied from each dog's own listing, and “not stated” means the listing doesn't say. Dogs are in alphabetical order, with no ranking.</p>
+  </header>
+
+  <section class="summary" id="summary" aria-label="Counts"></section>
+
+  <details class="inbox" id="bguide">
+    <summary><span class="inbox-t">Breed guide</span> <span class="inbox-ct">lifespan, size and typical traits, from the American Kennel Club and vet-reviewed PetMD</span></summary>
+    <div class="inbox-body"><p class="inbox-help">Background only: every dog is an individual, and a shelter's breed label is often a guess. Tap a breed to read about it. On each dog's card, "Breed info" opens the breeds named in its listing.</p><div class="gl" id="bguide-list"><p>Loading…</p></div></div>
+  </details>
+  <dialog class="bd" id="bdlg"><div class="bd-head"><h2 id="bdlg-t">Breed info</h2><button type="button" id="bdlg-x">Close</button></div><div class="bd-body" id="bdlg-b"></div></dialog>
+
+  <details class="inbox" id="inbox">
+    <summary><span class="inbox-t">Add a dog</span> <span class="inbox-ct" id="inbox-ct"></span></summary>
+    <div class="inbox-body">
+      <p class="inbox-help">Found a dog the app doesn't show? Paste the link to its listing. Requests save on this device for the next refresh.</p>
+      <form id="req-form">
+        <label for="req-url">Links to the dogs' listings</label>
+        <textarea id="req-url" class="links" inputmode="url" placeholder="Paste one link or many: one per line, or a whole list copied from somewhere else. Each link becomes its own request."></textarea>
+        <span class="found" id="req-found"></span>
+        <label for="req-note">Anything to add? (optional, goes with every link above)</label>
+        <textarea id="req-note" placeholder="Where you found them, why you're interested…"></textarea>
+        <div class="row"><button type="submit" id="req-send">Save requests</button><span class="st" id="req-st"></span></div>
+      </form>
+      <ul class="reqs" id="reqs"></ul>
+    </div>
+  </details>
+  <section class="sources" id="sources" aria-label="Sources searched"></section>
+
+  <section class="filters" aria-label="Filters">
+    <div class="frow">
+      <span class="lab">Weight</span>
+      <button class="chip" id="w-ok" data-w="ok" aria-pressed="true">Up to 20 lbs</button>
+      <button class="chip" id="w-mid" data-w="mid" aria-pressed="true">20–25 lbs</button>
+      <button class="chip" id="w-unknown" data-w="unknown" aria-pressed="true">Weight not stated</button>
+    </div>
+    <div class="frow" id="dropdowns">
+      <span class="lab">Choose</span>
+    </div>
+    <div class="frow">
+      <span class="lab">Include</span>
+      <button class="chip" data-inc="singles" aria-pressed="true">Single dogs</button>
+      <button class="chip" data-inc="pairs" aria-pressed="true">Bonded pairs</button>
+      <button class="chip" data-inc="htYes" aria-pressed="true">House-training mentioned</button>
+      <button class="chip" data-inc="htNo" aria-pressed="true">House-training not stated</button>
+      <button class="chip" data-inc="avail" aria-pressed="true">Available</button>
+      <button class="chip" data-inc="unavail" aria-pressed="true">Not available</button>
+    </div>
+    <div class="frow">
+      <span class="lab">Only show</span>
+      <button class="chip" id="f-video" aria-pressed="false">Dogs with a video</button>
+      <button class="chip" id="f-notes" aria-pressed="false">Dogs with my notes</button>
+    </div>
+    <div class="frow">
+      <input id="q" type="search" placeholder="Search name, breed, rescue, words in the listing" aria-label="Search">
+      <label class="sortby" for="sortby">Sort by
+        <select id="sortby">
+          <option value="name">Name</option>
+          <option value="weight">Weight, lightest first</option>
+          <option value="age">Age, youngest first</option>
+          <option value="rescue">Rescue</option>
+          <option value="newest">Newest listings first</option>
+        </select>
+      </label>
+      <button class="clear" id="clear" type="button">Show everything</button>
+      <span class="shown" id="shown"></span>
+    </div>
+  </section>
+
+  <section class="sections" id="grid" aria-live="polite"><p class="empty">Loading dogs…</p></section>
+
+  <footer class="foot" id="foot"></footer>
+</div>
+
+<script src="local-store.js"></script>
+<script>
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+// Everything starts switched on; turning a chip or checkbox off hides those dogs.
+// state.picks holds, per drop-down, the values switched OFF.
+const ALL_W = ["ok", "mid", "over", "unknown"];
+const INC = { singles: true, pairs: true, htYes: true, htNo: true, avail: true, unavail: true };
+const state = { w: new Set(ALL_W), inc: { ...INC }, video: false, notes: false, q: "", sort: "name", picks: {} };
+let DATA = null;
+let NOTES = {};          // key -> {text, updated}
+let notesDb = null;      // null until the notes store answers
+let notesState = "loading"; // loading | ready | off
+let STATUS = {};         // key -> {status: "star"|"park"|"no", order}
+const NEW_DAYS = 7;      // a dog counts as new for this many days after it first appears
+
+// Weight bands: up to 20, over 20 up to 25, or not stated (heavier dogs are left out of the data).
+function band(c) {
+  if (c.weight_top == null || c.weight_group === "unknown") return "unknown";
+  return c.weight_top <= 20 ? "ok" : (c.weight_top <= 25 ? "mid" : "over");
+}
+function weightTag(c) {
+  const b = band(c);
+  if (b === "ok") return `<span class="tag t-ok">Listed ${c.weight_top} lbs</span>`;
+  if (b === "mid") return `<span class="tag t-mid">Listed ${c.weight_top} lbs</span>`;
+  if (b === "over") return `<span class="tag t-over">Listed ${c.weight_top} lbs</span>`;
+  return `<span class="tag t-unk">Weight not stated, ask the rescue</span>`;
+}
+// Facets for the drop-downs, read from the listing's own answers.
+function answerText(c, prefix) {
+  const a = (c.answers || []).find(([k]) => k.startsWith(prefix));
+  if (!a) return "";
+  return Array.isArray(a[1]) ? a[1].join("; ") : String(a[1]);
+}
+function breedsOf(c) {
+  const raw = answerText(c, "3.");
+  if (!raw || raw === "not stated") return ["Not stated"];
+  const parts = raw.split(/\s*[\/;]\s*|\s+&\s+|\s+and\s+/i)
+    .map(x => x.replace(/^[^:]*:\s*/, "").replace(/\((?:small|medium|large)\)/i, "").replace(/\s+/g, " ").trim())
+    .filter(x => x && !/^(mix|mixed|none|unknown)$/i.test(x))
+    .map(x => /mixed breed/i.test(x) ? "Mixed breed" : x);
+  return parts.length ? [...new Set(parts)] : ["Not stated"];
+}
+function ageGroupOf(c) {
+  const t = answerText(c, "4.").toLowerCase();
+  if (!t || t === "not stated") return "Not stated";
+  // Rescue age groups ("Young Adult (3-5 years)", "Senior Dog (7+ years)") come first.
+  if (/\bpupp(y|ies)\b/.test(t)) return "Puppy (under 1 year)";
+  if (/senior/.test(t)) return "Senior (8+ years)";
+  if (/young adult|\badult\b/.test(t)) return "Adult (3–7 years)";
+  if (/\byoung\b/.test(t)) return "Young (1–2 years)";
+  if (/weeks?|months?/.test(t) && !/\byears?\b/.test(t)) return "Puppy (under 1 year)";
+  const m = t.match(/(\d+(?:\.\d+)?)\s*(?:\+\s*)?(?:years?|yrs?)/);
+  if (m) { const y = parseFloat(m[1]); return y < 1 ? "Puppy (under 1 year)" : y < 3 ? "Young (1–2 years)" : y < 8 ? "Adult (3–7 years)" : "Senior (8+ years)"; }
+  if (/young/.test(t)) return "Young (1–2 years)";
+  if (/adult/.test(t)) return "Adult (3–7 years)";
+  return "Not stated";
+}
+function ageYears(c) {
+  const t = answerText(c, "4.").toLowerCase();
+  const y = t.match(/(\d+(?:\.\d+)?)\s*(?:years?|yrs?)/), mo = t.match(/(\d+)\s*months?/), w = t.match(/(\d+)\s*weeks?/);
+  if (y) return parseFloat(y[1]);
+  if (mo) return parseInt(mo[1]) / 12;
+  if (w) return parseInt(w[1]) / 52;
+  return { "Puppy (under 1 year)": 0.5, "Young (1–2 years)": 2, "Adult (3–7 years)": 5, "Senior (8+ years)": 10 }[ageGroupOf(c)] ?? 99;
+}
+// Adoption fee band, from the first dollar amount the listing gives as its fee.
+function feeBand(c) {
+  const t = answerText(c, "15.");
+  const m = t.match(/\$\s*([\d,]+(?:\.\d+)?)/);
+  if (!m) return /\bfree\b|\bno fee\b/i.test(t) ? "$0–200" : "Not stated";
+  const n = parseFloat(m[1].replace(/,/g, ""));
+  return n <= 200 ? "$0–200" : n <= 400 ? "$201–400" : n <= 600 ? "$401–600" : n <= 800 ? "$601–800" : "Over $800";
+}
+function sexOf(c) {
+  const t = answerText(c, "6.").toLowerCase();
+  const f = /\bfemale\b/.test(t), m = /\bmale\b/.test(t.replace(/female/g, ""));
+  return f && m ? "Male and female (pair)" : f ? "Female" : m ? "Male" : "Not stated";
+}
+const FACETS = [
+  { id: "breed", label: "Breed", get: breedsOf, search: true },
+  { id: "rescue", label: "Rescue", get: c => [c.rescue] },
+  { id: "age", label: "Age", get: c => [ageGroupOf(c)], order: ["Puppy (under 1 year)", "Young (1–2 years)", "Adult (3–7 years)", "Senior (8+ years)", "Not stated"] },
+  { id: "sex", label: "Sex", get: c => [sexOf(c)] },
+  { id: "fee", label: "Cost", get: c => [feeBand(c)], order: ["$0–200", "$201–400", "$401–600", "$601–800", "Over $800", "Not stated"] },
+];
+function htTag(c) {
+  if (c.housetrained === "not stated") return `<span class="tag t-na">House-training: not stated</span>`;
+  return `<span class="tag t-ht">House-training: see listing's words</span>`;
+}
+function answer(v) {
+  if (Array.isArray(v)) {
+    if (v.length === 1 && v[0] === "not stated") return `<span class="ns">not stated</span>`;
+    return `<ul>${v.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`;
+  }
+  if (v === "not stated") return `<span class="ns">not stated</span>`;
+  if (/^https?:\/\//.test(v)) return `<a href="${esc(v)}" target="_blank" rel="noopener">${esc(v)}</a>`;
+  return esc(v);
+}
+function card(c) {
+  const img = c.thumb ? `<img src="${esc(c.thumb)}" alt="Photo of ${esc(c.name)}" loading="lazy">` : `<div class="noimg">No photo</div>`;
+  return `<article class="card">${img}<div class="body">
+    ${c.unverified ? `<p class="alert">LISTING NOT VERIFIED: the page would not open.</p>` : ""}
+    ${c.fence_required ? `<p class="alert">Fenced yard required</p>` : ""}
+    ${(c.possible_dups || []).length ? `<p class="dupnote">Possible duplicate of ${c.possible_dups.map(esc).join("; ")}. Compare the photos before contacting both rescues.</p>` : ""}
+    <h2 class="name">${esc(c.name)}${[breedOf(c), ageOf(c)].filter(Boolean).map(x => ` <span class="breed">– ${esc(x)}</span>`).join("")}</h2>
+    <p class="where">${esc(c.rescue)} · ${esc(c.town)}</p>
+    ${breedBtn(c)}
+    <div class="tags">${weightTag(c)}${c.pair ? `<span class="tag t-pair">Bonded pair</span>` : ""}${htTag(c)}${c.gone ? `<span class="tag t-over">No longer listed</span>` : (c.pending ? `<span class="tag t-over">Adoption pending / on hold</span>` : "")}${unavailable(c) && statusOf(c) === "star" ? `<span class="tag t-pair">★ Starred</span>` : ""}${unavailable(c) && statusOf(c) === "park" ? `<span class="tag t-unk">Parked</span>` : ""}${isNew(c) ? `<span class="tag t-new">New</span>` : ""}<span class="tag t-note" data-note-tag="${esc(c.key)}" ${NOTES[c.key] ? "" : "hidden"}>My notes</span></div>
+    ${(c.videos || []).length ? `<div class="vids">${c.videos.map((v, i) => `<a class="vid" href="${esc(v)}" target="_blank" rel="noopener">▶ Watch video${c.videos.length > 1 ? " " + (i + 1) : ""}</a>`).join("")}</div>` : ""}
+    ${(c.urls || [c.url]).map((u, i, all) => `<a class="open" href="${esc(u)}" target="_blank" rel="noopener">${all.length > 1 ? `Open listing ${i + 1} of ${all.length}` : "Open the rescue's listing"} ↗</a>`).join("")}
+    ${sortBlock(c)}
+    ${notesBlock(c)}
+    <details><summary>All 20 answers</summary><dl>
+      ${c.answers.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${answer(v)}</dd></div>`).join("")}
+    </dl></details>
+  </div></article>`;
+}
+// The breed exactly as the listing states it (for a pair, both dogs' breeds).
+function breedOf(c) {
+  const a = (c.answers || []).find(([k]) => k.startsWith("3."));
+  if (!a) return "";
+  const v = Array.isArray(a[1]) ? a[1].join("; ") : a[1];
+  return v === "not stated" ? "" : v;
+}
+function ageOf(c) {
+  const a = (c.answers || []).find(([k]) => k.startsWith("4."));
+  if (!a) return "";
+  const v = Array.isArray(a[1]) ? a[1].join("; ") : a[1];
+  return v === "not stated" ? "" : v;
+}
+function isNew(c) {
+  if (!c.first_seen) return false;
+  return (Date.now() - new Date(c.first_seen + "T12:00:00").getTime()) / 864e5 <= NEW_DAYS;
+}
+function sortBlock(c) {
+  if (notesState === "off") return "";
+  const st = (STATUS[c.key] || {}).status || "", dis = notesDb ? "" : "disabled";
+  const b = (v, label, cls = "") => `<button type="button" class="${cls}" data-status="${v}" data-key="${esc(c.key)}" aria-pressed="${st === v}" ${dis}>${label}</button>`;
+  const movable = st === "star" || st === "park";
+  return `<div class="sort" aria-label="Sort ${esc(c.name)}">${b("star", "★ Star", "star")}${b("park", "? Park")}${b("no", "✕ No")}
+    ${movable ? `<span class="mv"><button type="button" data-move="-1" data-key="${esc(c.key)}" aria-label="Move ${esc(c.name)} up" ${dis}>↑</button><button type="button" data-move="1" data-key="${esc(c.key)}" aria-label="Move ${esc(c.name)} down" ${dis}>↓</button></span>` : ""}</div>`;
+}
+function notesBlock(c) {
+  const id = "n-" + c.key;
+  if (notesState === "off") return `<p class="notes-off">Notes aren't available on this device right now.</p>`;
+  const n = NOTES[c.key];
+  return `<div class="notes" data-key="${esc(c.key)}">
+    <label for="${esc(id)}">My notes</label>
+    <textarea id="${esc(id)}" placeholder="Called the rescue, questions to ask, how you feel about this dog…">${esc(n ? n.text : "")}</textarea>
+    <div class="row"><button type="button" data-save="${esc(c.key)}" ${notesDb ? "" : "disabled"}>Save note</button>
+    <span class="st" data-st="${esc(c.key)}">${n ? "Saved " + esc(when(n.updated)) : (notesDb ? "" : "Connecting…")}</span></div>
+  </div>`;
+}
+function when(iso) {
+  try { return new Date(iso).toLocaleString([], { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }); } catch (e) { return ""; }
+}
+function matchesFacets(c, skip) {
+  return FACETS.every(f => {
+    if (f.id === skip) return true;
+    const off = state.picks[f.id];
+    return !off || !off.size || f.get(c).some(v => !off.has(v));
+  });
+}
+function matches(c, skipFacet) {
+  // Typing in the search box looks through every dog, whatever the filters say,
+  // so a name you remember is always found.
+  if (state.q) {
+    const hay = (c.name + " " + c.rescue + " " + c.town + " " + JSON.stringify(c.answers)).toLowerCase();
+    return state.q.split(/\s+/).every(w => hay.includes(w));
+  }
+  if (!state.w.has(band(c))) return false;
+  if (!matchesFacets(c, skipFacet)) return false;
+  if (state.video && !(c.videos || []).length) return false;
+  if (!state.inc[c.pair ? "pairs" : "singles"]) return false;
+  if (!state.inc[c.housetrained === "not stated" ? "htNo" : "htYes"]) return false;
+  if (!state.inc[unavailable(c) ? "unavail" : "avail"]) return false;
+  if (state.notes && !NOTES[c.key]) return false;
+  if (state.q) {
+    const hay = (c.name + " " + c.rescue + " " + c.town + " " + JSON.stringify(c.answers)).toLowerCase();
+    if (!state.q.split(/\s+/).every(w => hay.includes(w))) return false;
+  }
+  return true;
+}
+const byName = (a, b) => a.name.localeCompare(b.name);
+function byChoice(a, b) {
+  switch (state.sort) {
+    case "weight": return (a.weight_top ?? 999) - (b.weight_top ?? 999) || byName(a, b);
+    case "age": return ageYears(a) - ageYears(b) || byName(a, b);
+    case "rescue": return a.rescue.localeCompare(b.rescue) || byName(a, b);
+    case "newest": return String(b.first_seen || "").localeCompare(String(a.first_seen || "")) || String(listed(b)).localeCompare(String(listed(a))) || byName(a, b);
+    default: return byName(a, b);
+  }
+}
+function listed(c) { return answerText(c, "17."); }
+const byOrder = (a, b) => ((STATUS[a.key] || {}).order ?? 1e12) - ((STATUS[b.key] || {}).order ?? 1e12) || byName(a, b);
+function statusOf(c) { return (STATUS[c.key] || {}).status || ""; }
+// Adoption pending, on hold, or no longer on the rescue's list.
+function unavailable(c) { return !!(c.gone || c.pending); }
+function sections(list) {
+  return [
+    // Every dog with no decision yet, in one list at the top: new dogs first (tagged New), then the rest.
+    { id: "rest", title: "To go through", note: "Every dog you haven't decided on yet, new ones first. Tap \u2605 Star, ? Park or \u2715 No on a card to move it out of this list.",
+      dogs: list.filter(c => !statusOf(c) && !unavailable(c)).sort((a, b) => (isNew(b) - isNew(a)) || byChoice(a, b)) },
+    { id: "star", title: "Starred", note: "Your favorites, in the order you set with the arrows.", dogs: list.filter(c => statusOf(c) === "star" && !unavailable(c)).sort(byOrder) },
+    { id: "park", title: "Parked", note: "Maybe later. Use the arrows to order them.", dogs: list.filter(c => statusOf(c) === "park" && !unavailable(c)).sort(byOrder) },
+    { id: "gone", title: "Not available", note: "Adoption pending, on hold, or no longer on the rescue's list. A dog moves back up by itself if the rescue lists it as available again. Dogs that left the list stay here for 60 days.", dogs: list.filter(c => unavailable(c) && statusOf(c) !== "no").sort(byChoice) },
+    { id: "no", title: "Said no", note: "Kept here in case you change your mind. Tap \u2715 No again to move a dog back.", dogs: list.filter(c => statusOf(c) === "no").sort(byChoice) },
+  ];
+}
+function render() {
+  // Keep any note someone is still typing when the list redraws.
+  const drafts = {};
+  document.querySelectorAll(".notes textarea[data-dirty]").forEach(t => { drafts[t.closest(".notes").dataset.key] = t.value; });
+  const focused = document.activeElement && document.activeElement.id;
+  const list = DATA.dogs.filter(matches);
+  const html = sections(list).filter(s => s.dogs.length).map(s => {
+    const head = `<div class="sec-h"><h2>${s.title}</h2><span class="ct">${s.dogs.length}</span><p>${s.dogs.length || s.id !== "star" ? s.note : "Nothing starred yet. Tap ★ Star on any dog to put it here."}</p></div>`;
+    const grid = s.dogs.length ? `<div class="grid">${s.dogs.map(card).join("")}</div>` : "";
+    return s.id === "no" || s.id === "gone" ? `<details class="sec sec-no"><summary>${head}</summary>${grid}</details>` : `<section class="sec">${head}${grid}</section>`;
+  }).join("");
+  document.getElementById("grid").innerHTML = list.length ? html : `<p class="empty">No dogs match these filters. Try turning a weight group back on.</p>`;
+  document.getElementById("shown").textContent = state.q
+    ? `${list.length} match${list.length === 1 ? "" : "es"} for "${document.getElementById("q").value.trim()}" (filters paused while searching)`
+    : `Showing ${list.length} of ${DATA.dogs.length}`;
+  updateDropdowns();
+  Object.entries(drafts).forEach(([k, v]) => {
+    const box = document.querySelector(`.notes[data-key="${CSS.escape(k)}"] textarea`);
+    if (box) { box.value = v; box.dataset.dirty = "1"; }
+  });
+  if (focused) { const el = document.getElementById(focused); if (el) el.focus({ preventScroll: true }); }
+}
+
+// Star / Park / No, and the up and down arrows.
+async function setStatus(key, status) {
+  const cur = STATUS[key] || {};
+  const ref = notesDb.collection("status").doc(key);
+  if (cur.status === status || !status) { await ref.delete(); return; }   // tapping the active button clears it
+  const same = DATA.dogs.filter(d => statusOf(d) === status);
+  const order = same.length ? Math.max(...same.map(d => STATUS[d.key].order ?? 0)) + 1 : 1;
+  await ref.set({ status, order, updated: new Date().toISOString() });
+}
+async function move(key, dir) {
+  const st = statusOf({ key });
+  const list = DATA.dogs.filter(matches).filter(d => statusOf(d) === st).sort(byOrder);
+  const i = list.findIndex(d => d.key === key), j = i + dir;
+  if (i < 0 || j < 0 || j >= list.length) return;
+  // Renumber the section so every dog has a distinct position, then swap the two.
+  const keys = list.map(d => d.key);
+  [keys[i], keys[j]] = [keys[j], keys[i]];
+  for (let n = 0; n < keys.length; n++) {
+    const cur = STATUS[keys[n]];
+    if (cur.order !== n + 1) await notesDb.collection("status").doc(keys[n]).set({ ...cur, order: n + 1, updated: new Date().toISOString() });
+  }
+}
+document.getElementById("grid").addEventListener("click", async e => {
+  const b = e.target.closest("[data-status], [data-move]");
+  if (!b || !notesDb) return;
+  b.disabled = true;
+  try {
+    if (b.dataset.status) await setStatus(b.dataset.key, b.dataset.status);
+    else await move(b.dataset.key, Number(b.dataset.move));
+  } catch (err) {
+    b.disabled = false;
+    alertLine("Couldn't save that change. Check your connection and try again.");
+  }
+});
+function alertLine(msg) {
+  const el = document.getElementById("shown"); el.textContent = msg;
+  setTimeout(() => { if (DATA) el.textContent = `Showing ${DATA.dogs.filter(matches).length} of ${DATA.dogs.length}`; }, 5000);
+}
+function summary() {
+  const small = DATA.dogs.filter(c => band(c) === "ok");
+  const items = [
+    [small.length, "listed up to 20 lbs"],
+    [DATA.dogs.filter(c => band(c) === "mid").length, "listed 20–25 lbs"],
+    [DATA.dogs.filter(c => c.weight_group === "unknown").length, "weight not stated"],
+    [small.filter(c => !c.pair).length, "singles (up to 20 lbs)"],
+    [small.filter(c => c.pair).length, "bonded pairs (up to 20 lbs)"],
+    [small.filter(c => c.housetrained === "not stated").length, "of those with house-training not stated"],
+    [DATA.dogs.filter(c => c.unverified).length, "listings not verified"],
+  ];
+  items.push([DATA.dogs.filter(isNew).length, "new in the last " + NEW_DAYS + " days"]);
+  items.push(["<span id=\"sum-notes\">" + Object.keys(NOTES).length + "</span>", "dogs with my notes"]);
+  document.getElementById("summary").innerHTML = items.map(([n, t]) => `<div><b>${n}</b><span>${t}</span></div>`).join("");
+  // Just the date here; which rescues are covered is in the Rescue drop-down,
+  // and any source that failed is listed at the bottom of the page.
+  document.getElementById("sources").innerHTML = `<span class="src">Rescues last checked ${esc(DATA.checked)}</span>`;
+  const failed = DATA.coverage.filter(s => !s.ok);
+  document.getElementById("foot").innerHTML = `<p>House-training, temperament and the other answers are quoted word for word from the listing. Read them yourself, since “working on potty training” and “house-trained” are both counted as “mentioned”.</p>
+    <p>Rescue rules about yards, home visits and trial periods come from each rescue's adoption page and are marked “Rescue policy page”.</p>
+    <p>Dogs a rescue files as Medium or Large (20 lbs and up) are skipped without opening their pages.</p>
+    ${failed.length ? `<p>Not checked this time: ${failed.map(s => esc(s.source) + " (" + esc(s.why) + ")").join("; ")}.</p>` : ""}
+    <p>Not searched yet: Lucky Dog (arrives with the RescueGroups key), AWLA, K-9 Lifesavers, the Anne Arundel SPCA, and the Montgomery, Prince George's and Loudoun county shelters. Blocked: the Humane Rescue Alliance and M.A.S.T.E.R. refuse automated visits. Not possible: Facebook, Adopt-a-Pet searches (not allowed by the site) and Petfinder (its app feed is shut down). Use "Add a dog" for dogs from these.</p>`;
+}
+document.querySelectorAll("[data-w]").forEach(b => b.addEventListener("click", () => {
+  const w = b.dataset.w, on = b.getAttribute("aria-pressed") !== "true";
+  b.setAttribute("aria-pressed", on); on ? state.w.add(w) : state.w.delete(w); saveFilters(); render();
+}));
+document.querySelectorAll("[data-inc]").forEach(b => b.addEventListener("click", () => {
+  const k = b.dataset.inc; state.inc[k] = !state.inc[k]; b.setAttribute("aria-pressed", state.inc[k]); saveFilters(); render();
+}));
+[["f-video", "video"], ["f-notes", "notes"]].forEach(([id, k]) => {
+  const b = document.getElementById(id);
+  b.addEventListener("click", () => { state[k] = !state[k]; b.setAttribute("aria-pressed", state[k]); saveFilters(); render(); });
+});
+document.getElementById("q").addEventListener("input", e => { state.q = e.target.value.trim().toLowerCase(); render(); });
+
+// "Add a dog" requests: links are saved on this device until the next refresh.
+let REQS = [];
+const REQ_LABEL = { waiting: "Waiting", added: "Added", failed: "Couldn't add" };
+// A request whose dog is already on the page counts as added automatically.
+function effStatus(r) {
+  if ((r.status || "waiting") !== "waiting") return r.status;
+  return DATA && dogUrls().has(r.url) ? "added" : "waiting";
+}
+let _urls = null;
+function dogUrls() {
+  if (!_urls && DATA) _urls = new Set(DATA.dogs.flatMap(c => c.urls || [c.url]));
+  return _urls || new Set();
+}
+function renderRequests() {
+  const waiting = REQS.filter(r => effStatus(r) === "waiting").length;
+  document.getElementById("inbox-ct").textContent = REQS.length ? (waiting ? `${waiting} waiting` : "all handled") : "";
+  // Only requests still waiting are listed; handled ones drop off the list.
+  const done = REQS.length - waiting;
+  document.getElementById("reqs").innerHTML = (done ? `<li class="done-ct">${done} earlier request${done === 1 ? "" : "s"} already handled.</li>` : "")
+    + REQS.filter(r => effStatus(r) === "waiting").map(r => {
+    const st = REQ_LABEL[effStatus(r)] ? effStatus(r) : "waiting";
+    const url = /^https:\/\//.test(r.url || "") ? `<a class="u" href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.url)}</a>` : `<span class="u">${esc(r.url || "")}</span>`;
+    return `<li>${url}
+      ${r.note ? `<span>${esc(r.note)}</span>` : ""}
+      ${r.reply ? `<span class="reply">Note: ${esc(r.reply)}</span>` : (st === "added" ? `<span class="reply">In the app now.</span>` : "")}
+      <span class="meta"><span class="pill ${st}">${REQ_LABEL[st]}</span>${r.created ? esc(when(r.created)) : ""}
+      ${st === "waiting" ? `<button type="button" class="rm" data-req="${esc(r.id)}">Remove</button>` : ""}</span></li>`;
+  }).join("");
+}
+// Pull every link out of whatever was pasted, drop repeats and ones already sent.
+function linksIn(text) {
+  const found = (text.match(/https?:\/\/[^\s<>"')\]|,]+/g) || []).map(u => u.replace(/[.;]+$/, "").replace(/&amp;/g, "&"));
+  const sent = new Set(REQS.map(r => r.url));
+  return [...new Set(found)].filter(u => !sent.has(u));
+}
+document.getElementById("req-url").addEventListener("input", e => {
+  const n = linksIn(e.target.value).length;
+  document.getElementById("req-found").textContent = e.target.value.trim() ? (n ? `${n} new link${n === 1 ? "" : "s"} found` : "No new links found yet. Links start with https://") : "";
+});
+document.getElementById("req-form").addEventListener("submit", async e => {
+  e.preventDefault();
+  const links = linksIn(document.getElementById("req-url").value), note = document.getElementById("req-note").value.trim();
+  const st = document.getElementById("req-st"), btn = document.getElementById("req-send");
+  if (!notesDb) { st.textContent = "Storage isn't available on this device."; return; }
+  if (!links.length) { st.textContent = "No new links found. Paste links that start with https://"; return; }
+  btn.disabled = true;
+  let sent = 0;
+  try {
+    for (const url of links) {   // one write at a time
+      st.textContent = `Saving ${sent + 1} of ${links.length}…`;
+      await notesDb.collection("requests").add({ url, note, status: "waiting", created: new Date().toISOString() });
+      sent++;
+    }
+    document.getElementById("req-url").value = ""; document.getElementById("req-note").value = "";
+    document.getElementById("req-found").textContent = "";
+    st.textContent = `Saved ${sent} request${sent === 1 ? "" : "s"} on this device.`;
+  } catch (err) {
+    st.textContent = sent ? `Saved ${sent} of ${links.length}. The rest didn't go through; tap Save again to retry them.` : "Couldn't save on this device.";
+    if (sent) document.getElementById("req-url").value = links.slice(sent).join("\n");
+  } finally { btn.disabled = false; }
+});
+document.getElementById("reqs").addEventListener("click", async e => {
+  const b = e.target.closest("[data-req]");
+  if (!b || !notesDb) return;
+  b.disabled = true;
+  try { await notesDb.collection("requests").doc(b.dataset.req).delete(); } catch (err) { b.disabled = false; }
+});
+
+// Update note badges and boxes in place, without redrawing cards someone is typing in.
+function refreshNotes() {
+  document.querySelectorAll("[data-note-tag]").forEach(el => { el.hidden = !NOTES[el.dataset.noteTag]; });
+  document.querySelectorAll(".notes").forEach(box => {
+    const k = box.dataset.key, n = NOTES[k], ta = box.querySelector("textarea"), st = box.querySelector(".st"), btn = box.querySelector("button");
+    if (btn) btn.disabled = !notesDb;
+    if (ta && document.activeElement !== ta && !ta.dataset.dirty) ta.value = n ? n.text : "";
+    if (st && !st.dataset.busy) st.textContent = n ? "Saved " + when(n.updated) : "";
+  });
+  const sumNotes = document.getElementById("sum-notes");
+  if (sumNotes) sumNotes.textContent = Object.keys(NOTES).length;
+}
+document.getElementById("grid").addEventListener("input", e => { if (e.target.matches(".notes textarea")) e.target.dataset.dirty = "1"; });
+document.getElementById("grid").addEventListener("click", async e => {
+  const btn = e.target.closest("[data-save]");
+  if (!btn || !notesDb) return;
+  const key = btn.dataset.save, box = btn.closest(".notes"), ta = box.querySelector("textarea"), st = box.querySelector(".st");
+  const text = ta.value.trim(), dog = DATA.dogs.find(d => d.key === key);
+  btn.disabled = true; st.dataset.busy = "1"; st.textContent = "Saving…";
+  try {
+    const ref = notesDb.collection("notes").doc(key);
+    if (text) await ref.set({ text, updated: new Date().toISOString(), name: dog ? dog.name : "", rescue: dog ? dog.rescue : "", url: dog ? dog.url : "" });
+    else await ref.delete();
+    delete ta.dataset.dirty;
+    st.textContent = text ? "Saved" : "Note removed";
+  } catch (err) {
+    st.textContent = err && err.code === "quota_exceeded" ? "Couldn't save: the notes storage is full." : "Couldn't save. Check your connection and tap Save again.";
+  } finally { btn.disabled = false; delete st.dataset.busy; }
+});
+
+async function startNotes() {
+  const db = window.LocalDogStore ? window.LocalDogStore.getDb() : null;
+  if (!db) { notesState = "off"; if (DATA) render(); return; }
+  notesDb = db;
+  let timer = setTimeout(() => {
+    document.querySelectorAll(".notes .st").forEach(st => { if (!st.textContent || st.textContent === "Connecting…") st.textContent = "Saved notes can't be reached yet."; });
+  }, 10000);
+  db.collection("notes").onSnapshot(snap => {
+    if (!snap.metadata.fromCache) clearTimeout(timer);
+    const next = {};
+    snap.docs.forEach(d => { const v = d.data(); if (v && v.text) next[d.id] = { text: String(v.text), updated: v.updated }; });
+    NOTES = next; notesState = "ready";
+    if (state.notes) render(); else refreshNotes();
+  }, () => { clearTimeout(timer); document.querySelectorAll(".notes .st").forEach(st => st.textContent = "Saved notes couldn't be loaded. Reload the page to try again."); });
+  db.collection("requests").onSnapshot(snap => {
+    REQS = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => String(b.created || "").localeCompare(String(a.created || "")));
+    renderRequests();
+  }, () => { document.getElementById("req-st").textContent = "Your requests couldn't be loaded. Reload the page to try again."; });
+  document.getElementById("req-send").disabled = false;
+  db.collection("status").onSnapshot(snap => {
+    const next = {};
+    snap.docs.forEach(d => { const v = d.data(); if (v && v.status) next[d.id] = { status: String(v.status), order: Number(v.order) || 0, updated: v.updated }; });
+    STATUS = next;
+    render();
+  }, () => alertLine("Your Star, Park and No choices couldn't be loaded. Reload the page to try again."));
+  refreshNotes();
+  render();
+}
+
+// Drop-down checklists. Counts show how many dogs each choice would give with
+// the other filters as they are.
+function buildDropdowns() {
+  const host = document.getElementById("dropdowns");
+  host.querySelectorAll(".dd").forEach(d => d.remove());
+  FACETS.forEach(f => {
+    const counts = new Map();
+    DATA.dogs.forEach(c => f.get(c).forEach(v => counts.set(v, (counts.get(v) || 0) + 1)));
+    const vals = [...counts.keys()].sort((a, b) => f.order ? f.order.indexOf(a) - f.order.indexOf(b) : (a === "Not stated") - (b === "Not stated") || a.localeCompare(b));
+    const dd = document.createElement("details");
+    dd.className = "dd"; dd.dataset.facet = f.id;
+    dd.innerHTML = `<summary></summary><div class="dd-panel">
+      ${f.search ? `<input type="search" placeholder="Find a ${f.label.toLowerCase()}" aria-label="Find a ${f.label.toLowerCase()}">` : ""}
+      <div class="dd-actions"><button type="button" data-act="all">Turn all on</button><button type="button" data-act="none">Turn all off</button></div>
+      ${vals.map((v, i) => `<label data-v="${esc(v)}"><input type="checkbox" id="dd-${f.id}-${i}" value="${esc(v)}"> <span>${esc(v)}</span> <span class="n"></span></label>`).join("")}
+    </div>`;
+    host.appendChild(dd);
+    dd.addEventListener("change", e => {
+      if (!e.target.matches("input[type=checkbox]")) return;
+      const off = state.picks[f.id] || (state.picks[f.id] = new Set());
+      e.target.checked ? off.delete(e.target.value) : off.add(e.target.value);
+      saveFilters(); render();
+    });
+    dd.addEventListener("click", e => {
+      const act = e.target.closest("[data-act]");
+      if (!act) return;
+      // Acts on the choices in view, so a search inside the drop-down narrows it.
+      const off = state.picks[f.id] || (state.picks[f.id] = new Set());
+      dd.querySelectorAll("label:not([hidden]) input[type=checkbox]").forEach(cb => {
+        if (act.dataset.act === "all") off.delete(cb.value); else off.add(cb.value);
+      });
+      saveFilters(); render();
+    });
+    const find = dd.querySelector("input[type=search]");
+    if (find) find.addEventListener("input", () => {
+      const q = find.value.trim().toLowerCase();
+      dd.querySelectorAll("label[data-v]").forEach(l => { l.hidden = q && !l.dataset.v.toLowerCase().includes(q); });
+    });
+  });
+  // Close an open drop-down when tapping elsewhere.
+  document.addEventListener("click", e => {
+    document.querySelectorAll(".dd[open]").forEach(d => { if (!d.contains(e.target)) d.open = false; });
+  });
+}
+function updateDropdowns() {
+  document.querySelectorAll(".dd").forEach(dd => {
+    const f = FACETS.find(x => x.id === dd.dataset.facet), off = state.picks[f.id];
+    const total = dd.querySelectorAll("label[data-v]").length, n = off ? off.size : 0;
+    dd.querySelector("summary").textContent = n ? `${f.label}: ${total - n} of ${total}` : `${f.label}: all`;
+    dd.classList.toggle("on", n > 0);
+    const counts = new Map();
+    DATA.dogs.filter(c => matches(c, f.id)).forEach(c => f.get(c).forEach(v => counts.set(v, (counts.get(v) || 0) + 1)));
+    dd.querySelectorAll("label[data-v]").forEach(l => {
+      l.querySelector(".n").textContent = counts.get(l.dataset.v) || 0;
+      l.querySelector("input").checked = !(off && off.has(l.dataset.v));
+    });
+  });
+}
+// Remember filters on this device only (a convenience; nothing breaks without it).
+function saveFilters() {
+  try {
+    localStorage.setItem("dogfinder-filters-v2", JSON.stringify({ w: [...state.w], inc: state.inc, video: state.video, notes: state.notes, sort: state.sort, picks: Object.fromEntries(Object.entries(state.picks).map(([k, v]) => [k, [...v]])) }));
+  } catch (e) {}
+}
+function loadFilters() {
+  try {
+    const f = JSON.parse(localStorage.getItem("dogfinder-filters-v2") || "null");
+    if (!f) return;
+    state.w = new Set(f.w || ALL_W);
+    state.inc = { ...INC, ...(f.inc || {}) };
+    ["video", "notes"].forEach(k => state[k] = !!f[k]);
+    state.sort = f.sort || "name";
+    state.picks = Object.fromEntries(Object.entries(f.picks || {}).map(([k, v]) => [k, new Set(v)]));
+  } catch (e) {}
+}
+function syncControls() {
+  document.querySelectorAll("[data-w]").forEach(b => b.setAttribute("aria-pressed", state.w.has(b.dataset.w)));
+  document.querySelectorAll("[data-inc]").forEach(b => b.setAttribute("aria-pressed", state.inc[b.dataset.inc]));
+  [["f-video", "video"], ["f-notes", "notes"]].forEach(([id, k]) => document.getElementById(id).setAttribute("aria-pressed", state[k]));
+  document.getElementById("sortby").value = state.sort;
+}
+document.getElementById("sortby").addEventListener("change", e => { state.sort = e.target.value; saveFilters(); render(); });
+document.getElementById("clear").addEventListener("click", () => {
+  state.w = new Set(ALL_W); state.inc = { ...INC }; state.video = false; state.notes = false;
+  state.picks = {}; state.q = ""; document.getElementById("q").value = "";
+  saveFilters(); syncControls(); render();
+});
+
+// Breed guide: AKC and PetMD facts by breed (breeds.json). Background only.
+let BREEDS = null, PAIRS = {};
+const RATING_ORDER = [["affectionate_with_family", "Cuddly and affectionate"], ["barking_level", "Barking"], ["energy_level", "Energy"],
+  ["shedding_level", "Shedding"], ["coat_grooming_frequency", "Grooming needed"], ["good_with_other_dogs", "Good with other dogs"],
+  ["trainability_level", "Easy to train"], ["adaptability_level", "Adapts to change"]];
+const TOPIC_LABEL = { alone: "Being alone", house: "House-training", travel: "Travel, heat and flat faces", cuddle: "Cuddling and closeness",
+  groom_cost: "Grooming (cost and upkeep)", dig_prey: "Digging, escaping, chasing", barking: "Barking" };
+function breedKeys(c) {
+  if (!BREEDS) return [];
+  const full = breedOf(c).toLowerCase();
+  if (!full) return [];
+  const all = Object.values(BREEDS), keys = [];
+  const add = k => { if (k && !keys.includes(k)) keys.push(k); };
+  all.filter(b => b.kind === "cross" && new RegExp(b.match).test(full)).forEach(b => add(b.key));
+  const parts = full.split(/\s*(?:\/|&|;|\band\b|\bx\b|\bwith\b)\s*/).map(p => p.replace(/\((?:mix|unknown type)[^)]*\)|\bmix(?:ed)?\b|\bbreed\b/g, "").trim()).filter(Boolean);
+  const named = [];
+  parts.forEach(p => {
+    const hit = all.find(b => b.kind === "breed" && new RegExp(b.match).test(p));
+    if (hit) { named.push(hit.key); add(hit.key); return; }
+    if (keys.some(k => BREEDS[k].kind === "cross")) return;
+    const g = all.find(b => b.kind === "group" && new RegExp(b.match).test(p));
+    if (g) add(g.key);
+  });
+  for (let i = 0; i < named.length; i++) for (let j = 0; j < named.length; j++) {
+    const x = PAIRS[named[i] + "+" + named[j]];
+    if (x && BREEDS[x] && !keys.includes(x)) keys.unshift(x);
+  }
+  return keys;
+}
+function breedBtn(c) {
+  const k = breedKeys(c);
+  if (!k.length) return "";
+  return `<button type="button" class="bbtn" data-breeds="${esc(k.join(","))}">ⓘ Breed info: ${esc(k.map(x => BREEDS[x].label.replace(/ \(.*$/, "")).join(" · "))}</button>`;
+}
+function breedPanel(b) {
+  const kind = b.kind === "cross" ? "Crossbreed. Traits vary between the two parent breeds, so check both."
+    : b.kind === "group" ? "A broad description of the whole group. A mix can vary a lot, so the dog's own listing matters most." : (b.group || "");
+  const life = b.lifespan ? `<div><b>${esc(b.lifespan)}</b><span>average lifespan (AKC)</span></div>`
+    : b.life_sentence ? `<div><b>${esc((b.life_sentence.match(/\d+\s*(?:–|-|to|and)\s*\d+\s*years/) || [b.life_sentence])[0])}</b><span>average lifespan (PetMD)</span></div>` : "";
+  const size = b.weight ? `<div><b>${esc(b.weight)}</b><span>typical weight (AKC)</span></div>`
+    : b.size_sentence ? `<div><b>${esc((b.size_sentence.match(/(?:about )?\d+\s*(?:–|-|to)\s*\d+\s*pounds/) || [""])[0] || "See note")}</b><span>typical weight (PetMD)</span></div>` : "";
+  const r = b.ratings || {};
+  const rows = RATING_ORDER.filter(([k]) => r[k]).map(([k, lab]) => `<span>${esc(lab)}</span><span class="bar" aria-label="${r[k].score} of 5">${[1,2,3,4,5].map(n => `<i class="${n <= r[k].score ? "on" : ""}"></i>`).join("")}</span><small>${r[k].score} of 5 · 1 = ${esc(r[k].low || "")}, 5 = ${esc(r[k].high || "")}</small>`).join("");
+  const q = b.quotes || {};
+  const quotes = Object.entries(TOPIC_LABEL).filter(([t]) => q[t]).map(([t, lab]) => `<dt>${esc(lab)}</dt>${q[t].map(s => `<dd><q>${esc(s)}</q></dd>`).join("")}`).join("");
+  const health = (b.health_issues || []).length ? `<dt>Health issues to ask about</dt><dd>${esc(b.health_issues.join(", "))}</dd>` : (b.health || []).length ? `<dt>Health</dt>${b.health.map(s => `<dd><q>${esc(s)}</q></dd>`).join("")}` : "";
+  const about = (b.about || []).length ? `<dl class="bq"><dt>About the group</dt>${b.about.map(s => `<dd><q>${esc(s)}</q></dd>`).join("")}</dl>` : "";
+  return `<section class="bp"><h3>${esc(b.label)}</h3><p class="kind">${esc(kind)}</p>
+    ${life || size ? `<div class="life">${life}${size}</div>` : ""}
+    ${b.blurb ? `<p>${esc(b.blurb)}</p>` : ""}${about}
+    ${rows ? `<div class="rt">${rows}</div>` : ""}
+    ${quotes || health ? `<dl class="bq">${quotes}${health}</dl>` : ""}
+    <p class="bsrc">Sources: ${(b.sources || []).filter(x => /^https:\/\//.test(x.url)).map(x => `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.name)} ↗</a>`).join(" · ")}. Quotes are the source's own words.</p></section>`;
+}
+function openBreeds(keys, title) {
+  const ks = keys.filter(k => BREEDS && BREEDS[k]);
+  if (!ks.length) return;
+  document.getElementById("bdlg-t").textContent = title || "Breed info";
+  document.getElementById("bdlg-b").innerHTML = ks.map(k => breedPanel(BREEDS[k])).join("");
+  const d = document.getElementById("bdlg");
+  try { d.showModal(); } catch (e) { d.setAttribute("open", ""); }
+  d.querySelector(".bd-body").scrollTop = 0;
+}
+document.getElementById("bdlg-x").addEventListener("click", () => document.getElementById("bdlg").close());
+document.getElementById("bdlg").addEventListener("click", e => { if (e.target.id === "bdlg") e.target.close(); });
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-breeds]");
+  if (b) openBreeds(b.dataset.breeds.split(","), b.dataset.title);
+});
+function drawGuide() {
+  const el = document.getElementById("bguide-list");
+  if (!BREEDS) { el.innerHTML = "<p>The breed guide couldn't be loaded.</p>"; return; }
+  const order = { breed: 0, cross: 1, group: 2 };
+  el.innerHTML = Object.values(BREEDS).sort((a, b) => order[a.kind] - order[b.kind] || a.label.localeCompare(b.label)).map(b =>
+    `<button type="button" data-breeds="${esc(b.key)}" data-title="${esc(b.label)}"><b>${esc(b.label)}</b><span>${esc(b.lifespan ? b.lifespan + " lifespan" : b.kind === "group" ? "General mix" : b.kind === "cross" ? "Crossbreed" : "")}</span></button>`).join("");
+}
+fetch("breeds.json").then(r => r.json()).then(d => { BREEDS = d.breeds; PAIRS = d.pairs || {}; drawGuide(); if (DATA) render(); }).catch(() => drawGuide());
+
+fetch("dogs.json").then(r => r.json()).then(d => { DATA = d; loadFilters(); buildDropdowns(); syncControls(); summary(); render(); startNotes(); })
+  .catch(() => { document.getElementById("grid").innerHTML = `<p class="empty">The dog list didn't load. Reload the page to try again.</p>`; });
+</script>
+
+</html>
